@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Portföy" />
+  <title>Portföy Kokpiti — TEFAS, Altın, Kripto & Küresel Özet</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.12);
+      --accent-text: #0f766e;
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --violet: #7c3aed;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.03);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --surface-alt: #162036;
+      --border: #233048;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --accent-text: #5eead4;
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --violet: #a78bfa;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 16px 64px; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a, #0d9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5eead4;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-top: 1px; flex-wrap: wrap; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); display: inline-block; }
+    .dot.ok { background: var(--emerald); }
+    .dot.stale { background: var(--amber); }
+    .dot.err { background: var(--rose); }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .seg-btn.active { background: var(--accent); color: #ffffff; }
+    .seg-btn:hover:not(.active) { color: var(--text); background: var(--border); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+    .icon-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .spin { animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Nav Tabs */
+    .main-nav {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .nav-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+    .nav-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Banners */
+    .banner {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .banner-warn { background: var(--amber-soft); border: 1px solid rgba(217, 119, 6, 0.35); color: var(--amber); }
+    .banner-info { background: var(--sky-soft); border: 1px solid rgba(2, 132, 199, 0.35); color: var(--sky); }
+    .banner-err { background: var(--rose-soft); border: 1px solid rgba(225, 29, 72, 0.35); color: var(--rose); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .grid { display: grid; gap: 16px; }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-8 { grid-column: span 8; }
+    .col-span-4 { grid-column: span 4; }
+    .mt-16 { margin-top: 16px; }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-span-7, .col-span-5, .col-span-8, .col-span-4 { grid-column: span 12; }
+    }
+    @media (max-width: 640px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 14px; }
+    }
+
+    /* Typography helpers */
+    .label-xs {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin: 10px 0 4px; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin: 0; line-height: 1.4; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-title { font-size: 15px; font-weight: 800; margin: 0; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .badge-ok { background: var(--emerald-soft); color: var(--emerald); border-color: transparent; }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+    .badge-err { background: var(--rose-soft); color: var(--rose); border-color: transparent; }
+    .badge-accent { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+    .badge-sky { background: var(--sky-soft); color: var(--sky); border-color: transparent; }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-danger { background: var(--rose-soft); border-color: transparent; color: var(--rose); }
+    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 9px; }
+    .btn-link { border: 0; background: transparent; color: var(--accent-text); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
+    .btn-link:hover { text-decoration: underline; }
+
+    .field-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .input, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
+    .field-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Progress Bar */
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #22c55e); border-radius: 999px; transition: width 0.4s ease; }
+
+    /* Pills */
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+
+    /* AI Summary Bullets */
+    .ai-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .ai-item {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .ai-tag {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: var(--sky-soft);
+      color: var(--sky);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th.num, td.num { text-align: right; }
+    td { padding: 11px 10px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: color-mix(in srgb, var(--surface-alt) 65%, transparent); }
+
+    /* Charts */
+    .chart-box { position: relative; height: 270px; width: 100%; }
+    .chart-box-sm { position: relative; height: 230px; width: 100%; }
+    .chart-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Deposit Cards */
+    .maturity-box {
+      background: var(--amber-soft);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .maturity-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    /* News list */
+    .news-item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      transition: 0.15s ease;
+    }
+    .news-item:hover { border-color: var(--accent); }
+    .news-title { font-size: 13px; font-weight: 700; line-height: 1.4; margin: 4px 0 0; }
+
+    /* Range slider */
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    .modal-section {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .switch {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--border);
+      position: relative;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: 0.2s;
+    }
+    input[type="checkbox"]:checked + .switch { background: var(--accent); }
+    input[type="checkbox"]:checked + .switch::after { transform: translateX(20px); }
+
+    /* Toast */
+    #toastContainer {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+    .toast.success { border-color: var(--emerald); color: var(--emerald); }
+    .toast.warn { border-color: var(--amber); color: var(--amber); }
+    .toast.error { border-color: var(--rose); color: var(--rose); }
+
+    .pos { color: var(--emerald); font-weight: 700; }
+    .neg { color: var(--rose); font-weight: 700; }
+    .muted { color: var(--text-muted); }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .flex-center { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo"><i data-lucide="trending-up" style="width:20px;height:20px;"></i></div>
+        <div>
+          <h1 class="brand-title">Portföy Kokpiti</h1>
+          <div class="brand-sub">
+            <span id="syncDot" class="dot"></span>
+            <span id="syncBadge">Veri kontrol ediliyor...</span>
+            <span id="demoPill" class="badge badge-accent hidden">Demo Modu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="seg-group" id="currencyGroup" role="group" aria-label="Para birimi">
+          <button type="button" class="seg-btn currency-btn active" data-cur="TRY">₺</button>
+          <button type="button" class="seg-btn currency-btn" data-cur="USD">$</button>
+          <button type="button" class="seg-btn currency-btn" data-cur="EUR">€</button>
+          <button type="button" class="seg-btn currency-btn" data-cur="XAU_G">gr</button>
+        </div>
+        <button type="button" class="icon-btn" id="btnRefreshLive" title="Verileri Yenile">
+          <i data-lucide="refresh-cw" id="refreshIcon" style="width:16px;height:16px;"></i>
+        </button>
+        <button type="button" class="icon-btn" id="btnPrivacy" title="Gizlilik Modu">
+          <i data-lucide="eye" id="privacyIcon" style="width:16px;height:16px;"></i>
+        </button>
+        <button type="button" class="icon-btn" id="btnTheme" title="Tema Değiştir">
+          <i data-lucide="sun" id="themeIcon" style="width:16px;height:16px;"></i>
+        </button>
+        <button type="button" class="icon-btn" id="btnOpenSettings" title="Ayarlar, Güvenlik & Yedek">
+          <i data-lucide="shield" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- UYARI ŞERİTLERİ -->
+    <div id="fileProtoBanner" class="banner banner-err hidden">
+      <span>Dosyayı doğrudan bilgisayarınızdan (<code>file://</code>) açtığınız için <code>data.json</code> ve <code>history.json</code> okunamıyor. GitHub Pages linki üzerinden açın.</span>
+    </div>
+    <div id="staleBanner" class="banner banner-warn hidden">
+      <span id="staleBannerText">Bazı veri kaynakları güncel değil; son geçerli kayıt korunuyor.</span>
+    </div>
+    <div id="iosBackupBanner" class="banner banner-info hidden">
+      <span id="iosBackupText">iOS Safari, ana ekrana eklenmeyen sitelerde 7 gün sonra tarayıcı hafızasını silebilir. Düzenli şifreli yedek almanız önerilir.</span>
+      <button type="button" class="btn btn-sm" id="btnQuickOpenBackup">Yedek Al</button>
+    </div>
+
+    <!-- ANA SEKMELER -->
+    <nav class="main-nav" aria-label="Ana menü">
+      <button type="button" class="nav-tab active" data-tab="dashboard"><i data-lucide="layout-dashboard" style="width:15px;height:15px;"></i> Genel Bakış</button>
+      <button type="button" class="nav-tab" data-tab="trade"><i data-lucide="plus-circle" style="width:15px;height:15px;"></i> İşlemler & Varlık Ekle</button>
+      <button type="button" class="nav-tab" data-tab="sim"><i data-lucide="sliders" style="width:15px;height:15px;"></i> Büyüme Simülatörü</button>
+      <button type="button" class="nav-tab" data-tab="news"><i data-lucide="globe" style="width:15px;height:15px;"></i> Küresel Özet & Fon Ara</button>
+    </nav>
+
+    <!-- ================================================================ -->
+    <!-- SEKME 1: GENEL BAKIŞ                                             -->
+    <!-- ================================================================ -->
+    <section id="tab-dashboard">
+      <!-- 4 ÖZET KPI -->
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="label-xs"><i data-lucide="wallet" style="width:14px;height:14px;color:var(--accent);"></i> Toplam Portföy</div>
+          <p id="kpiTotalValue" class="kpi-value tabular">—</p>
+          <p id="kpiTotalSub" class="kpi-sub tabular">—</p>
+        </div>
+        <div class="card">
+          <div class="label-xs"><i data-lucide="activity" style="width:14px;height:14px;color:var(--sky);"></i> Ağırlıklı 24s Değişim</div>
+          <p id="kpiDailyChange" class="kpi-value tabular">—</p>
+          <p id="kpiDailySub" class="kpi-sub tabular">Canlı piyasa verilerine göre</p>
+        </div>
+        <div class="card">
+          <div class="label-xs"><i data-lucide="coins" style="width:14px;height:14px;color:var(--amber);"></i> Altın / PAXG Toplamı</div>
+          <p id="kpiGoldTotal" class="kpi-value tabular">—</p>
+          <p id="kpiGoldSub" class="kpi-sub tabular">Ons & gram karşılığı</p>
+        </div>
+        <div class="card">
+          <div class="label-xs"><i data-lucide="gauge" style="width:14px;height:14px;color:var(--violet);"></i> Spot Kur & Duygu</div>
+          <p id="kpiFxFng" class="kpi-value tabular">—</p>
+          <p id="kpiFxSub" class="kpi-sub tabular">—</p>
+        </div>
+      </div>
+
+      <!-- GÜNÜN KÜRESEL ÖZETİ + PORTFÖY HEDEFİ -->
+      <div class="grid grid-12 mt-16">
+        <div class="card col-span-7">
+          <div class="flex-between">
+            <div class="flex-center">
+              <span class="label-xs"><i data-lucide="sparkles" style="width:14px;height:14px;color:var(--sky);"></i> Günün Küresel Piyasa Özeti</span>
+              <span id="aiSummaryBadge" class="badge badge-sky">Hazırlanıyor</span>
+            </div>
+            <button type="button" class="btn-link" id="btnJumpNews">Tüm Haberler & Takvim →</button>
+          </div>
+          <p id="aiSummaryHeadline" style="font-size:14px;font-weight:800;margin:10px 0 0;">Canlı veriler yükleniyor...</p>
+          <ul id="aiSummaryBullets" class="ai-list"></ul>
+        </div>
+
+        <div class="card col-span-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <div class="flex-between">
+              <span class="label-xs"><i data-lucide="target" style="width:14px;height:14px;color:var(--accent);"></i> Portföy Hedefi</span>
+              <button type="button" class="btn-link" id="btnEditGoal">Hedefi Değiştir</button>
+            </div>
+            <div class="flex-between" style="margin-top:12px;">
+              <strong id="goalPctText" class="tabular" style="font-size:28px;letter-spacing:-0.03em;">%0,0</strong>
+              <span id="goalTargetText" class="muted tabular" style="font-size:12px;font-weight:700;">Hedef: —</span>
+            </div>
+            <div class="progress-track" style="margin-top:10px;">
+              <div id="goalBar" class="progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+          <p id="goalRemainingText" class="kpi-sub tabular">Hedefe kalan tutar hesaplanıyor...</p>
+        </div>
+      </div>
+
+      <!-- İSTEĞE BAĞLI VADE TAKVİMİ (Ayarlar'da kapalıysa veya vadeli hesap yoksa TAMAMEN GİZLİ) -->
+      <div id="maturitySection" class="maturity-box mt-16 hidden">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <span class="label-xs" style="color:var(--amber);"><i data-lucide="calendar-clock" style="width:14px;height:14px;"></i> Vadeli Hesaplar & Biriken Getiri</span>
+          <span class="badge badge-warn">Ayarlar'dan Yönetilir</span>
+        </div>
+        <div id="maturityList" class="grid grid-3"></div>
+      </div>
+
+      <!-- GENEL VARLIK DEĞERİ GRAFİĞİ (GERÇEK GÜNLÜK KAYIT) -->
+      <div class="card mt-16">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Genel Varlık Değeri Seyri (Sadece Gerçek Kayıtlar)</h2>
+            <p id="portfolioChartNote" class="kpi-sub" style="margin-top:2px;">Uygulama açıldıkça günün gerçek toplamını kaydeder; tahmini/uydurma eğri çizmez.</p>
+          </div>
+          <div class="seg-group" id="portfolioRangeBtns">
+            <button type="button" class="seg-btn pf-range-btn" data-days="7">1H</button>
+            <button type="button" class="seg-btn pf-range-btn active" data-days="30">1A</button>
+            <button type="button" class="seg-btn pf-range-btn" data-days="90">3A</button>
+            <button type="button" class="seg-btn pf-range-btn" data-days="365">1Y</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="portfolioChartCanvas"></canvas>
+          <div id="portfolioChartEmpty" class="chart-empty hidden"></div>
+        </div>
+        <div id="portfolioChartStats" class="flex-between" style="margin-top:10px;font-size:12px;"></div>
+      </div>
+
+      <!-- VARLIK PERFORMANSI + DAĞILIM -->
+      <div class="grid grid-12 mt-16">
+        <div class="card col-span-8">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Tekil Varlık Geçmişi (Gerçek Kapanışlar)</h2>
+              <p id="perfChartMeta" class="kpi-sub" style="margin-top:2px;">Kaynak: history.json / CSV / isteğe bağlı CoinGecko</p>
+            </div>
+            <div class="flex-center">
+              <div class="seg-group" id="perfRangeBtns">
+                <button type="button" class="seg-btn perf-range-btn" data-days="7">1H</button>
+                <button type="button" class="seg-btn perf-range-btn active" data-days="30">1A</button>
+                <button type="button" class="seg-btn perf-range-btn" data-days="90">3A</button>
+                <button type="button" class="seg-btn perf-range-btn" data-days="365">1Y</button>
+              </div>
+              <button type="button" class="btn btn-sm hidden" id="btnFetchCgHistory">CoinGecko Geçmiş Çek</button>
+            </div>
+          </div>
+          <div id="perfAssetPills" class="pill-row" style="margin-bottom:12px;"></div>
+          <div class="chart-box">
+            <canvas id="perfChartCanvas"></canvas>
+            <div id="perfChartEmpty" class="chart-empty hidden"></div>
+          </div>
+        </div>
+
+        <div class="card col-span-4" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <h2 class="section-title" style="margin-bottom:8px;">Platform Dağılımı</h2>
+            <div class="chart-box-sm"><canvas id="donutPlatformCanvas"></canvas></div>
+          </div>
+          <div>
+            <h2 class="section-title" style="margin-bottom:8px;">Varlık Sınıfı Dağılımı</h2>
+            <div class="chart-box-sm"><canvas id="donutCategoryCanvas"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTFÖY TABLOSU -->
+      <div class="card mt-16">
+        <div class="section-head">
+          <div class="pill-row" id="platformTabs"></div>
+          <div style="min-width:200px;flex:1;max-width:280px;">
+            <input type="search" id="ledgerSearch" class="input" placeholder="Varlık, fon kodu veya kurum ara..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Varlık</th>
+                <th>Kurum / Sınıf</th>
+                <th class="num">Miktar</th>
+                <th class="num">Birim Fiyat</th>
+                <th class="num">Toplam Değer</th>
+                <th class="num">Pay</th>
+                <th class="num">24s</th>
+                <th class="num">Ort. Maliyet / K-Z</th>
+                <th class="num">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+        <div id="ledgerFooterSummary" class="flex-between muted" style="margin-top:12px;font-size:12px;font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SEKME 2: İŞLEMLER & VARLIK EKLE                                  -->
+    <!-- ================================================================ -->
+    <section id="tab-trade" class="hidden">
+      <div class="grid grid-2">
+        <!-- Hızlı Alım / Satım / Fiyat Güncelle -->
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:14px;">Alım / Satım / Fiyat Güncelle</h2>
+          <form id="formQuickTrade" class="grid" style="gap:12px;">
+            <div>
+              <label class="field-label" for="qtAsset">Varlık Seç</label>
+              <select id="qtAsset" class="select" required></select>
+            </div>
+            <div class="grid grid-2" style="gap:10px;">
+              <div>
+                <label class="field-label" for="qtType">İşlem Türü</label>
+                <select id="qtType" class="select">
+                  <option value="buy">Alım (+)</option>
+                  <option value="sell">Satım (-)</option>
+                  <option value="set_price">Sadece Fiyat Güncelle</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="qtDate">Tarih</label>
+                <input id="qtDate" type="date" class="input" required />
+              </div>
+            </div>
+            <div class="grid grid-2" style="gap:10px;">
+              <div id="qtQtyWrap">
+                <label class="field-label" for="qtQty">Miktar / Adet</label>
+                <input id="qtQty" type="text" inputmode="decimal" class="input tabular" placeholder="Örn: 0,005 veya 300" />
+              </div>
+              <div>
+                <label class="field-label" for="qtPrice">Birim Fiyat (₺)</label>
+                <input id="qtPrice" type="text" inputmode="decimal" class="input tabular" placeholder="Örn: 51,42" required />
+              </div>
+            </div>
+            <div class="grid grid-2" style="gap:10px;">
+              <div id="qtFeeWrap">
+                <label class="field-label" for="qtFee">Komisyon / Masraf (₺)</label>
+                <input id="qtFee" type="text" inputmode="decimal" class="input tabular" placeholder="0" />
+              </div>
+              <div>
+                <label class="field-label" for="qtNote">Not (Opsiyonel)</label>
+                <input id="qtNote" type="text" class="input" placeholder="Örn: Kademeli alım" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">İşlemi Kaydet</button>
+          </form>
+        </div>
+
+        <!-- Yeni Varlık Ekle -->
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:14px;">Yeni Varlık Ekle</h2>
+          <form id="formNewAsset" class="grid" style="gap:12px;">
+            <div class="grid grid-2" style="gap:10px;">
+              <div>
+                <label class="field-label" for="naPlatform">Kurum / Platform</label>
+                <select id="naPlatform" class="select">
+                  <option value="Midas">Midas</option>
+                  <option value="Binance TR">Binance TR</option>
+                  <option value="Banka">Banka</option>
+                  <option value="Fiziki / Cüzdan">Fiziki / Cüzdan</option>
+                  <option value="Diğer">Diğer</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="naCategory">Varlık Sınıfı</label>
+                <select id="naCategory" class="select"></select>
+              </div>
+            </div>
+
+            <!-- TEFAS Fon Alanları -->
+            <div id="naTefasWrap">
+              <label class="field-label" for="naTefasCode">TEFAS Fon Kodu (Tüm YAT Fonları Aranabilir)</label>
+              <input id="naTefasCode" list="tefasDatalist" class="input" placeholder="Örn: GPN, TP2, MAC, AFA..." autocomplete="off" />
+              <datalist id="tefasDatalist"></datalist>
+              <div id="naTefasStatus" class="field-hint">Kod yazdığınızda güncel fiyat otomatik dolar.</div>
+            </div>
+
+            <!-- Kripto Arama Alanları -->
+            <div id="naCryptoWrap" class="hidden">
+              <label class="field-label" for="naCryptoSearch">Kripto Seç / Ara</label>
+              <input id="naCryptoSearch" list="cryptoDatalist" class="input" placeholder="Örn: Bitcoin, Solana, Avalanche..." autocomplete="off" />
+              <datalist id="cryptoDatalist"></datalist>
+              <div class="field-hint">CoinGecko ID: <strong id="naCgIdDisplay">—</strong></div>
+              <input type="hidden" id="naCgId" />
+            </div>
+
+            <!-- Altın Birim Seçimi -->
+            <div id="naGoldUnitWrap" class="hidden">
+              <label class="field-label" for="naGoldUnit">Altın / Emtia Birimi</label>
+              <select id="naGoldUnit" class="select">
+                <option value="oz">Ons (PAXG — gram karşılığı otomatik gösterilir)</option>
+                <option value="g">Gram (Fiziki / Banka gram altın)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="naName">Varlık Adı</label>
+              <input id="naName" type="text" class="input" placeholder="Örn: Garanti Portföy Para Piyasası" required />
+            </div>
+
+            <!-- Standart Miktar / Fiyat -->
+            <div id="naStandardFields" class="grid grid-3" style="gap:10px;">
+              <div>
+                <label class="field-label" for="naQty">Miktar</label>
+                <input id="naQty" type="text" inputmode="decimal" class="input tabular" placeholder="0" />
+              </div>
+              <div>
+                <label class="field-label" for="naUnit">Birim</label>
+                <input id="naUnit" type="text" class="input" placeholder="lot / adet" value="adet" />
+              </div>
+              <div>
+                <label class="field-label" for="naPrice">Birim Fiyat (₺)</label>
+                <input id="naPrice" type="text" inputmode="decimal" class="input tabular" placeholder="0" />
+              </div>
+            </div>
+
+            <!-- Vadeli Hesap Özel Alanları (Sadece Ayarlar'da açıksa ve seçildiğinde görünür) -->
+            <div id="naDepositWrap" class="modal-section hidden" style="margin-top:0;">
+              <div class="label-xs" style="margin-bottom:10px;color:var(--amber);">Vadeli Hesap / Mevduat Parametreleri</div>
+              <div class="grid grid-2" style="gap:10px;">
+                <div>
+                  <label class="field-label" for="depPrincipal">Anapara Tutarı</label>
+                  <input id="depPrincipal" type="text" inputmode="decimal" class="input tabular" placeholder="Örn: 100.000" />
+                </div>
+                <div>
+                  <label class="field-label" for="depCurrency">Para Birimi</label>
+                  <select id="depCurrency" class="select">
+                    <option value="TRY">TL (₺)</option>
+                    <option value="USD">Dolar ($)</option>
+                    <option value="EUR">Euro (€)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="depStartDate">Başlangıç Tarihi</label>
+                  <input id="depStartDate" type="date" class="input" />
+                </div>
+                <div>
+                  <label class="field-label" for="depEndDate">Vade Bitiş Tarihi</label>
+                  <input id="depEndDate" type="date" class="input" />
+                </div>
+                <div>
+                  <label class="field-label" for="depRate">Oran (%)</label>
+                  <input id="depRate" type="text" inputmode="decimal" class="input tabular" placeholder="Örn: 45" />
+                </div>
+                <div>
+                  <label class="field-label" for="depPeriod">Oran Dönemi</label>
+                  <select id="depPeriod" class="select">
+                    <option value="daily">Günlük (%)</option>
+                    <option value="monthly">Aylık (%)</option>
+                    <option value="yearly" selected>Yıllık (%)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="depCompounding">Hesap Türü</label>
+                  <select id="depCompounding" class="select">
+                    <option value="simple">Basit Getiri</option>
+                    <option value="compound">Bileşik (Temdit)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="depTaxRate">Stopaj Oranı (%)</label>
+                  <input id="depTaxRate" type="text" inputmode="decimal" class="input tabular" value="17,5" />
+                </div>
+              </div>
+              <div style="margin-top:10px;">
+                <label class="field-label" for="depMaturityAction">Vade Sonu Aksiyonu</label>
+                <select id="depMaturityAction" class="select">
+                  <option value="renew">Otomatik Yenileme Hatırlat</option>
+                  <option value="cash">Vadesiz Nakde Çevir</option>
+                </select>
+              </div>
+              <p id="depPreviewBox" class="field-hint tabular" style="margin-top:10px;font-weight:700;color:var(--amber);">—</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Portföye Ekle</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- İşlem Defteri -->
+      <div class="card mt-16">
+        <div class="section-head">
+          <h2 class="section-title">İşlem Geçmişi (Defter)</h2>
+          <button type="button" class="btn btn-sm btn-danger" id="btnClearTx">Geçmişi Temizle</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih</th>
+                <th>Varlık</th>
+                <th>Tür</th>
+                <th class="num">Miktar</th>
+                <th class="num">Birim Fiyat</th>
+                <th class="num">Komisyon</th>
+                <th>Not</th>
+              </tr>
+            </thead>
+            <tbody id="txLedgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SEKME 3: İKİ MOTORLU BÜYÜME SİMÜLATÖRÜ                           -->
+    <!-- ================================================================ -->
+    <section id="tab-sim" class="hidden">
+      <div class="grid grid-12">
+        <div class="card col-span-5" style="display:flex;flex-direction:column;gap:14px;">
+          <h2 class="section-title">İki Motorlu Bileşik Büyüme Varsayımları</h2>
+          <p class="kpi-sub">Bu ekran ileriye dönük senaryo projeksiyonudur (geçmiş veri değildir). Düşük oynaklıklı fon payı ile diğer varlıkları ayrı ayrı simüle eder.</p>
+          <div>
+            <label class="field-label" for="simMonthlyAdd">Aylık Düzenli Ekleme (₺)</label>
+            <input id="simMonthlyAdd" type="text" inputmode="decimal" class="input tabular" value="25.000" />
+          </div>
+          <div>
+            <div class="flex-between"><label class="field-label" for="simMonths">Süre</label><strong id="simMonthsVal" class="tabular">12 Ay</strong></div>
+            <input id="simMonths" type="range" min="3" max="60" step="1" value="12" />
+          </div>
+          <div>
+            <div class="flex-between"><label class="field-label" for="simFundShare">Fon / Düşük Risk Sepeti Payı</label><strong id="simFundShareVal" class="tabular">%50</strong></div>
+            <input id="simFundShare" type="range" min="0" max="100" step="5" value="50" />
+          </div>
+          <div>
+            <div class="flex-between"><label class="field-label" for="simFundRate">Fon Sepeti Aylık Ortalama Getiri</label><strong id="simFundRateVal" class="tabular">%3,00</strong></div>
+            <input id="simFundRate" type="range" min="0" max="8" step="0.05" value="3" />
+          </div>
+          <div>
+            <div class="flex-between"><label class="field-label" for="simOtherRate">Altın / Kripto / Diğer Aylık Getiri</label><strong id="simOtherRateVal" class="tabular">%2,20</strong></div>
+            <input id="simOtherRate" type="range" min="-3" max="12" step="0.1" value="2.2" />
+          </div>
+        </div>
+
+        <div class="card col-span-7">
+          <div class="grid grid-3" style="margin-bottom:14px;">
+            <div class="modal-section" style="margin-top:0;">
+              <div class="label-xs">Toplam Eklenen</div>
+              <p id="simTotalContrib" class="tabular" style="font-size:18px;font-weight:800;margin:6px 0 0;">—</p>
+            </div>
+            <div class="modal-section" style="margin-top:0;">
+              <div class="label-xs">Tahmini Dönem Sonu</div>
+              <p id="simProjectedTotal" class="tabular" style="font-size:18px;font-weight:800;margin:6px 0 0;color:var(--accent-text);">—</p>
+            </div>
+            <div class="modal-section" style="margin-top:0;">
+              <div class="label-xs">Bileşik Fark / Getiri</div>
+              <p id="simProjectedGain" class="tabular" style="font-size:18px;font-weight:800;margin:6px 0 0;">—</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="simChartCanvas"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SEKME 4: KÜRESEL ÖZET, HABERLER, TAKVİM & TÜM TEFAS FON ARAMA    -->
+    <!-- ================================================================ -->
+    <section id="tab-news" class="hidden">
+      <div class="grid grid-12">
+        <div class="card col-span-7">
+          <div class="flex-between" style="margin-bottom:10px;">
+            <h2 class="section-title">Küresel Piyasa Özeti & Son Başlıklar</h2>
+            <span id="newsAiModeBadge" class="badge badge-sky">—</span>
+          </div>
+          <div id="newsAiSummaryBox" class="modal-section" style="margin-top:0;margin-bottom:14px;"></div>
+          <h3 class="label-xs" style="margin-bottom:8px;">Kaynaklardan Son Haberler (Küresel • Altın • Kripto • Türkiye)</h3>
+          <div id="newsHeadlinesList" class="grid" style="gap:8px;max-height:460px;overflow-y:auto;"></div>
+        </div>
+
+        <div class="card col-span-5" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <h2 class="section-title" style="margin-bottom:8px;">Yaklaşan Kritik Gelişmeler</h2>
+            <div id="newsCalendarList" class="grid" style="gap:8px;"></div>
+          </div>
+          <div>
+            <h2 class="section-title" style="margin-bottom:8px;">Piyasa Özeti (Canlı Liste)</h2>
+            <div class="table-wrap" style="min-width:0;">
+              <table style="min-width:0;">
+                <thead><tr><th>Varlık</th><th class="num">Fiyat</th><th class="num">24s</th><th class="num">30g</th></tr></thead>
+                <tbody id="newsMarketsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tüm TEFAS Fon Arama -->
+      <div class="card mt-16">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Tüm TEFAS YAT Fonları Gezgini</h2>
+            <p id="fundExplorerCount" class="kpi-sub">data.json içindeki tüm fonlarda kod veya ünvan arayın.</p>
+          </div>
+          <input type="search" id="fundExplorerSearch" class="input" style="max-width:300px;" placeholder="Fon kodu veya adı (örn: GPN, Altın, MAC)..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kod</th>
+                <th>Fon Adı</th>
+                <th>Tarih</th>
+                <th class="num">Son Fiyat (₺)</th>
+                <th class="num">Günlük</th>
+                <th class="num">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="fundExplorerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: İLK AÇILIŞ ONBOARDING -->
+  <div id="modalOnboarding" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="flex-between">
+        <h2 style="margin:0;font-size:20px;font-weight:800;">Portföy Kokpiti'ne Hoş Geldin</h2>
+        <span class="badge badge-ok">Verilerin Cihazında Kalır</span>
+      </div>
+      <p class="muted" style="font-size:13px;line-height:1.5;margin:10px 0 16px;">
+        Bu herkese açık sürümde <strong>kimsenin gerçek portföyü yer almaz.</strong> Eklediğin tüm varlıklar yalnızca kendi cihazının tarayıcı hafızasında saklanır ve dilediğin an şifreli yedekle başka cihaza taşınabilir.
+      </p>
+      <div class="grid" style="gap:10px;">
+        <button type="button" class="btn btn-primary" id="btnOnboardDemo" style="padding:13px;">Demo Portföyü İncele (Örnek Verilerle)</button>
+        <button type="button" class="btn" id="btnOnboardEmpty" style="padding:13px;">Sıfırdan Kendi Portföyümü Oluştur</button>
+        <button type="button" class="btn" id="btnOnboardRestore" style="padding:13px;">Şifreli Yedeğimi Yükle (.json)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HEDEF DÜZENLE -->
+  <div id="modalGoal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:420px;">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <h2 style="margin:0;font-size:17px;font-weight:800;">Portföy Hedefini Düzenle</h2>
+        <button type="button" class="icon-btn" id="btnCloseGoal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+      </div>
+      <div class="grid" style="gap:12px;">
+        <div>
+          <label class="field-label" for="goalInput">Hedef Tutar</label>
+          <input id="goalInput" type="text" inputmode="decimal" class="input tabular" placeholder="Örn: 1.500.000" />
+          <div class="field-hint">Türkçe binlik nokta ve ondalık virgül desteklenir (1.500.000 = 1,5 Milyon).</div>
+        </div>
+        <div>
+          <label class="field-label" for="goalCurrency">Hedef Para Birimi</label>
+          <select id="goalCurrency" class="select">
+            <option value="TRY">Türk Lirası (₺)</option>
+            <option value="USD">ABD Doları ($)</option>
+            <option value="EUR">Euro (€)</option>
+            <option value="XAU_G">Gram Altın (gr)</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnSaveGoal">Hedefi Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VARLIK DÜZENLE -->
+  <div id="modalEditAsset" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:460px;">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <h2 style="margin:0;font-size:17px;font-weight:800;">Varlığı Düzenle</h2>
+        <button type="button" class="icon-btn" id="btnCloseEditAsset"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+      </div>
+      <input type="hidden" id="eaId" />
+      <div class="grid" style="gap:12px;">
+        <div>
+          <label class="field-label" for="eaName">Varlık Adı</label>
+          <input id="eaName" type="text" class="input" />
+        </div>
+        <div>
+          <label class="field-label" for="eaPlatform">Platform / Kurum</label>
+          <input id="eaPlatform" type="text" class="input" />
+        </div>
+        <div class="grid grid-2" style="gap:10px;">
+          <div>
+            <label class="field-label" for="eaQty">Miktar / Anapara</label>
+            <input id="eaQty" type="text" inputmode="decimal" class="input tabular" />
+          </div>
+          <div>
+            <label class="field-label" for="eaPrice">Birim Fiyat (₺)</label>
+            <input id="eaPrice" type="text" inputmode="decimal" class="input tabular" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="eaAvgCost">Ortalama Maliyet (₺ - Opsiyonel)</label>
+          <input id="eaAvgCost" type="text" inputmode="decimal" class="input tabular" />
+        </div>
+        <div class="flex-between" style="margin-top:4px;">
+          <button type="button" class="btn btn-danger" id="btnDeleteAsset">Varlığı Sil</button>
+          <button type="button" class="btn btn-primary" id="btnSaveEditAsset">Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AYARLAR, GÜVENLİK, YEDEK & NADİR CSV ARACI -->
+  <div id="modalSettings" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="flex-between" style="margin-bottom:8px;">
+        <h2 style="margin:0;font-size:18px;font-weight:800;">Ayarlar, Güvenlik & Yedek</h2>
+        <button type="button" class="icon-btn" id="btnCloseSettings"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+      </div>
+
+      <!-- Vadeli Hesap Hassasiyet Ayarı -->
+      <div class="modal-section">
+        <label class="switch-row">
+          <div>
+            <strong style="font-size:13px;">Vadeli Hesap / Mevduat özelliğini göster</strong>
+            <div class="field-hint">Kapalıyken ana ekranda ve "Yeni Varlık" listesinde vade/faizle ilgili hiçbir şey görünmez.</div>
+          </div>
+          <input type="checkbox" id="toggleEnableDeposits" class="hidden" />
+          <span class="switch"></span>
+        </label>
+      </div>
+
+      <!-- Şifreli Yedek (AES-GCM 256) -->
+      <div class="modal-section">
+        <div class="flex-between">
+          <strong style="font-size:13px;">Şifreli Yedek (AES-GCM 256)</strong>
+          <span id="backupStatusText" class="badge">Henüz yedek alınmadı</span>
+        </div>
+        <div class="grid grid-2" style="gap:8px;margin-top:10px;">
+          <input type="password" id="encExportPass" class="input" placeholder="Yedek şifresi (min 4 karakter)" />
+          <button type="button" class="btn btn-primary" id="btnExportEnc">Şifreli İndir (.json)</button>
+        </div>
+        <div class="grid grid-2" style="gap:8px;margin-top:8px;">
+          <input type="password" id="encImportPass" class="input" placeholder="Yedek açma şifresi" />
+          <label class="btn" style="cursor:pointer;">
+            Şifreli Yükle
+            <input type="file" id="encImportFile" accept=".json" class="hidden" />
+          </label>
+        </div>
+        <div class="flex-center" style="margin-top:10px;">
+          <button type="button" class="btn btn-sm" id="btnExportPlain">Düz JSON İndir</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Düz JSON Yükle
+            <input type="file" id="plainImportFile" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- TEFAS Geçmiş CSV İçe Aktar (Nadir kullanıldığı için burada gizli/sade) -->
+      <div class="modal-section">
+        <strong style="font-size:13px;">TEFAS Geçmiş Verisi (CSV) İçe Aktar</strong>
+        <div class="field-hint">Nadir ihtiyaç için: TEFAS'tan indirdiğiniz gerçek geçmiş CSV dosyasını tek seferlik yerel grafiğe yükleyebilirsiniz.</div>
+        <div class="grid grid-2" style="gap:8px;margin-top:8px;">
+          <input type="text" id="tefasCsvCode" class="input" value="GPN" placeholder="Fon kodu (örn: GPN)" style="text-transform:uppercase;" />
+          <label class="btn" style="cursor:pointer;">
+            CSV Seç & Yükle
+            <input type="file" id="tefasCsvFile" accept=".csv,.txt" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- PIN Kilidi -->
+      <div class="modal-section">
+        <div class="flex-between">
+          <strong style="font-size:13px;">Cihaz İçi PIN Kilidi</strong>
+          <span id="pinStatusText" class="badge">Kapalı</span>
+        </div>
+        <div class="grid grid-2" style="gap:8px;margin-top:8px;">
+          <input type="password" inputmode="numeric" maxlength="6" id="pinInput" class="input" placeholder="4-6 haneli PIN" />
+          <div class="flex-center">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSetPin" style="flex:1;">PIN Ayarla</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnRemovePin">Kaldır</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Başlangıç / Sıfırlama -->
+      <div class="flex-between" style="margin-top:14px;">
+        <button type="button" class="btn btn-sm" id="btnReopenOnboarding">Başlangıç Ekranı</button>
+        <button type="button" class="btn btn-sm btn-danger" id="btnResetDemo">Demo Portföye Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PIN KİLİDİ -->
+  <div id="modalPinLock" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:340px;text-align:center;">
+      <div class="brand-logo" style="margin:0 auto 12px;"><i data-lucide="lock" style="width:18px;height:18px;"></i></div>
+      <h2 style="margin:0 0 6px;font-size:18px;font-weight:800;">Portföy Kilitli</h2>
+      <p class="kpi-sub" style="margin-bottom:14px;">Devam etmek için cihaz PIN kodunuzu girin.</p>
+      <input type="password" inputmode="numeric" maxlength="6" id="pinLockInput" class="input" style="text-align:center;font-size:20px;letter-spacing:0.3em;" placeholder="••••" />
+      <p id="pinLockError" class="neg" style="font-size:12px;margin:8px 0 0;"></p>
+      <button type="button" class="btn btn-primary" id="btnUnlockPin" style="width:100%;margin-top:12px;">Kilidi Aç</button>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = 'portfoy_kokpiti_v1';
+    const TROY_OZ_GRAM = 31.1034768;
+
+    const CRYPTO_CATALOG = [
+      { id: 'bitcoin', name: 'Bitcoin', symbol: 'BTC' },
+      { id: 'ethereum', name: 'Ethereum', symbol: 'ETH' },
+      { id: 'pax-gold', name: 'PAX Gold (Altın Ons)', symbol: 'PAXG' },
+      { id: 'tether', name: 'Tether USDt', symbol: 'USDT' },
+      { id: 'usd-coin', name: 'USD Coin', symbol: 'USDC' },
+      { id: 'binancecoin', name: 'BNB', symbol: 'BNB' },
+      { id: 'solana', name: 'Solana', symbol: 'SOL' },
+      { id: 'ripple', name: 'XRP', symbol: 'XRP' },
+      { id: 'dogecoin', name: 'Dogecoin', symbol: 'DOGE' },
+      { id: 'avalanche-2', name: 'Avalanche', symbol: 'AVAX' },
+      { id: 'cardano', name: 'Cardano', symbol: 'ADA' },
+      { id: 'tron', name: 'TRON', symbol: 'TRX' },
+      { id: 'chainlink', name: 'Chainlink', symbol: 'LINK' },
+      { id: 'sui', name: 'Sui', symbol: 'SUI' },
+      { id: 'verge', name: 'Verge', symbol: 'XVG' },
+    ];
+
+    // Tamamen uydurma public demo portfoy (gercek kisi verisi icermez!)
+    function createDemoAssets() {
+      return [
+        { id: 'demo-gpn', name: 'Örnek Para Piyasası Fonu (GPN)', platform: 'Midas', category: 'Katılım Fonu', unit: 'lot', qty: 120000, unitPrice: 1.561, avgCost: 1.48, tefasCode: 'GPN', cgId: null, perf: { '1d': 0.1, '7d': 0.7, '30d': 3.0 } },
+        { id: 'demo-paxg', name: 'PAX Gold (Demo)', platform: 'Midas', category: 'Altın / Emtia', unit: 'oz', qty: 0.65, unitPrice: 145000, avgCost: 132000, tefasCode: null, cgId: 'pax-gold', perf: { '1d': 0.3, '7d': 1.2, '30d': 4.1 } },
+        { id: 'demo-btc', name: 'Bitcoin (Demo)', platform: 'Binance TR', category: 'Kripto', unit: 'BTC', qty: 0.025, unitPrice: 2350000, avgCost: 2150000, tefasCode: null, cgId: 'bitcoin', perf: { '1d': 1.1, '7d': 3.5, '30d': -2.4 } },
+        { id: 'demo-eth', name: 'Ethereum (Demo)', platform: 'Binance TR', category: 'Kripto', unit: 'ETH', qty: 0.35, unitPrice: 108000, avgCost: 102000, tefasCode: null, cgId: 'ethereum', perf: { '1d': -0.5, '7d': 1.8, '30d': 2.0 } },
+        { id: 'demo-usdt', name: 'Tether USDT (Demo)', platform: 'Binance TR', category: 'Döviz / Nakit', unit: 'USDT', qty: 850, unitPrice: 51.2, avgCost: 48.9, tefasCode: null, cgId: 'tether', perf: { '1d': 0.05, '7d': 0.3, '30d': 1.2 } },
+      ];
+    }
+
+    function createDefaultState(isDemo = true) {
+      return {
+        version: 1,
+        onboarded: false,
+        isDemo,
+        currency: 'TRY',
+        theme: 'dark',
+        privacyMode: false,
+        settings: {
+          enableDeposits: false,
+        },
+        goal: {
+          amount: 1000000,
+          currency: 'TRY',
+        },
+        fx: {
+          usdTry: 51.2,
+          eurTry: 54.9,
+          usdtTry: 51.2,
+          date: '',
+          source: 'Varsayılan',
+          stale: true,
+        },
+        fng: { value: 50, label: 'Nötr' },
+        sim: { monthlyAdd: 25000, months: 12, fundShare: 50, fundRate: 3.0, otherRate: 2.2 },
+        assets: isDemo ? createDemoAssets() : [],
+        transactions: [],
+        portfolioHistory: [], // [{ date: 'YYYY-MM-DD', value: 450000 }]
+        customFundHistory: {}, // { 'GPN': { 'YYYY-MM-DD': 1.56 } }
+        cgHistoryCache: {}, // { 'bitcoin_30': { ts, data: [[dateStr, price], ...] } }
+        lastBackupAt: null,
+        pinHash: null,
+        pinSalt: null,
+        selectedPlatform: 'Tümü',
+        selectedPerfAssetId: isDemo ? 'demo-gpn' : null,
+        portfolioRangeDays: 30,
+        perfRangeDays: 30,
+      };
+    }
+
+    let state = loadState();
+    let marketData = null;   // data.json
+    let marketHistory = null; // history.json
+    let charts = { portfolio: null, perf: null, platform: null, category: null, sim: null };
+    let unlocked = false;
+
+    // -----------------------------------------------------------------------
+    // Güvenlik & Yardımcılar
+    // -----------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url) {
+      const s = String(url || '').trim();
+      return (s.startsWith('https://') || s.startsWith('http://')) ? s : '#';
+    }
+
+    function roundTo(val, digits = 2) {
+      const p = Math.pow(10, digits);
+      return Math.round((Number(val) + Number.EPSILON) * p) / p;
+    }
+
+    // Türkçe sayı biçimini güvenli ayrıştırır (1.500.000 -> 1500000, 51,42 -> 51.42)
+    function parseTrNumber(raw, mode = 'qty') {
+      if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
+      let s = String(raw ?? '').trim().replace(/[\s₺$€%]/g, '');
+      if (!s) return NaN;
+      const hasComma = s.includes(',');
+      const hasDot = s.includes('.');
+
+      if (hasComma && hasDot) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (hasComma) {
+        const parts = s.split(',');
+        s = parts.length > 2 ? parts.join('') : parts[0] + '.' + parts[1];
+      } else if (hasDot) {
+        const parts = s.split('.');
+        if (parts.length > 2) {
+          s = parts.join('');
+        } else if (mode === 'money' && parts[1].length === 3 && parts[0] !== '0' && parts[0] !== '-0') {
+          s = parts[0] + parts[1];
+        }
+      }
+      const n = Number(s);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    function todayLocalIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function parseLocalDate(iso) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return null;
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d, 0, 0, 0, 0);
+    }
+
+    function diffDaysLocal(a, b) {
+      const ms = 24 * 60 * 60 * 1000;
+      return Math.round((b.getTime() - a.getTime()) / ms);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState(true);
+        const parsed = JSON.parse(raw);
+        const base = createDefaultState(Boolean(parsed.isDemo));
+        return {
+          ...base,
+          ...parsed,
+          settings: { ...base.settings, ...(parsed.settings || {}) },
+          goal: { ...base.goal, ...(parsed.goal || {}) },
+          fx: { ...base.fx, ...(parsed.fx || {}) },
+          fng: { ...base.fng, ...(parsed.fng || {}) },
+          sim: { ...base.sim, ...(parsed.sim || {}) },
+          assets: Array.isArray(parsed.assets) ? parsed.assets : base.assets,
+          transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+          portfolioHistory: Array.isArray(parsed.portfolioHistory) ? parsed.portfolioHistory : [],
+          customFundHistory: parsed.customFundHistory && typeof parsed.customFundHistory === 'object' ? parsed.customFundHistory : {},
+          cgHistoryCache: parsed.cgHistoryCache && typeof parsed.cgHistoryCache === 'object' ? parsed.cgHistoryCache : {},
+        };
+      } catch (e) {
+        return createDefaultState(true);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Tarayıcı hafızası dolu veya erişilemiyor; lütfen yedek alın.', 'error');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toastContainer');
+      if (!wrap) return;
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3800);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // Para Birimi, Altın Ons+Gram & Formatlama
+    // -----------------------------------------------------------------------
+    function getGoldPricesTry() {
+      const paxg = marketData && marketData.markets && marketData.markets['pax-gold'];
+      if (paxg && paxg.price > 0) {
+        return { ozTry: paxg.price, gTry: paxg.price / TROY_OZ_GRAM };
+      }
+      const assetPaxg = state.assets.find(a => a.cgId === 'pax-gold' && a.unitPrice > 0);
+      if (assetPaxg) {
+        return { ozTry: assetPaxg.unitPrice, gTry: assetPaxg.unitPrice / TROY_OZ_GRAM };
+      }
+      return { ozTry: 145000, gTry: 145000 / TROY_OZ_GRAM };
+    }
+
+    function convertFromTry(tryVal, targetCur = state.currency) {
+      const v = Number(tryVal) || 0;
+      if (targetCur === 'USD') return v / (state.fx.usdTry || 1);
+      if (targetCur === 'EUR') return v / (state.fx.eurTry || 1);
+      if (targetCur === 'XAU_G') return v / (getGoldPricesTry().gTry || 1);
+      return v;
+    }
+
+    function convertToTry(val, fromCur) {
+      const v = Number(val) || 0;
+      if (fromCur === 'USD') return v * (state.fx.usdTry || 1);
+      if (fromCur === 'EUR') return v * (state.fx.eurTry || 1);
+      if (fromCur === 'XAU_G') return v * (getGoldPricesTry().gTry || 1);
+      return v;
+    }
+
+    function currencySymbol(cur = state.currency) {
+      return cur === 'USD' ? '$' : cur === 'EUR' ? '€' : cur === 'XAU_G' ? 'gr' : '₺';
+    }
+
+    function formatMoney(tryVal, cur = state.currency, maxDec = null) {
+      if (state.privacyMode) return '••••••';
+      const converted = convertFromTry(tryVal, cur);
+      const dec = maxDec !== null ? maxDec : (cur === 'XAU_G' ? 2 : (Math.abs(converted) >= 1000 ? 0 : 2));
+      const formatted = converted.toLocaleString('tr-TR', { minimumFractionDigits: dec === 0 ? 0 : 2, maximumFractionDigits: dec });
+      return cur === 'XAU_G' ? `${formatted} gr` : `${formatted} ${currencySymbol(cur)}`;
+    }
+
+    function formatRawTry(val, maxDec = 2) {
+      if (state.privacyMode) return '••••';
+      const v = Number(val) || 0;
+      const dec = Math.abs(v) < 10 ? Math.max(maxDec, 4) : maxDec;
+      return `${v.toLocaleString('tr-TR', { maximumFractionDigits: dec })} ₺`;
+    }
+
+    function formatQty(val, decimals = 6) {
+      if (state.privacyMode) return '•••';
+      return (Number(val) || 0).toLocaleString('tr-TR', { maximumFractionDigits: decimals });
+    }
+
+    function formatPct(val) {
+      const v = Number(val) || 0;
+      const sign = v > 0 ? '+' : '';
+      return `${sign}%${v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    // -----------------------------------------------------------------------
+    // Vadeli Hesap Getiri Motoru (Sadece enableDeposits === true ise kullanılır)
+    // -----------------------------------------------------------------------
+    function defaultStopajForCurrency(currency, totalDays) {
+      if (currency === 'TRY') {
+        if (totalDays <= 182) return 17.5;
+        if (totalDays <= 365) return 15.0;
+        return 10.0;
+      }
+      return 25.0; // USD / EUR
+    }
+
+    function calculateDeposit(deposit) {
+      if (!deposit) return null;
+      const principal = Math.max(0, Number(deposit.principal) || 0);
+      const currency = deposit.currency || 'TRY';
+      const rate = Math.max(0, Number(deposit.rate) || 0);
+      const period = deposit.period || 'yearly';
+      const compounding = deposit.compounding || 'simple';
+      const taxRate = Math.max(0, Math.min(100, Number(deposit.taxRate) || 0));
+
+      const start = parseLocalDate(deposit.startDate) || new Date(new Date().setHours(0, 0, 0, 0));
+      const end = parseLocalDate(deposit.endDate) || start;
+      const today = parseLocalDate(todayLocalIso());
+
+      const totalDays = Math.max(0, diffDaysLocal(start, end));
+      const elapsedDays = Math.max(0, Math.min(totalDays, diffDaysLocal(start, today)));
+      const daysLeft = Math.max(0, diffDaysLocal(today, end));
+
+      const r = rate / 100;
+      let dailySimple = 0;
+      let dailyComp = 0;
+      if (period === 'daily') {
+        dailySimple = r;
+        dailyComp = r;
+      } else if (period === 'monthly') {
+        dailySimple = r / 30;
+        dailyComp = Math.pow(1 + r, 1 / 30) - 1;
+      } else {
+        dailySimple = r / 365;
+        dailyComp = Math.pow(1 + r, 1 / 365) - 1;
+      }
+
+      const calcGross = (days) => {
+        if (days <= 0 || principal <= 0 || rate <= 0) return 0;
+        if (compounding === 'compound') return principal * (Math.pow(1 + dailyComp, days) - 1);
+        return principal * dailySimple * days;
+      };
+
+      const grossAccrued = calcGross(elapsedDays);
+      const netAccrued = grossAccrued * (1 - taxRate / 100);
+      const grossMaturity = calcGross(totalDays);
+      const netMaturity = grossMaturity * (1 - taxRate / 100);
+
+      const currentNative = principal + netAccrued;
+      const maturityNative = principal + netMaturity;
+      return {
+        principal,
+        currency,
+        rate,
+        period,
+        compounding,
+        taxRate,
+        totalDays,
+        elapsedDays,
+        daysLeft,
+        grossAccrued,
+        netAccrued,
+        grossMaturity,
+        netMaturity,
+        currentNative,
+        maturityNative,
+        currentTry: convertToTry(currentNative, currency),
+        maturityTry: convertToTry(maturityNative, currency),
+      };
+    }
+
+    function getAssetValueTry(asset) {
+      if (asset.category === 'Vadeli Hesap' && asset.deposit) {
+        const calc = calculateDeposit(asset.deposit);
+        return calc ? calc.currentTry : 0;
+      }
+      return roundTo((Number(asset.qty) || 0) * (Number(asset.unitPrice) || 0), 2);
+    }
+
+    function getVisibleAssets() {
+      if (state.settings.enableDeposits) return state.assets;
+      return state.assets.filter(a => a.category !== 'Vadeli Hesap');
+    }
+
+    // -----------------------------------------------------------------------
+    // Canlı Veri Çekme (data.json + history.json)
+    // -----------------------------------------------------------------------
+    async function fetchJsonNoCache(url, timeoutMs = 8000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function findFundInfo(code) {
+      if (!code || !marketData) return null;
+      const c = String(code).trim().toUpperCase();
+      if (marketData.tefas && marketData.tefas[c]) {
+        const t = marketData.tefas[c];
+        return { code: c, price: t.price, date: t.date, dailyPct: t.daily_pct || 0, name: t.name || c, tracked: true };
+      }
+      if (marketData.all_funds && Array.isArray(marketData.all_funds[c])) {
+        const arr = marketData.all_funds[c];
+        return { code: c, price: arr[0], date: arr[1], dailyPct: arr[2] || 0, name: arr[3] || c, tracked: false };
+      }
+      return null;
+    }
+
+    async function loadRemoteData(notify = false) {
+      const icon = document.getElementById('refreshIcon');
+      const btn = document.getElementById('btnRefreshLive');
+      if (btn) btn.disabled = true;
+      if (icon) icon.classList.add('spin');
+
+      if (window.location.protocol === 'file:') {
+        document.getElementById('fileProtoBanner').classList.remove('hidden');
+        updateSyncBadge('Yerel Dosya (file://)', 'err');
+        if (btn) btn.disabled = false;
+        if (icon) icon.classList.remove('spin');
+        renderAll();
+        return;
+      }
+
+      try {
+        const [dataRes, histRes] = await Promise.all([
+          fetchJsonNoCache('./data.json?t=' + Date.now()),
+          fetchJsonNoCache('./history.json?t=' + Date.now()).catch(() => null),
+        ]);
+        marketData = dataRes;
+        if (histRes) marketHistory = histRes;
+
+        if (marketData.fx && marketData.fx.usdTry > 0) {
+          state.fx = { ...state.fx, ...marketData.fx };
+        }
+        if (marketData.fng && typeof marketData.fng.value === 'number') {
+          state.fng = marketData.fng;
+        }
+
+        // Varlık fiyatlarını güncelle
+        state.assets.forEach(a => {
+          if (a.category === 'Vadeli Hesap') return;
+          if (a.tefasCode) {
+            const info = findFundInfo(a.tefasCode);
+            if (info && info.price > 0) {
+              a.unitPrice = info.price;
+              a.perf = { ...(a.perf || {}), '1d': info.dailyPct };
+              a.priceSource = `TEFAS (${info.date})`;
+            }
+          } else if (a.cgId && marketData.markets && marketData.markets[a.cgId]) {
+            const m = marketData.markets[a.cgId];
+            if (m.price > 0) {
+              a.unitPrice = a.unit === 'g' ? m.price / TROY_OZ_GRAM : m.price;
+              a.perf = { '1d': m['1d'] || 0, '7d': m['7d'] || 0, '30d': m['30d'] || 0, '1y': m['1y'] || 0 };
+              a.priceSource = 'Ajan (CG)';
+            }
+          }
+        });
+
+        // Stale banner kontrolü
+        const staleSources = [];
+        if (marketData.sources) {
+          for (const [k, v] of Object.entries(marketData.sources)) {
+            if (v && v.stale && ['tcmb', 'coingecko', 'tefas'].includes(k)) staleSources.push(k.toUpperCase());
+          }
+        }
+        const staleBanner = document.getElementById('staleBanner');
+        if (staleSources.length > 0) {
+          document.getElementById('staleBannerText').textContent = `Şu kaynaklarda geçici sorun var (${staleSources.join(', ')}); önceki geçerli veriler korundu.`;
+          staleBanner.classList.remove('hidden');
+          updateSyncBadge(`Kısmi • ${marketData.updated_at || ''}`, 'stale');
+        } else {
+          staleBanner.classList.add('hidden');
+          updateSyncBadge(`Güncel • ${marketData.updated_at || ''}`, 'ok');
+        }
+
+        populateDatalists();
+        recordDailySnapshot();
+        saveState();
+        if (notify) showToast('Canlı piyasa ve TEFAS verileri yenilendi.', 'success');
+      } catch (err) {
+        updateSyncBadge('data.json henüz yok', 'err');
+        if (notify) showToast('data.json okunamadı. GitHub Action henüz çalışmamış olabilir.', 'warn');
+      } finally {
+        if (btn) btn.disabled = false;
+        if (icon) icon.classList.remove('spin');
+        renderAll();
+      }
+    }
+
+    function updateSyncBadge(text, status) {
+      const badge = document.getElementById('syncBadge');
+      const dot = document.getElementById('syncDot');
+      if (badge) badge.textContent = text;
+      if (dot) dot.className = `dot ${status}`;
+    }
+
+    function recordDailySnapshot() {
+      const total = getVisibleAssets().reduce((sum, a) => sum + getAssetValueTry(a), 0);
+      if (!(total > 0)) return;
+      const today = todayLocalIso();
+      const idx = state.portfolioHistory.findIndex(p => p.date === today);
+      if (idx >= 0) {
+        state.portfolioHistory[idx].value = roundTo(total, 2);
+      } else {
+        state.portfolioHistory.push({ date: today, value: roundTo(total, 2) });
+      }
+      state.portfolioHistory.sort((a, b) => a.date.localeCompare(b.date));
+      if (state.portfolioHistory.length > 365) {
+        state.portfolioHistory = state.portfolioHistory.slice(-365);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // Render Akışı
+    // -----------------------------------------------------------------------
+    function renderAll() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('demoPill').classList.toggle('hidden', !state.isDemo);
+      document.querySelectorAll('.currency-btn').forEach(b => b.classList.toggle('active', b.dataset.cur === state.currency));
+      document.getElementById('privacyIcon').setAttribute('data-lucide', state.privacyMode ? 'eye-off' : 'eye');
+      document.getElementById('themeIcon').setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon');
+
+      syncCategoryDropdown();
+      checkIosBackupBanner();
+
+      const visibleAssets = getVisibleAssets();
+      const totalTry = visibleAssets.reduce((sum, a) => sum + getAssetValueTry(a), 0);
+
+      renderKpis(visibleAssets, totalTry);
+      renderAiSummary();
+      renderGoalCard(totalTry);
+      renderMaturityCalendar(visibleAssets);
+      renderPortfolioChart();
+      renderPerfSection(visibleAssets);
+      renderDonuts(visibleAssets, totalTry);
+      renderLedger(visibleAssets, totalTry);
+      renderTradeDropdowns(visibleAssets);
+      renderTxLedger();
+      renderSimulator(totalTry);
+      renderNewsTab();
+      renderFundExplorer();
+      updateSettingsUi();
+      refreshIcons();
+    }
+
+    function checkIosBackupBanner() {
+      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const banner = document.getElementById('iosBackupBanner');
+      if (!isIos || isStandalone || state.isDemo) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const lastMs = state.lastBackupAt ? new Date(state.lastBackupAt).getTime() : 0;
+      const daysSince = (Date.now() - lastMs) / (1000 * 60 * 60 * 24);
+      banner.classList.toggle('hidden', lastMs > 0 && daysSince < 5);
+    }
+
+    function renderKpis(assets, totalTry) {
+      document.getElementById('kpiTotalValue').textContent = formatMoney(totalTry);
+      const gold = getGoldPricesTry();
+      const eqOz = gold.ozTry > 0 ? totalTry / gold.ozTry : 0;
+      const eqG = gold.gTry > 0 ? totalTry / gold.gTry : 0;
+      document.getElementById('kpiTotalSub').textContent = state.privacyMode
+        ? '••••'
+        : `≈ ${eqOz.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ons / ${eqG.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} gr altın`;
+
+      // Ağırlıklı 24s değişim
+      let weightedSum = 0;
+      let weightedDenom = 0;
+      assets.forEach(a => {
+        const val = getAssetValueTry(a);
+        const p1d = a.perf && typeof a.perf['1d'] === 'number' ? a.perf['1d'] : 0;
+        if (val > 0) {
+          weightedSum += val * p1d;
+          weightedDenom += val;
+        }
+      });
+      const dailyPct = weightedDenom > 0 ? weightedSum / weightedDenom : 0;
+      const dailyTry = totalTry * (dailyPct / 100);
+      const elD = document.getElementById('kpiDailyChange');
+      elD.textContent = state.privacyMode ? '••••' : formatPct(dailyPct);
+      elD.className = `kpi-value tabular ${dailyPct > 0 ? 'pos' : dailyPct < 0 ? 'neg' : ''}`;
+      document.getElementById('kpiDailySub').textContent = state.privacyMode ? '••••' : `Yaklaşık ${dailyTry >= 0 ? '+' : ''}${formatMoney(dailyTry)}`;
+
+      // Altın / PAXG Toplamı (her zaman ons + gram birlikte!)
+      let totalGoldOz = 0;
+      let totalGoldTry = 0;
+      assets.forEach(a => {
+        const isGold = a.cgId === 'pax-gold' || a.category === 'Altın / Emtia';
+        if (!isGold) return;
+        const val = getAssetValueTry(a);
+        totalGoldTry += val;
+        if (a.unit === 'g') {
+          totalGoldOz += (Number(a.qty) || 0) / TROY_OZ_GRAM;
+        } else {
+          totalGoldOz += Number(a.qty) || 0;
+        }
+      });
+      const totalGoldG = totalGoldOz * TROY_OZ_GRAM;
+      document.getElementById('kpiGoldTotal').textContent = state.privacyMode
+        ? '••••'
+        : `${totalGoldG.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} gr`;
+      document.getElementById('kpiGoldSub').textContent = state.privacyMode
+        ? '••••'
+        : `${totalGoldOz.toLocaleString('tr-TR', { maximumFractionDigits: 4 })} ons • ${formatMoney(totalGoldTry)}`;
+
+      // TCMB Spot USD/TRY + FNG
+      const usdTxt = state.fx.usdTry ? `${state.fx.usdTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ₺` : '—';
+      document.getElementById('kpiFxFng').textContent = usdTxt;
+      const usdtNote = state.fx.usdtTry ? `USDT ${state.fx.usdtTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ₺ • ` : '';
+      document.getElementById('kpiFxSub').textContent = `${usdtNote}Duygu: ${state.fng.value}/100 (${state.fng.label})`;
+    }
+
+    function renderAiSummary() {
+      const badge = document.getElementById('aiSummaryBadge');
+      const hl = document.getElementById('aiSummaryHeadline');
+      const list = document.getElementById('aiSummaryBullets');
+      const ai = marketData && marketData.ai_summary;
+
+      if (!ai || !Array.isArray(ai.bullets) || ai.bullets.length === 0) {
+        badge.textContent = 'Bekleniyor';
+        hl.textContent = 'GitHub Actions ilk kez çalıştığında küresel özet burada görünecek.';
+        list.innerHTML = '';
+        return;
+      }
+      badge.textContent = ai.mode === 'gemini_ai' ? `Gemini AI • ${ai.model || 'Flash'}` : 'Rakam Özeti';
+      hl.textContent = ai.headline || 'Günün Küresel Piyasa Özeti';
+      list.innerHTML = ai.bullets.map(b => `
+        <li class="ai-item">
+          <span class="ai-tag">${escapeHtml(b.tag || 'Özet')}</span>
+          <span>${escapeHtml(b.text || '')}</span>
+        </li>
+      `).join('');
+    }
+
+    function renderGoalCard(totalTry) {
+      const goalCur = state.goal.currency || 'TRY';
+      const goalAmt = Number(state.goal.amount) || 1000000;
+      const goalTry = convertToTry(goalAmt, goalCur);
+      const pct = goalTry > 0 ? Math.min(100, Math.max(0, (totalTry / goalTry) * 100)) : 0;
+      const remTry = Math.max(0, goalTry - totalTry);
+
+      document.getElementById('goalPctText').textContent = state.privacyMode ? '•••' : `%${pct.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`;
+      const targetStr = goalCur === 'XAU_G'
+        ? `${goalAmt.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} gr (${(goalAmt / TROY_OZ_GRAM).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ons)`
+        : `${goalAmt.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${currencySymbol(goalCur)}`;
+      document.getElementById('goalTargetText').textContent = state.privacyMode ? 'Hedef: •••' : `Hedef: ${targetStr}`;
+      document.getElementById('goalBar').style.width = `${state.privacyMode ? 0 : pct}%`;
+      document.getElementById('goalRemainingText').textContent = state.privacyMode
+        ? '••••'
+        : (remTry <= 0 ? 'Tebrikler! Hedefine ulaştın.' : `Hedefe kalan: ${formatMoney(remTry)}`);
+    }
+
+    function renderMaturityCalendar(visibleAssets) {
+      const sec = document.getElementById('maturitySection');
+      const list = document.getElementById('maturityList');
+      if (!state.settings.enableDeposits) {
+        sec.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+      const deps = visibleAssets.filter(a => a.category === 'Vadeli Hesap' && a.deposit);
+      if (deps.length === 0) {
+        sec.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+      sec.classList.remove('hidden');
+      list.innerHTML = deps.map(a => {
+        const c = calculateDeposit(a.deposit);
+        const sym = a.deposit.currency === 'USD' ? '$' : a.deposit.currency === 'EUR' ? '€' : '₺';
+        const periodLbl = c.period === 'daily' ? 'Günlük' : c.period === 'monthly' ? 'Aylık' : 'Yıllık';
+        const compLbl = c.compounding === 'compound' ? 'Bileşik' : 'Basit';
+        const title = state.privacyMode ? 'Gizli Vadeli Hesap' : escapeHtml(a.name);
+        const meta = state.privacyMode ? '••••' : `${escapeHtml(a.platform)} • ${periodLbl} %${c.rate} (${compLbl}, Stopaj %${c.taxRate})`;
+        const accrued = state.privacyMode ? '••••' : `+${c.netAccrued.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${sym} net biriken`;
+        const mat = state.privacyMode ? '••••' : `Vade sonu: ${c.maturityNative.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${sym}`;
+        return `
+          <div class="maturity-item">
+            <div class="flex-between">
+              <strong style="font-size:13px;">${title}</strong>
+              <span class="badge badge-warn tabular">${c.daysLeft} gün</span>
+            </div>
+            <p class="field-hint" style="margin:4px 0;">${meta}</p>
+            <p class="pos tabular" style="font-size:12px;margin:4px 0;">${accrued}</p>
+            <p class="kpi-sub tabular">${mat} • Bitiş: ${escapeHtml(a.deposit.endDate || '—')}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // Grafikler (Sıfır Sentetik Geçmiş Veri!)
+    // -----------------------------------------------------------------------
+    function chartColors() {
+      const dark = state.theme === 'dark';
+      return {
+        text: dark ? '#94a3b8' : '#64748b',
+        grid: dark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)',
+        accent: dark ? '#14b8a6' : '#0d9488',
+        sky: dark ? '#38bdf8' : '#0284c7',
+      };
+    }
+
+    function renderPortfolioChart() {
+      const canvas = document.getElementById('portfolioChartCanvas');
+      const emptyEl = document.getElementById('portfolioChartEmpty');
+      const statsEl = document.getElementById('portfolioChartStats');
+      const days = state.portfolioRangeDays || 30;
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - days);
+      const cutIso = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, '0')}-${String(cutoff.getDate()).padStart(2, '0')}`;
+
+      const pts = state.portfolioHistory.filter(p => p.date >= cutIso);
+      if (charts.portfolio) { charts.portfolio.destroy(); charts.portfolio = null; }
+
+      if (pts.length < 2) {
+        canvas.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        const curText = pts.length === 1 ? `<br><strong style="margin-top:6px;display:inline-block;">Bugünkü kayıt: ${escapeHtml(pts[0].date)} — ${escapeHtml(formatMoney(pts[0].value))}</strong>` : '';
+        emptyEl.innerHTML = `Henüz bu dönem için yalnızca <strong>${pts.length}</strong> gerçek günlük kayıt var.<br>Finansta geçmişe yönelik tahmini/uydurma eğri çizilmez; uygulamayı farklı günlerde açtıkça gerçek grafiğiniz otomatik oluşur.${curText}`;
+        statsEl.innerHTML = '';
+        return;
+      }
+
+      canvas.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+      const labels = pts.map(p => p.date.slice(5));
+      const values = pts.map(p => roundTo(convertFromTry(p.value), 2));
+      const first = pts[0].value;
+      const last = pts[pts.length - 1].value;
+      const diffPct = first > 0 ? ((last - first) / first) * 100 : 0;
+      const cols = chartColors();
+
+      if (window.Chart) {
+        charts.portfolio = new Chart(canvas, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: `Portföy (${currencySymbol()})`,
+              data: values,
+              borderColor: cols.accent,
+              backgroundColor: 'rgba(20,184,166,0.14)',
+              fill: true,
+              tension: 0.25,
+              pointRadius: 3,
+              borderWidth: 2.5,
+            }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                enabled: !state.privacyMode,
+                callbacks: {
+                  label: (ctx) => `${Number(ctx.parsed.y).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${currencySymbol()}`,
+                },
+              },
+            },
+            scales: {
+              x: { ticks: { color: cols.text, maxTicksLimit: 8 }, grid: { display: false } },
+              y: {
+                ticks: {
+                  color: cols.text,
+                  callback: (v) => state.privacyMode ? '•••' : Number(v).toLocaleString('tr-TR', { maximumFractionDigits: 0 }),
+                },
+                grid: { color: cols.grid },
+              },
+            },
+          },
+        });
+      }
+      statsEl.innerHTML = `
+        <span class="muted">${pts.length} gerçek günlük kayıt (${escapeHtml(pts[0].date)} → ${escapeHtml(pts[pts.length - 1].date)})</span>
+        <span class="${diffPct >= 0 ? 'pos' : 'neg'} tabular">${state.privacyMode ? '•••' : formatPct(diffPct)}</span>
+      `;
+    }
+
+    function getRealSeriesForAsset(asset, days) {
+      if (!asset) return { points: [], source: '' };
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - days);
+      const cutIso = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, '0')}-${String(cutoff.getDate()).padStart(2, '0')}`;
+
+      const map = {};
+      // 1) TEFAS history.json + CSV
+      if (asset.tefasCode) {
+        const code = asset.tefasCode.toUpperCase();
+        if (marketHistory && marketHistory.funds && marketHistory.funds[code]) {
+          Object.assign(map, marketHistory.funds[code]);
+        }
+        if (state.customFundHistory && state.customFundHistory[code]) {
+          Object.assign(map, state.customFundHistory[code]);
+        }
+        const pts = Object.entries(map).filter(([d, v]) => d >= cutIso && v > 0).sort((a, b) => a[0].localeCompare(b[0]));
+        return { points: pts, source: pts.length ? 'Gerçek TEFAS / CSV Geçmişi' : '' };
+      }
+
+      // 2) CoinGecko cached market_chart + history.json
+      if (asset.cgId) {
+        if (marketHistory && marketHistory.markets && marketHistory.markets[asset.cgId]) {
+          Object.assign(map, marketHistory.markets[asset.cgId]);
+        }
+        const cacheKey = `${asset.cgId}_${days}`;
+        const cached = state.cgHistoryCache[cacheKey];
+        if (cached && Array.isArray(cached.data)) {
+          cached.data.forEach(([d, v]) => { if (v > 0) map[d] = v; });
+        }
+        const pts = Object.entries(map)
+          .filter(([d, v]) => d >= cutIso && v > 0)
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .map(([d, v]) => [d, asset.unit === 'g' ? v / TROY_OZ_GRAM : v]);
+        return { points: pts, source: pts.length ? (cached ? 'CoinGecko Canlı Geçmiş' : 'history.json') : '' };
+      }
+
+      return { points: [], source: '' };
+    }
+
+    async function fetchCoinGeckoHistoryOnDemand() {
+      const asset = state.assets.find(a => a.id === state.selectedPerfAssetId);
+      if (!asset || !asset.cgId) return;
+      const days = state.perfRangeDays || 30;
+      const btn = document.getElementById('btnFetchCgHistory');
+      btn.disabled = true;
+      btn.textContent = 'Çekiliyor...';
+      try {
+        const url = `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(asset.cgId)}/market_chart?vs_currency=try&days=${days}&interval=daily`;
+        const json = await fetchJsonNoCache(url, 10000);
+        if (!json || !Array.isArray(json.prices) || json.prices.length < 2) {
+          throw new Error('Boş veri');
+        }
+        const daily = {};
+        json.prices.forEach(([ts, price]) => {
+          if (price > 0) {
+            const iso = new Date(ts).toISOString().slice(0, 10);
+            daily[iso] = roundTo(price, price < 10 ? 6 : 2);
+          }
+        });
+        state.cgHistoryCache[`${asset.cgId}_${days}`] = { ts: Date.now(), data: Object.entries(daily) };
+        saveState();
+        showToast(`${asset.name} gerçek geçmişi yüklendi.`, 'success');
+        renderPerfSection(getVisibleAssets());
+      } catch (e) {
+        showToast('CoinGecko geçmiş verisi alınamadı (hız sınırı veya bağlantı sorunu).', 'warn');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'CoinGecko Geçmiş Çek';
+      }
+    }
+
+    function renderPerfSection(visibleAssets) {
+      const pillsEl = document.getElementById('perfAssetPills');
+      const canvas = document.getElementById('perfChartCanvas');
+      const emptyEl = document.getElementById('perfChartEmpty');
+      const metaEl = document.getElementById('perfChartMeta');
+      const cgBtn = document.getElementById('btnFetchCgHistory');
+
+      const eligible = visibleAssets.filter(a => a.tefasCode || a.cgId);
+      if (eligible.length === 0) {
+        pillsEl.innerHTML = '';
+        canvas.classList.add('hidden');
+        cgBtn.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        emptyEl.innerHTML = 'Grafik gösterecek TEFAS fonu veya kripto/altın varlığınız yok.';
+        return;
+      }
+      if (!eligible.some(a => a.id === state.selectedPerfAssetId)) {
+        state.selectedPerfAssetId = eligible[0].id;
+      }
+
+      pillsEl.innerHTML = eligible.map(a => `
+        <button type="button" class="pill ${a.id === state.selectedPerfAssetId ? 'active' : ''}" data-perf-id="${escapeHtml(a.id)}">
+          ${escapeHtml(a.tefasCode || a.unit || a.name)}
+        </button>
+      `).join('');
+      pillsEl.querySelectorAll('.pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPerfAssetId = btn.dataset.perfId;
+          renderPerfSection(visibleAssets);
+        });
+      });
+
+      const active = eligible.find(a => a.id === state.selectedPerfAssetId);
+      cgBtn.classList.toggle('hidden', !active.cgId);
+
+      const { points, source } = getRealSeriesForAsset(active, state.perfRangeDays || 30);
+      if (charts.perf) { charts.perf.destroy(); charts.perf = null; }
+
+      if (points.length < 2) {
+        canvas.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        if (active.cgId) {
+          emptyEl.innerHTML = `<strong>${escapeHtml(active.name)}</strong> için yerel geçmişte henüz ${points.length} kayıt var.<br>Gerçek piyasa kapanışlarını görmek için yukarıdaki <strong>"CoinGecko Geçmiş Çek"</strong> butonuna basabilirsiniz.`;
+        } else {
+          emptyEl.innerHTML = `<strong>${escapeHtml(active.name)}</strong> için henüz yalnızca <strong>${points.length}</strong> gerçek kapanış kaydı var.<br>Zamanla otomatik birikecektir veya <strong>Güvenlik → CSV Seç &amp; Yükle</strong> ile gerçek TEFAS geçmişini aktarabilirsiniz.`;
+        }
+        metaEl.textContent = 'Tahmini veri gösterilmez.';
+        return;
+      }
+
+      canvas.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+      const cols = chartColors();
+      const first = points[0][1];
+      const last = points[points.length - 1][1];
+      const pct = first > 0 ? ((last - first) / first) * 100 : 0;
+      const extraGold = active.cgId === 'pax-gold' && active.unit !== 'g'
+        ? ` • 1 gr ≈ ${(last / TROY_OZ_GRAM).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ₺`
+        : '';
+      metaEl.textContent = `${source} (${points.length} nokta) • Dönem: ${formatPct(pct)}${extraGold}`;
+
+      if (window.Chart) {
+        charts.perf = new Chart(canvas, {
+          type: 'line',
+          data: {
+            labels: points.map(([d]) => d.slice(5)),
+            datasets: [{
+              label: active.name,
+              data: points.map(([, v]) => v),
+              borderColor: cols.sky,
+              backgroundColor: 'rgba(56,189,248,0.12)',
+              fill: true,
+              tension: 0.2,
+              pointRadius: points.length > 60 ? 0 : 2.5,
+              borderWidth: 2.2,
+            }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${Number(ctx.parsed.y).toLocaleString('tr-TR', { maximumFractionDigits: 6 })} ₺`,
+                },
+              },
+            },
+            scales: {
+              x: { ticks: { color: cols.text, maxTicksLimit: 8 }, grid: { display: false } },
+              y: { ticks: { color: cols.text }, grid: { color: cols.grid } },
+            },
+          },
+        });
+      }
+    }
+
+    function renderDonuts(visibleAssets, totalTry) {
+      const palette = ['#14b8a6', '#38bdf8', '#fbbf24', '#a78bfa', '#fb7185', '#34d399', '#f97316'];
+      const buildMap = (keyFn) => {
+        const map = {};
+        visibleAssets.forEach(a => {
+          const k = keyFn(a);
+          map[k] = (map[k] || 0) + getAssetValueTry(a);
+        });
+        return Object.entries(map).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+      };
+
+      const renderOne = (key, canvasId, entries) => {
+        const canvas = document.getElementById(canvasId);
+        if (charts[key]) { charts[key].destroy(); charts[key] = null; }
+        if (!window.Chart || !canvas || entries.length === 0) return;
+        const cols = chartColors();
+        charts[key] = new Chart(canvas, {
+          type: 'doughnut',
+          data: {
+            labels: entries.map(([k]) => k),
+            datasets: [{ data: entries.map(([, v]) => v), backgroundColor: palette, borderWidth: 0 }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: {
+              legend: { position: 'bottom', labels: { color: cols.text, boxWidth: 10, font: { size: 11 } } },
+              tooltip: {
+                enabled: !state.privacyMode,
+                callbacks: {
+                  label: (ctx) => {
+                    const v = Number(ctx.parsed);
+                    const pct = totalTry > 0 ? (v / totalTry) * 100 : 0;
+                    return `${ctx.label}: ${formatMoney(v)} (%${pct.toFixed(1)})`;
+                  },
+                },
+              },
+            },
+          },
+        });
+      };
+
+      renderOne('platform', 'donutPlatformCanvas', buildMap(a => a.platform || 'Diğer'));
+      renderOne('category', 'donutCategoryCanvas', buildMap(a => a.category || 'Diğer'));
+    }
+
+    function renderLedger(visibleAssets, totalTry) {
+      const tabsEl = document.getElementById('platformTabs');
+      const platforms = ['Tümü', ...new Set(visibleAssets.map(a => a.platform || 'Diğer'))];
+      if (!platforms.includes(state.selectedPlatform)) state.selectedPlatform = 'Tümü';
+      tabsEl.innerHTML = platforms.map(p => `
+        <button type="button" class="pill ${p === state.selectedPlatform ? 'active' : ''}" data-plat="${escapeHtml(p)}">${escapeHtml(p)}</button>
+      `).join('');
+      tabsEl.querySelectorAll('.pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPlatform = btn.dataset.plat;
+          renderLedger(visibleAssets, totalTry);
+        });
+      });
+
+      const query = (document.getElementById('ledgerSearch').value || '').trim().toLowerCase();
+      const filtered = visibleAssets.filter(a => {
+        if (state.selectedPlatform !== 'Tümü' && (a.platform || 'Diğer') !== state.selectedPlatform) return false;
+        if (!query) return true;
+        return `${a.name} ${a.tefasCode || ''} ${a.platform || ''} ${a.category || ''}`.toLowerCase().includes(query);
+      }).sort((a, b) => getAssetValueTry(b) - getAssetValueTry(a));
+
+      const tbody = document.getElementById('ledgerBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:24px;" class="muted">Bu filtrede varlık bulunamadı.</td></tr>`;
+        document.getElementById('ledgerFooterSummary').innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(a => {
+        const valTry = getAssetValueTry(a);
+        const share = totalTry > 0 ? (valTry / totalTry) * 100 : 0;
+        const p1d = a.perf && typeof a.perf['1d'] === 'number' ? a.perf['1d'] : 0;
+        const isDep = a.category === 'Vadeli Hesap' && a.deposit;
+
+        let qtyDisplay = '';
+        let priceDisplay = '';
+        let plDisplay = '—';
+        if (isDep) {
+          const c = calculateDeposit(a.deposit);
+          const sym = a.deposit.currency === 'USD' ? '$' : a.deposit.currency === 'EUR' ? '€' : '₺';
+          qtyDisplay = state.privacyMode ? '•••' : `${c.principal.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${sym}`;
+          priceDisplay = `%${c.rate} (${c.daysLeft}g)`;
+          plDisplay = state.privacyMode ? '•••' : `<span class="pos">+${c.netAccrued.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${sym}</span>`;
+        } else {
+          const goldExtra = a.cgId === 'pax-gold' && a.unit === 'oz' && !state.privacyMode
+            ? `<div class="field-hint">${(a.qty * TROY_OZ_GRAM).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} gr</div>`
+            : (a.category === 'Altın / Emtia' && a.unit === 'g' && !state.privacyMode
+              ? `<div class="field-hint">${(a.qty / TROY_OZ_GRAM).toLocaleString('tr-TR', { maximumFractionDigits: 4 })} ons</div>`
+              : '');
+          qtyDisplay = `${formatQty(a.qty)} ${escapeHtml(a.unit || '')}${goldExtra}`;
+          priceDisplay = formatRawTry(a.unitPrice, a.unitPrice < 10 ? 6 : 2);
+          if (a.cgId === 'pax-gold' && a.unit === 'oz' && !state.privacyMode) {
+            priceDisplay += `<div class="field-hint">gr: ${(a.unitPrice / TROY_OZ_GRAM).toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺</div>`;
+          }
+          if (a.avgCost > 0 && !state.privacyMode) {
+            const costTry = a.qty * a.avgCost;
+            const pl = valTry - costTry;
+            const plPct = costTry > 0 ? (pl / costTry) * 100 : 0;
+            plDisplay = `<div class="${pl >= 0 ? 'pos' : 'neg'}">${pl >= 0 ? '+' : ''}${formatMoney(pl)} (${formatPct(plPct)})</div><div class="field-hint">Ort: ${a.avgCost.toLocaleString('tr-TR', { maximumFractionDigits: a.avgCost < 10 ? 4 : 2 })} ₺</div>`;
+          }
+        }
+
+        const badge = a.tefasCode
+          ? `<span class="badge badge-accent">${escapeHtml(a.tefasCode)}</span>`
+          : (a.cgId ? `<span class="badge badge-sky">Canlı</span>` : '');
+        const safeName = state.privacyMode && isDep ? 'Gizli Vadeli Hesap' : escapeHtml(a.name);
+
+        return `
+          <tr>
+            <td><strong>${safeName}</strong> ${badge}<div class="field-hint">${escapeHtml(a.priceSource || (isDep ? 'Vadeli Hesap' : 'Manuel'))}</div></td>
+            <td><div>${escapeHtml(a.platform || 'Diğer')}</div><div class="field-hint">${escapeHtml(a.category || '')}</div></td>
+            <td class="num tabular">${qtyDisplay}</td>
+            <td class="num tabular">${priceDisplay}</td>
+            <td class="num tabular"><strong>${formatMoney(valTry)}</strong></td>
+            <td class="num tabular">%${state.privacyMode ? '••' : share.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}</td>
+            <td class="num tabular ${p1d > 0 ? 'pos' : p1d < 0 ? 'neg' : 'muted'}">${isDep ? '—' : formatPct(p1d)}</td>
+            <td class="num tabular">${plDisplay}</td>
+            <td class="num">
+              <button type="button" class="btn btn-sm" data-edit-id="${escapeHtml(a.id)}">Düzenle</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-edit-id]').forEach(btn => {
+        btn.addEventListener('click', () => openEditAssetModal(btn.dataset.editId));
+      });
+
+      const subTotal = filtered.reduce((s, a) => s + getAssetValueTry(a), 0);
+      document.getElementById('ledgerFooterSummary').innerHTML = `
+        <span>Gösterilen: ${filtered.length} varlık</span>
+        <span class="tabular">Ara Toplam: ${formatMoney(subTotal)}</span>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // İşlemler, Kategori & Dinamik Formlar
+    // -----------------------------------------------------------------------
+    function syncCategoryDropdown() {
+      const sel = document.getElementById('naCategory');
+      if (!sel) return;
+      const cur = sel.value;
+      const opts = [
+        { v: 'Katılım Fonu', l: 'Katılım Fonu (TEFAS)' },
+        { v: 'TEFAS Yatırım Fonu', l: 'TEFAS Yatırım Fonu' },
+        { v: 'Kripto', l: 'Kripto Para' },
+        { v: 'Altın / Emtia', l: 'Altın / Emtia' },
+        { v: 'Döviz / Nakit', l: 'Döviz / Nakit' },
+      ];
+      if (state.settings.enableDeposits) {
+        opts.push({ v: 'Vadeli Hesap', l: 'Vadeli Hesap / Mevduat' });
+      }
+      sel.innerHTML = opts.map(o => `<option value="${o.v}">${o.l}</option>`).join('');
+      if (opts.some(o => o.v === cur)) sel.value = cur;
+      updateNewAssetFormFields();
+    }
+
+    function updateNewAssetFormFields() {
+      const cat = document.getElementById('naCategory').value;
+      const isFund = cat === 'Katılım Fonu' || cat === 'TEFAS Yatırım Fonu';
+      const isCrypto = cat === 'Kripto';
+      const isGold = cat === 'Altın / Emtia';
+      const isDep = cat === 'Vadeli Hesap' && state.settings.enableDeposits;
+
+      document.getElementById('naTefasWrap').classList.toggle('hidden', !isFund);
+      document.getElementById('naCryptoWrap').classList.toggle('hidden', !isCrypto);
+      document.getElementById('naGoldUnitWrap').classList.toggle('hidden', !isGold);
+      document.getElementById('naDepositWrap').classList.toggle('hidden', !isDep);
+      document.getElementById('naStandardFields').classList.toggle('hidden', isDep);
+
+      if (isFund) document.getElementById('naUnit').value = 'lot';
+      if (isGold) document.getElementById('naUnit').value = document.getElementById('naGoldUnit').value || 'oz';
+      if (isDep) updateDepositPreview();
+    }
+
+    function updateDepositPreview() {
+      const principal = parseTrNumber(document.getElementById('depPrincipal').value, 'money');
+      const currency = document.getElementById('depCurrency').value;
+      const startDate = document.getElementById('depStartDate').value;
+      const endDate = document.getElementById('depEndDate').value;
+      const rate = parseTrNumber(document.getElementById('depRate').value, 'qty');
+      const period = document.getElementById('depPeriod').value;
+      const compounding = document.getElementById('depCompounding').value;
+      const taxRate = parseTrNumber(document.getElementById('depTaxRate').value, 'qty');
+      const box = document.getElementById('depPreviewBox');
+
+      if (!(principal > 0) || !startDate || !endDate || !(rate >= 0)) {
+        box.textContent = 'Anapara, tarihler ve oran girildiğinde vade sonu net getiri burada hesaplanır.';
+        return;
+      }
+      const c = calculateDeposit({ principal, currency, startDate, endDate, rate, period, compounding, taxRate: Number.isFinite(taxRate) ? taxRate : 0 });
+      const sym = currency === 'USD' ? '$' : currency === 'EUR' ? '€' : '₺';
+      box.textContent = `Süre: ${c.totalDays} gün • Bugüne dek net biriken: +${c.netAccrued.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${sym} • Vade sonu net toplam: ${c.maturityNative.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${sym}`;
+    }
+
+    function populateDatalists() {
+      const tefasDl = document.getElementById('tefasDatalist');
+      if (tefasDl && marketData && marketData.all_funds) {
+        tefasDl.innerHTML = Object.entries(marketData.all_funds).slice(0, 2500).map(([code, arr]) =>
+          `<option value="${escapeHtml(code)}">${escapeHtml(arr[3] || code)} — ${arr[0]} ₺</option>`
+        ).join('');
+      }
+      const cryptoDl = document.getElementById('cryptoDatalist');
+      if (cryptoDl) {
+        cryptoDl.innerHTML = CRYPTO_CATALOG.map(c => `<option value="${c.name} (${c.symbol})"></option>`).join('');
+      }
+    }
+
+    function renderTradeDropdowns(visibleAssets) {
+      const sel = document.getElementById('qtAsset');
+      const prev = sel.value;
+      const nonDep = visibleAssets.filter(a => a.category !== 'Vadeli Hesap');
+      sel.innerHTML = nonDep.length === 0
+        ? `<option value="">Önce varlık ekleyin</option>`
+        : nonDep.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)} (${escapeHtml(a.platform)})</option>`).join('');
+      if (nonDep.some(a => a.id === prev)) sel.value = prev;
+      if (!document.getElementById('qtDate').value) document.getElementById('qtDate').value = todayLocalIso();
+      if (!document.getElementById('depStartDate').value) document.getElementById('depStartDate').value = todayLocalIso();
+      if (!document.getElementById('depEndDate').value) {
+        const d = new Date(); d.setDate(d.getDate() + 32);
+        document.getElementById('depEndDate').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+    }
+
+    function renderTxLedger() {
+      const tbody = document.getElementById('txLedgerBody');
+      if (state.transactions.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:18px;" class="muted">Henüz kaydedilmiş işlem yok.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = [...state.transactions].reverse().slice(0, 80).map(tx => {
+        const typeLbl = tx.type === 'buy' ? '<span class="pos">Alım</span>' : tx.type === 'sell' ? '<span class="neg">Satım</span>' : '<span class="badge">Fiyat</span>';
+        return `
+          <tr>
+            <td class="tabular">${escapeHtml(tx.date)}</td>
+            <td><strong>${escapeHtml(tx.assetName)}</strong></td>
+            <td>${typeLbl}</td>
+            <td class="num tabular">${formatQty(tx.qty)}</td>
+            <td class="num tabular">${formatRawTry(tx.price, tx.price < 10 ? 6 : 2)}</td>
+            <td class="num tabular">${formatRawTry(tx.fee || 0)}</td>
+            <td class="muted">${escapeHtml(tx.note || '')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // Simülatör
+    // -----------------------------------------------------------------------
+    function renderSimulator(totalTry) {
+      const monthlyAdd = Math.max(0, parseTrNumber(document.getElementById('simMonthlyAdd').value, 'money') || 0);
+      const months = Number(document.getElementById('simMonths').value) || 12;
+      const fundShare = (Number(document.getElementById('simFundShare').value) || 0) / 100;
+      const fundRate = (Number(document.getElementById('simFundRate').value) || 0) / 100;
+      const otherRate = (Number(document.getElementById('simOtherRate').value) || 0) / 100;
+
+      document.getElementById('simMonthsVal').textContent = `${months} Ay`;
+      document.getElementById('simFundShareVal').textContent = `%${Math.round(fundShare * 100)}`;
+      document.getElementById('simFundRateVal').textContent = `%${(fundRate * 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('simOtherRateVal').textContent = `%${(otherRate * 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      let balFund = totalTry * fundShare;
+      let balOther = totalTry * (1 - fundShare);
+      let totalContrib = totalTry;
+      const labels = ['Bugün'];
+      const totals = [roundTo(convertFromTry(totalTry), 2)];
+      const contribs = [roundTo(convertFromTry(totalTry), 2)];
+
+      for (let m = 1; m <= months; m++) {
+        balFund = balFund * (1 + fundRate) + monthlyAdd * fundShare;
+        balOther = balOther * (1 + otherRate) + monthlyAdd * (1 - fundShare);
+        totalContrib += monthlyAdd;
+        labels.push(`${m}. Ay`);
+        totals.push(roundTo(convertFromTry(balFund + balOther), 2));
+        contribs.push(roundTo(convertFromTry(totalContrib), 2));
+      }
+
+      const endTotal = balFund + balOther;
+      const gain = endTotal - totalContrib;
+      document.getElementById('simTotalContrib').textContent = formatMoney(totalContrib);
+      document.getElementById('simProjectedTotal').textContent = formatMoney(endTotal);
+      const gainEl = document.getElementById('simProjectedGain');
+      gainEl.textContent = state.privacyMode ? '••••' : `${gain >= 0 ? '+' : ''}${formatMoney(gain)}`;
+      gainEl.className = `tabular ${gain >= 0 ? 'pos' : 'neg'}`;
+
+      const canvas = document.getElementById('simChartCanvas');
+      if (charts.sim) { charts.sim.destroy(); charts.sim = null; }
+      if (!window.Chart || !canvas) return;
+      const cols = chartColors();
+      charts.sim = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Tahmini Toplam', data: totals, borderColor: cols.accent, backgroundColor: 'rgba(20,184,166,0.14)', fill: true, tension: 0.25, borderWidth: 2.5 },
+            { label: 'Yatırılan Anapara', data: contribs, borderColor: cols.text, borderDash: [5, 5], tension: 0.1, borderWidth: 1.8, pointRadius: 0 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: cols.text } }, tooltip: { enabled: !state.privacyMode } },
+          scales: {
+            x: { ticks: { color: cols.text, maxTicksLimit: 10 }, grid: { display: false } },
+            y: { ticks: { color: cols.text, callback: (v) => state.privacyMode ? '•••' : Number(v).toLocaleString('tr-TR', { maximumFractionDigits: 0 }) }, grid: { color: cols.grid } },
+          },
+        },
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // Küresel Haber, Takvim & Tüm TEFAS Fon Arama
+    // -----------------------------------------------------------------------
+    function renderNewsTab() {
+      const box = document.getElementById('newsAiSummaryBox');
+      const badge = document.getElementById('newsAiModeBadge');
+      const list = document.getElementById('newsHeadlinesList');
+      const cal = document.getElementById('newsCalendarList');
+      const mBody = document.getElementById('newsMarketsBody');
+
+      const ai = marketData && marketData.ai_summary;
+      if (ai && Array.isArray(ai.bullets)) {
+        badge.textContent = ai.mode === 'gemini_ai' ? `Gemini AI • ${ai.model}` : 'Kural Tabanlı Özet';
+        box.innerHTML = `<strong style="font-size:14px;">${escapeHtml(ai.headline || '')}</strong><ul class="ai-list">${
+          ai.bullets.map(b => `<li class="ai-item"><span class="ai-tag">${escapeHtml(b.tag)}</span><span>${escapeHtml(b.text)}</span></li>`).join('')
+        }</ul>`;
+      } else {
+        badge.textContent = 'Bekleniyor';
+        box.innerHTML = `<span class="muted" style="font-size:13px;">Ajan henüz özet üretmedi.</span>`;
+      }
+
+      const news = (marketData && marketData.news) || [];
+      list.innerHTML = news.length === 0
+        ? `<p class="muted" style="font-size:13px;">Henüz haber akışı yok.</p>`
+        : news.map(n => `
+          <a class="news-item" href="${escapeHtml(safeUrl(n.link))}" target="_blank" rel="noopener noreferrer">
+            <div class="flex-between">
+              <span class="badge">${escapeHtml(n.region.toUpperCase())} • ${escapeHtml(n.source)}</span>
+              <span class="field-hint" style="margin:0;">${escapeHtml((n.published || '').slice(0, 22))}</span>
+            </div>
+            <p class="news-title">${escapeHtml(n.title)}</p>
+          </a>
+        `).join('');
+
+      const calendar = (marketData && marketData.calendar) || [];
+      cal.innerHTML = calendar.length === 0
+        ? `<p class="muted" style="font-size:13px;">Bu hafta için beklenen yüksek etkili takvim verisi bulunamadı veya kaynak geçici olarak kapalı.</p>`
+        : calendar.map(ev => `
+          <div class="modal-section" style="margin-top:0;padding:10px 12px;">
+            <div class="flex-between">
+              <span class="badge ${ev.impact === 'High' ? 'badge-err' : 'badge-warn'}">${escapeHtml(ev.country)} • ${escapeHtml(ev.impact)}</span>
+              <span class="field-hint tabular" style="margin:0;">${escapeHtml(ev.date.replace('T', ' ').slice(0, 16))}</span>
+            </div>
+            <div style="font-size:13px;font-weight:700;margin-top:5px;">${escapeHtml(ev.title)}</div>
+            ${(ev.forecast || ev.previous) ? `<div class="field-hint">Beklenti: ${escapeHtml(ev.forecast || '-')} • Önceki: ${escapeHtml(ev.previous || '-')}</div>` : ''}
+          </div>
+        `).join('');
+
+      const markets = (marketData && marketData.markets) ? Object.values(marketData.markets) : [];
+      mBody.innerHTML = markets.slice(0, 12).map(m => `
+        <tr>
+          <td><strong>${escapeHtml(m.symbol)}</strong><div class="field-hint">${escapeHtml(m.name)}</div></td>
+          <td class="num tabular">${Number(m.price).toLocaleString('tr-TR', { maximumFractionDigits: m.price < 10 ? 4 : 2 })} ₺</td>
+          <td class="num tabular ${m['1d'] >= 0 ? 'pos' : 'neg'}">${formatPct(m['1d'])}</td>
+          <td class="num tabular ${m['30d'] >= 0 ? 'pos' : 'neg'}">${formatPct(m['30d'])}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderFundExplorer() {
+      const tbody = document.getElementById('fundExplorerBody');
+      const countEl = document.getElementById('fundExplorerCount');
+      const all = (marketData && marketData.all_funds) ? Object.entries(marketData.all_funds) : [];
+      if (all.length === 0) {
+        countEl.textContent = 'TEFAS fon listesi data.json yüklendikten sonra aktif olur.';
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:18px;" class="muted">Fon listesi henüz yüklenmedi.</td></tr>`;
+        return;
+      }
+      const q = (document.getElementById('fundExplorerSearch').value || '').trim().toLowerCase();
+      const filtered = q
+        ? all.filter(([code, arr]) => code.toLowerCase().includes(q) || String(arr[3] || '').toLowerCase().includes(q))
+        : all.filter(([code]) => marketData.tracked_funds ? marketData.tracked_funds.includes(code) : true);
+      countEl.textContent = `Toplam ${all.length} YAT fonu mevcut • Gösterilen: ${Math.min(filtered.length, 40)}`;
+      tbody.innerHTML = filtered.slice(0, 40).map(([code, arr]) => `
+        <tr>
+          <td><span class="badge badge-accent">${escapeHtml(code)}</span></td>
+          <td>${escapeHtml(arr[3] || code)}</td>
+          <td class="tabular muted">${escapeHtml(arr[1] || '')}</td>
+          <td class="num tabular">${Number(arr[0]).toLocaleString('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 6 })} ₺</td>
+          <td class="num tabular ${arr[2] >= 0 ? 'pos' : 'neg'}">${formatPct(arr[2] || 0)}</td>
+          <td class="num"><button type="button" class="btn btn-sm" data-quick-add-fund="${escapeHtml(code)}">Ekle</button></td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-quick-add-fund]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.quickAddFund;
+          const info = findFundInfo(code);
+          switchTab('trade');
+          document.getElementById('naCategory').value = 'TEFAS Yatırım Fonu';
+          updateNewAssetFormFields();
+          document.getElementById('naTefasCode').value = code;
+          if (info) {
+            document.getElementById('naName').value = info.name;
+            document.getElementById('naPrice').value = String(info.price).replace('.', ',');
+            document.getElementById('naTefasStatus').textContent = `${info.name} • Son fiyat: ${info.price} ₺ (${info.date})`;
+          }
+        });
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // Modallar: Düzenleme, Hedef, Ayarlar, PIN, AES-GCM Yedek, CSV
+    // -----------------------------------------------------------------------
+    function openEditAssetModal(id) {
+      const a = state.assets.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('eaId').value = a.id;
+      document.getElementById('eaName').value = a.name || '';
+      document.getElementById('eaPlatform').value = a.platform || '';
+      document.getElementById('eaQty').value = a.category === 'Vadeli Hesap' && a.deposit ? String(a.deposit.principal) : String(a.qty ?? 0);
+      document.getElementById('eaPrice').value = String(a.unitPrice ?? 0);
+      document.getElementById('eaAvgCost').value = a.avgCost ? String(a.avgCost) : '';
+      document.getElementById('modalEditAsset').classList.remove('hidden');
+    }
+
+    function updateSettingsUi() {
+      document.getElementById('toggleEnableDeposits').checked = Boolean(state.settings.enableDeposits);
+      document.getElementById('backupStatusText').textContent = state.lastBackupAt
+        ? `Son: ${state.lastBackupAt.slice(0, 10)}`
+        : 'Henüz yedek alınmadı';
+      document.getElementById('pinStatusText').textContent = state.pinHash ? 'Aktif' : 'Kapalı';
+    }
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function encryptBackup(obj, password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const keyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
+        keyMat,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt']
+      );
+      const plain = new TextEncoder().encode(JSON.stringify(obj));
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain);
+      const b64 = (arr) => btoa(String.fromCharCode(...new Uint8Array(arr)));
+      return { encrypted: true, alg: 'AES-GCM-256', salt: b64(salt), iv: b64(iv), data: b64(cipher) };
+    }
+
+    async function decryptBackup(payload, password) {
+      const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+      const salt = unb64(payload.salt);
+      const iv = unb64(payload.iv);
+      const data = unb64(payload.data);
+      const keyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
+        keyMat,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const dec = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+      return JSON.parse(new TextDecoder().decode(dec));
+    }
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function validateImportedState(obj) {
+      if (!obj || typeof obj !== 'object' || !Array.isArray(obj.assets)) {
+        throw new Error('Geçersiz yedek dosya formatı.');
+      }
+      // Zararli metin / bozuk alan temizligi
+      const cleanAssets = obj.assets.map((a, i) => ({
+        id: String(a.id || `imp-${Date.now()}-${i}`),
+        name: String(a.name || 'Varlık').slice(0, 80),
+        platform: String(a.platform || 'Diğer').slice(0, 40),
+        category: String(a.category || 'Diğer').slice(0, 40),
+        unit: String(a.unit || 'adet').slice(0, 12),
+        qty: Math.max(0, Number(a.qty) || 0),
+        unitPrice: Math.max(0, Number(a.unitPrice) || 0),
+        avgCost: a.avgCost ? Math.max(0, Number(a.avgCost) || 0) : 0,
+        tefasCode: a.tefasCode ? String(a.tefasCode).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) : null,
+        cgId: a.cgId ? String(a.cgId).toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) : null,
+        deposit: a.deposit && typeof a.deposit === 'object' ? a.deposit : null,
+        perf: a.perf && typeof a.perf === 'object' ? a.perf : { '1d': 0 },
+      }));
+      return {
+        ...createDefaultState(false),
+        ...obj,
+        onboarded: true,
+        isDemo: false,
+        assets: cleanAssets,
+        transactions: Array.isArray(obj.transactions) ? obj.transactions : [],
+        portfolioHistory: Array.isArray(obj.portfolioHistory) ? obj.portfolioHistory : [],
+        customFundHistory: obj.customFundHistory && typeof obj.customFundHistory === 'object' ? obj.customFundHistory : {},
+      };
+    }
+
+    function parseTefasCsv(text) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const out = {};
+      for (const line of lines) {
+        const sep = line.includes(';') ? ';' : ',';
+        const cols = line.split(sep).map(c => c.replace(/^"|"$/g, '').trim());
+        if (cols.length < 2) continue;
+        let iso = '';
+        let price = NaN;
+        for (const c of cols) {
+          if (!iso && /^\d{2}\.\d{2}\.\d{4}$/.test(c)) {
+            const [d, m, y] = c.split('.');
+            iso = `${y}-${m}-${d}`;
+          } else if (!iso && /^\d{4}-\d{2}-\d{2}$/.test(c)) {
+            iso = c;
+          } else if (!Number.isFinite(price)) {
+            const n = parseTrNumber(c, 'qty');
+            if (Number.isFinite(n) && n > 0 && n < 100000) price = n;
+          }
+        }
+        if (iso && Number.isFinite(price) && price > 0) out[iso] = roundTo(price, 6);
+      }
+      return out;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      ['dashboard', 'trade', 'sim', 'news'].forEach(id => {
+        document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tabName);
+      });
+      if (tabName === 'sim') {
+        const total = getVisibleAssets().reduce((s, a) => s + getAssetValueTry(a), 0);
+        renderSimulator(total);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // Event Bağlantıları
+    // -----------------------------------------------------------------------
+    function bindEvents() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('btnJumpNews').addEventListener('click', () => switchTab('news'));
+
+      document.querySelectorAll('.currency-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currency = btn.dataset.cur;
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.getElementById('btnRefreshLive').addEventListener('click', () => loadRemoteData(true));
+      document.getElementById('btnPrivacy').addEventListener('click', () => {
+        state.privacyMode = !state.privacyMode;
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        renderAll();
+      });
+
+      // Grafik zaman aralıkları
+      document.querySelectorAll('.pf-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pf-range-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.portfolioRangeDays = Number(btn.dataset.days);
+          saveState();
+          renderPortfolioChart();
+        });
+      });
+      document.querySelectorAll('.perf-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.perf-range-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.perfRangeDays = Number(btn.dataset.days);
+          saveState();
+          renderPerfSection(getVisibleAssets());
+        });
+      });
+      document.getElementById('btnFetchCgHistory').addEventListener('click', fetchCoinGeckoHistoryOnDemand);
+      document.getElementById('ledgerSearch').addEventListener('input', () => {
+        const vis = getVisibleAssets();
+        renderLedger(vis, vis.reduce((s, a) => s + getAssetValueTry(a), 0));
+      });
+      document.getElementById('fundExplorerSearch').addEventListener('input', renderFundExplorer);
+
+      // Yeni varlık dinamik alanları
+      document.getElementById('naCategory').addEventListener('change', updateNewAssetFormFields);
+      document.getElementById('naGoldUnit').addEventListener('change', () => {
+        document.getElementById('naUnit').value = document.getElementById('naGoldUnit').value;
+      });
+      document.getElementById('naTefasCode').addEventListener('input', (e) => {
+        const code = e.target.value.trim().toUpperCase();
+        const st = document.getElementById('naTefasStatus');
+        if (!code) { st.textContent = 'Kod yazdığınızda güncel fiyat otomatik dolar.'; return; }
+        const info = findFundInfo(code);
+        if (info) {
+          document.getElementById('naName').value = info.name;
+          document.getElementById('naPrice').value = String(info.price).replace('.', ',');
+          st.textContent = info.tracked
+            ? `✓ ${info.name} • Fiyat: ${info.price} ₺ (${info.date}) • Geçmiş grafik aktif`
+            : `✓ ${info.name} • Fiyat: ${info.price} ₺ (${info.date}) • Günlük fiyat otomatik güncellenir`;
+          st.style.color = 'var(--emerald)';
+        } else {
+          st.textContent = `⚠ "${code}" kodu şu an data.json YAT listesinde bulunamadı. Fiyatı manuel girebilirsiniz (EMK/BYF fonu ise funds.json dosyasına eklenmelidir).`;
+          st.style.color = 'var(--amber)';
+        }
+      });
+
+      document.getElementById('naCryptoSearch').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const match = CRYPTO_CATALOG.find(c =>
+          `${c.name} (${c.symbol})`.toLowerCase() === q || c.symbol.toLowerCase() === q || c.name.toLowerCase() === q
+        );
+        if (match) {
+          document.getElementById('naCgId').value = match.id;
+          document.getElementById('naCgIdDisplay').textContent = match.id;
+          document.getElementById('naName').value = match.name;
+          document.getElementById('naUnit').value = match.symbol;
+          const m = marketData && marketData.markets && marketData.markets[match.id];
+          if (m && m.price > 0) document.getElementById('naPrice').value = String(m.price).replace('.', ',');
+        }
+      });
+
+      ['depPrincipal', 'depCurrency', 'depStartDate', 'depEndDate', 'depRate', 'depPeriod', 'depCompounding', 'depTaxRate'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          if (id === 'depCurrency' || id === 'depStartDate' || id === 'depEndDate') {
+            const s = parseLocalDate(document.getElementById('depStartDate').value);
+            const e = parseLocalDate(document.getElementById('depEndDate').value);
+            if (s && e) {
+              const defTax = defaultStopajForCurrency(document.getElementById('depCurrency').value, Math.max(0, diffDaysLocal(s, e)));
+              document.getElementById('depTaxRate').value = String(defTax).replace('.', ',');
+            }
+          }
+          updateDepositPreview();
+        });
+      });
+
+      // Yeni varlık kaydet
+      document.getElementById('formNewAsset').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('naName').value.trim();
+        const platform = document.getElementById('naPlatform').value;
+        const category = document.getElementById('naCategory').value;
+        if (!name) return showToast('Varlık adı gerekli.', 'warn');
+
+        const newAsset = {
+          id: `asset-${Date.now()}`,
+          name,
+          platform,
+          category,
+          unit: document.getElementById('naUnit').value.trim() || 'adet',
+          qty: 0,
+          unitPrice: 0,
+          avgCost: 0,
+          tefasCode: null,
+          cgId: null,
+          perf: { '1d': 0, '7d': 0, '30d': 0 },
+        };
+
+        if (category === 'Vadeli Hesap' && state.settings.enableDeposits) {
+          const principal = parseTrNumber(document.getElementById('depPrincipal').value, 'money');
+          const rate = parseTrNumber(document.getElementById('depRate').value, 'qty');
+          const taxRate = parseTrNumber(document.getElementById('depTaxRate').value, 'qty');
+          const startDate = document.getElementById('depStartDate').value;
+          const endDate = document.getElementById('depEndDate').value;
+          if (!(principal > 0) || !startDate || !endDate || !(rate >= 0)) {
+            return showToast('Lütfen anapara, tarihler ve geçerli oran girin.', 'warn');
+          }
+          newAsset.deposit = {
+            principal,
+            currency: document.getElementById('depCurrency').value,
+            startDate,
+            endDate,
+            rate,
+            period: document.getElementById('depPeriod').value,
+            compounding: document.getElementById('depCompounding').value,
+            taxRate: Number.isFinite(taxRate) ? taxRate : 0,
+            maturityAction: document.getElementById('depMaturityAction').value,
+          };
+          newAsset.unit = newAsset.deposit.currency;
+        } else {
+          const qty = parseTrNumber(document.getElementById('naQty').value, 'qty');
+          const price = parseTrNumber(document.getElementById('naPrice').value, 'qty');
+          if (!(qty >= 0) || !(price >= 0)) return showToast('Lütfen geçerli miktar ve fiyat girin.', 'warn');
+          newAsset.qty = qty;
+          newAsset.unitPrice = price;
+          newAsset.avgCost = price;
+          if (category === 'Katılım Fonu' || category === 'TEFAS Yatırım Fonu') {
+            const code = document.getElementById('naTefasCode').value.trim().toUpperCase();
+            if (code) newAsset.tefasCode = code;
+          } else if (category === 'Kripto') {
+            const cid = document.getElementById('naCgId').value.trim();
+            if (cid) newAsset.cgId = cid;
+          } else if (category === 'Altın / Emtia') {
+            newAsset.unit = document.getElementById('naGoldUnit').value || 'oz';
+            newAsset.cgId = 'pax-gold';
+          }
+        }
+
+        state.isDemo = false;
+        state.assets.push(newAsset);
+        state.selectedPerfAssetId = newAsset.id;
+        e.target.reset();
+        updateNewAssetFormFields();
+        recordDailySnapshot();
+        saveState();
+        renderAll();
+        showToast(`${name} portföyünüze eklendi.`, 'success');
+        switchTab('dashboard');
+      });
+
+      // Hızlı işlem kaydet
+      document.getElementById('qtType').addEventListener('change', (e) => {
+        const isPrice = e.target.value === 'set_price';
+        document.getElementById('qtQtyWrap').classList.toggle('hidden', isPrice);
+        document.getElementById('qtFeeWrap').classList.toggle('hidden', isPrice);
+      });
+      document.getElementById('formQuickTrade').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const asset = state.assets.find(a => a.id === document.getElementById('qtAsset').value);
+        if (!asset) return showToast('Varlık seçin.', 'warn');
+        const type = document.getElementById('qtType').value;
+        const price = parseTrNumber(document.getElementById('qtPrice').value, 'qty');
+        const qty = type === 'set_price' ? 0 : parseTrNumber(document.getElementById('qtQty').value, 'qty');
+        const fee = parseTrNumber(document.getElementById('qtFee').value, 'money') || 0;
+        const date = document.getElementById('qtDate').value || todayLocalIso();
+        const note = document.getElementById('qtNote').value.trim();
+
+        if (!(price > 0)) return showToast('Geçerli fiyat girin.', 'warn');
+        if (type !== 'set_price' && !(qty > 0)) return showToast('Geçerli miktar girin.', 'warn');
+
+        if (type === 'buy') {
+          const oldCost = (asset.avgCost || asset.unitPrice || 0) * asset.qty;
+          const newQty = asset.qty + qty;
+          asset.avgCost = newQty > 0 ? (oldCost + qty * price + fee) / newQty : price;
+          asset.qty = roundTo(newQty, 8);
+          asset.unitPrice = price;
+        } else if (type === 'sell') {
+          if (qty > asset.qty + 1e-9) return showToast('Elinizdeki miktardan fazla satamazsınız.', 'warn');
+          asset.qty = Math.max(0, roundTo(asset.qty - qty, 8));
+          asset.unitPrice = price;
+        } else {
+          asset.unitPrice = price;
+        }
+
+        state.isDemo = false;
+        state.transactions.push({ id: `tx-${Date.now()}`, date, assetId: asset.id, assetName: asset.name, type, qty, price, fee, note });
+        e.target.reset();
+        document.getElementById('qtDate').value = todayLocalIso();
+        recordDailySnapshot();
+        saveState();
+        renderAll();
+        showToast('İşlem kaydedildi.', 'success');
+      });
+
+      document.getElementById('btnClearTx').addEventListener('click', () => {
+        if (!confirm('İşlem geçmişi kaydı silinsin mi? (Varlık adetleriniz korunur)')) return;
+        state.transactions = [];
+        saveState();
+        renderTxLedger();
+      });
+
+      // Simülatör kontrolleri
+      ['simMonthlyAdd', 'simMonths', 'simFundShare', 'simFundRate', 'simOtherRate'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          const total = getVisibleAssets().reduce((s, a) => s + getAssetValueTry(a), 0);
+          renderSimulator(total);
+        });
+      });
+
+      // Hedef modalı
+      document.getElementById('btnEditGoal').addEventListener('click', () => {
+        document.getElementById('goalInput').value = String(state.goal.amount || 1000000);
+        document.getElementById('goalCurrency').value = state.goal.currency || 'TRY';
+        document.getElementById('modalGoal').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseGoal').addEventListener('click', () => document.getElementById('modalGoal').classList.add('hidden'));
+      document.getElementById('btnSaveGoal').addEventListener('click', () => {
+        const amt = parseTrNumber(document.getElementById('goalInput').value, 'money');
+        if (!(amt > 0)) return showToast('Geçerli bir hedef tutar girin.', 'warn');
+        state.goal = { amount: amt, currency: document.getElementById('goalCurrency').value };
+        saveState();
+        document.getElementById('modalGoal').classList.add('hidden');
+        renderAll();
+        showToast('Portföy hedefi güncellendi.', 'success');
+      });
+
+      // Varlık düzenleme modalı
+      document.getElementById('btnCloseEditAsset').addEventListener('click', () => document.getElementById('modalEditAsset').classList.add('hidden'));
+      document.getElementById('btnSaveEditAsset').addEventListener('click', () => {
+        const a = state.assets.find(x => x.id === document.getElementById('eaId').value);
+        if (!a) return;
+        a.name = document.getElementById('eaName').value.trim() || a.name;
+        a.platform = document.getElementById('eaPlatform').value.trim() || a.platform;
+        const qtyVal = parseTrNumber(document.getElementById('eaQty').value, a.category === 'Vadeli Hesap' ? 'money' : 'qty');
+        const priceVal = parseTrNumber(document.getElementById('eaPrice').value, 'qty');
+        const avgVal = parseTrNumber(document.getElementById('eaAvgCost').value, 'qty');
+        if (a.category === 'Vadeli Hesap' && a.deposit) {
+          if (qtyVal >= 0) a.deposit.principal = qtyVal;
+        } else {
+          if (qtyVal >= 0) a.qty = qtyVal;
+          if (priceVal >= 0) a.unitPrice = priceVal;
+        }
+        a.avgCost = Number.isFinite(avgVal) && avgVal >= 0 ? avgVal : 0;
+        state.isDemo = false;
+        recordDailySnapshot();
+        saveState();
+        document.getElementById('modalEditAsset').classList.add('hidden');
+        renderAll();
+        showToast('Varlık güncellendi.', 'success');
+      });
+      document.getElementById('btnDeleteAsset').addEventListener('click', () => {
+        const id = document.getElementById('eaId').value;
+        if (!confirm('Bu varlık portföyden silinsin mi?')) return;
+        state.assets = state.assets.filter(a => a.id !== id);
+        state.isDemo = false;
+        recordDailySnapshot();
+        saveState();
+        document.getElementById('modalEditAsset').classList.add('hidden');
+        renderAll();
+        showToast('Varlık silindi.', 'info');
+      });
+
+      // Ayarlar & Güvenlik modalı
+      document.getElementById('btnOpenSettings').addEventListener('click', () => {
+        updateSettingsUi();
+        document.getElementById('modalSettings').classList.remove('hidden');
+      });
+      document.getElementById('btnQuickOpenBackup').addEventListener('click', () => {
+        updateSettingsUi();
+        document.getElementById('modalSettings').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseSettings').addEventListener('click', () => document.getElementById('modalSettings').classList.add('hidden'));
+
+      document.getElementById('toggleEnableDeposits').addEventListener('change', (e) => {
+        state.settings.enableDeposits = e.target.checked;
+        saveState();
+        renderAll();
+        showToast(e.target.checked ? 'Vadeli hesap özelliği açıldı.' : 'Vadeli hesap özelliği gizlendi.', 'info');
+      });
+
+      document.getElementById('btnExportEnc').addEventListener('click', async () => {
+        const pass = document.getElementById('encExportPass').value;
+        if (!pass || pass.length < 4) return showToast('En az 4 karakterli bir yedek şifresi girin.', 'warn');
+        try {
+          const enc = await encryptBackup(state, pass);
+          state.lastBackupAt = new Date().toISOString();
+          saveState();
+          downloadFile(`portfoy-yedek-sifreli-${todayLocalIso()}.json`, JSON.stringify(enc, null, 2));
+          updateSettingsUi();
+          showToast('Şifreli yedek indirildi.', 'success');
+        } catch (err) {
+          showToast('Şifreleme sırasında hata oluştu.', 'error');
+        }
+      });
+
+      document.getElementById('encImportFile').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const pass = document.getElementById('encImportPass').value;
+        if (!pass) { e.target.value = ''; return showToast('Lütfen önce yedek açma şifresini girin.', 'warn'); }
+        try {
+          const payload = JSON.parse(await file.text());
+          const dec = await decryptBackup(payload, pass);
+          state = validateImportedState(dec);
+          saveState();
+          document.getElementById('modalSettings').classList.add('hidden');
+          document.getElementById('modalOnboarding').classList.add('hidden');
+          renderAll();
+          showToast('Şifreli yedek başarıyla yüklendi.', 'success');
+        } catch (err) {
+          showToast('Şifre yanlış veya dosya bozuk.', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('btnExportPlain').addEventListener('click', () => {
+        state.lastBackupAt = new Date().toISOString();
+        saveState();
+        downloadFile(`portfoy-yedek-duz-${todayLocalIso()}.json`, JSON.stringify(state, null, 2));
+        updateSettingsUi();
+        showToast('Düz JSON yedek indirildi (bu dosyayı herkese açık paylaşmayın).', 'warn');
+      });
+
+      document.getElementById('plainImportFile').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          state = validateImportedState(parsed);
+          saveState();
+          renderAll();
+          showToast('Yedek yüklendi.', 'success');
+        } catch (err) {
+          showToast('Geçersiz JSON dosyası.', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('tefasCsvFile').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const code = (document.getElementById('tefasCsvCode').value || 'GPN').trim().toUpperCase();
+        try {
+          const parsed = parseTefasCsv(await file.text());
+          const count = Object.keys(parsed).length;
+          if (count === 0) return showToast('CSV içinde geçerli tarih/fiyat satırı bulunamadı.', 'warn');
+          state.customFundHistory[code] = { ...(state.customFundHistory[code] || {}), ...parsed };
+          saveState();
+          renderPerfSection(getVisibleAssets());
+          showToast(`${code} için ${count} gerçek kapanış verisi aktarıldı.`, 'success');
+        } catch (err) {
+          showToast('CSV dosyası okunamadı.', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      // PIN
+      document.getElementById('btnSetPin').addEventListener('click', async () => {
+        const pin = document.getElementById('pinInput').value.trim();
+        if (!/^\d{4,6}$/.test(pin)) return showToast('PIN 4-6 haneli rakam olmalıdır.', 'warn');
+        const salt = Math.random().toString(36).slice(2, 12);
+        state.pinSalt = salt;
+        state.pinHash = await sha256Hex(`${salt}:${pin}`);
+        document.getElementById('pinInput').value = '';
+        saveState();
+        updateSettingsUi();
+        showToast('PIN kilidi aktif edildi.', 'success');
+      });
+      document.getElementById('btnRemovePin').addEventListener('click', () => {
+        state.pinHash = null;
+        state.pinSalt = null;
+        saveState();
+        updateSettingsUi();
+        showToast('PIN kilidi kaldırıldı.', 'info');
+      });
+      document.getElementById('btnUnlockPin').addEventListener('click', async () => {
+        const pin = document.getElementById('pinLockInput').value.trim();
+        const check = await sha256Hex(`${state.pinSalt || ''}:${pin}`);
+        if (check === state.pinHash) {
+          unlocked = true;
+          document.getElementById('modalPinLock').classList.add('hidden');
+          document.getElementById('pinLockError').textContent = '';
+          loadRemoteData(false);
+        } else {
+          document.getElementById('pinLockError').textContent = 'PIN hatalı.';
+        }
+      });
+
+      // Onboarding & Reset
+      document.getElementById('btnReopenOnboarding').addEventListener('click', () => {
+        document.getElementById('modalSettings').classList.add('hidden');
+        document.getElementById('modalOnboarding').classList.remove('hidden');
+      });
+      document.getElementById('btnResetDemo').addEventListener('click', () => {
+        if (!confirm('Mevcut cihaz verileri silinip örnek demo portföye dönülsün mü?')) return;
+        state = createDefaultState(true);
+        state.onboarded = true;
+        saveState();
+        document.getElementById('modalSettings').classList.add('hidden');
+        renderAll();
+        showToast('Demo portföy yüklendi.', 'info');
+      });
+      document.getElementById('btnOnboardDemo').addEventListener('click', () => {
+        state = createDefaultState(true);
+        state.onboarded = true;
+        saveState();
+        document.getElementById('modalOnboarding').classList.add('hidden');
+        loadRemoteData(false);
+      });
+      document.getElementById('btnOnboardEmpty').addEventListener('click', () => {
+        state = createDefaultState(false);
+        state.onboarded = true;
+        saveState();
+        document.getElementById('modalOnboarding').classList.add('hidden');
+        renderAll();
+        switchTab('trade');
+      });
+      document.getElementById('btnOnboardRestore').addEventListener('click', () => {
+        document.getElementById('modalOnboarding').classList.add('hidden');
+        document.getElementById('modalSettings').classList.remove('hidden');
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // Başlatma
+    // -----------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      populateDatalists();
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      if (state.pinHash && !unlocked) {
+        document.getElementById('modalPinLock').classList.remove('hidden');
+        renderAll();
+        return;
+      }
+
+      if (!state.onboarded) {
+        document.getElementById('modalOnboarding').classList.remove('hidden');
+      }
+      renderAll();
+      loadRemoteData(false);
+    });
+  </script>
+</body>
+</html>
