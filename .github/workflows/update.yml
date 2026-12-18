@@ -1,13 +1,15 @@
 name: Gunluk Piyasa Verilerini Guncelle
 
+Tetikleyiciler: otomatik zamanlama ve GitHub'dan manuel calistirma
+
 on:
 schedule:
-# TSİ = UTC+3 (Türkiye'de yaz saati uygulaması yok)
-# 1) Hafta ici TSİ 10:30 (UTC 07:30) -> full (TEFAS + TCMB + Kripto + Haber + AI)
+# TSI = UTC+3 (Turkiye'de yaz saati uygulamasi yok)
+# 1) Hafta ici TSI 10:30 (UTC 07:30) -> full (TEFAS + piyasa + haber + AI)
 - cron: '30 7 * * 1-5'
-# 2) Hafta ici TSİ 15:45 (UTC 12:45) -> market (TCMB 15:30 kuru + Kripto + Haber + AI)
+# 2) Hafta ici TSI 15:45 (UTC 12:45) -> market (kur + kripto + haber + AI)
 - cron: '45 12 * * 1-5'
-# 3) Hafta sonu TSİ 12:00 (UTC 09:00) -> market (Kripto + Küresel Haber + AI)
+# 3) Hafta sonu TSI 12:00 (UTC 09:00) -> market
 - cron: '0 9 * * 0,6'
 workflow_dispatch:
 inputs:
@@ -21,8 +23,12 @@ options:
 - market
 - tefas
 
+Botun data.json ve history.json dosyalarini depoya kaydedebilmesi icin yazma izni
+
 permissions:
 contents: write
+
+Ayni anda iki bot calismasi cakismasin diye tekli kuyruk kilidi
 
 concurrency:
 group: market-data-update
@@ -31,6 +37,7 @@ cancel-in-progress: false
 jobs:
 update-data:
 runs-on: ubuntu-latest
+# Baglanti takilirsa runner'i bekletmemek icin 6 dakika ust sinir
 timeout-minutes: 6
 steps:
 - name: Depoyu Cek
@@ -45,6 +52,7 @@ uses: actions/checkout@v4
   - name: Bagimliliklari Yukle
     run: pip install -r requirements.txt
 
+  # Manuel tetiklemede secilen modu, zamanlamada ise saate gore uygun modu belirle
   - name: Calisma Modunu Sec
     id: pick-mode
     run: |
@@ -56,11 +64,13 @@ uses: actions/checkout@v4
         echo "mode=market" >> "$GITHUB_OUTPUT"
       fi
 
+  # Veri ajanini calistir (GEMINI_API_KEY GitHub Secrets kasasindan guvenlice gelir)
   - name: Veri Ajanini Calistir
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     run: python fetch_data.py --mode "${{ steps.pick-mode.outputs.mode }}"
 
+  # Yalnizca gercek degisiklik varsa commit ve push yap
   - name: Guncel JSON Dosyalarini Kaydet
     run: |
       git config --local user.email "github-actions[bot]@users.noreply.github.com"
