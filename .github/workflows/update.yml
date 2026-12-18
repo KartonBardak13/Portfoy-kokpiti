@@ -1,7 +1,5 @@
 name: Gunluk Piyasa Verilerini Guncelle
-
 Tetikleyiciler: otomatik zamanlama ve GitHub'dan manuel calistirma
-
 on:
 schedule:
 # TSI = UTC+3 (Turkiye'de yaz saati uygulamasi yok)
@@ -22,18 +20,13 @@ options:
 - full
 - market
 - tefas
-
 Botun data.json ve history.json dosyalarini depoya kaydedebilmesi icin yazma izni
-
 permissions:
 contents: write
-
 Ayni anda iki bot calismasi cakismasin diye tekli kuyruk kilidi
-
 concurrency:
 group: market-data-update
 cancel-in-progress: false
-
 jobs:
 update-data:
 runs-on: ubuntu-latest
@@ -42,44 +35,43 @@ timeout-minutes: 6
 steps:
 - name: Depoyu Cek
 uses: actions/checkout@v4
+      - name: Python Kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
 
-  - name: Python Kur
-    uses: actions/setup-python@v5
-    with:
-      python-version: '3.11'
-      cache: 'pip'
+      - name: Bagimliliklari Yukle
+        run: pip install -r requirements.txt
 
-  - name: Bagimliliklari Yukle
-    run: pip install -r requirements.txt
+      # Manuel tetiklemede secilen modu, zamanlamada ise saate gore uygun modu belirle
+      - name: Calisma Modunu Sec
+        id: pick-mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "30 7 * * 1-5" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=market" >> "$GITHUB_OUTPUT"
+          fi
 
-  # Manuel tetiklemede secilen modu, zamanlamada ise saate gore uygun modu belirle
-  - name: Calisma Modunu Sec
-    id: pick-mode
-    run: |
-      if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-        echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-      elif [ "${{ github.event.schedule }}" = "30 7 * * 1-5" ]; then
-        echo "mode=full" >> "$GITHUB_OUTPUT"
-      else
-        echo "mode=market" >> "$GITHUB_OUTPUT"
-      fi
+      # Veri ajanini calistir (GEMINI_API_KEY GitHub Secrets kasasindan guvenlice gelir)
+      - name: Veri Ajanini Calistir
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python fetch_data.py --mode "${{ steps.pick-mode.outputs.mode }}"
 
-  # Veri ajanini calistir (GEMINI_API_KEY GitHub Secrets kasasindan guvenlice gelir)
-  - name: Veri Ajanini Calistir
-    env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-    run: python fetch_data.py --mode "${{ steps.pick-mode.outputs.mode }}"
-
-  # Yalnizca gercek degisiklik varsa commit ve push yap
-  - name: Guncel JSON Dosyalarini Kaydet
-    run: |
-      git config --local user.email "github-actions[bot]@users.noreply.github.com"
-      git config --local user.name "github-actions[bot]"
-      git add data.json history.json
-      if ! git diff --staged --quiet; then
-        git commit -m "chore(data): piyasa verileri guncellendi (${{ steps.pick-mode.outputs.mode }})"
-        git pull --rebase --autostash origin "${{ github.ref_name }}"
-        git push
-      else
-        echo "Degisiklik yok, commit atlandi."
-      fi
+      # Yalnizca gercek degisiklik varsa commit ve push yap
+      - name: Guncel JSON Dosyalarini Kaydet
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data.json history.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): piyasa verileri guncellendi (${{ steps.pick-mode.outputs.mode }})"
+            git pull --rebase --autostash origin "${{ github.ref_name }}"
+            git push
+          else
+            echo "Degisiklik yok, commit atlandi."
+          fi
