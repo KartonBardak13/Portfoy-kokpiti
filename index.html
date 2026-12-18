@@ -640,11 +640,11 @@
         <div id="maturityList" class="grid grid-3"></div>
       </div>
 
-      <!-- GENEL VARLIK DEĞERİ GRAFİĞİ (GERÇEK GÜNLÜK KAYIT) -->
+      <!-- GENEL VARLIK DEĞERİ GRAFİĞİ -->
       <div class="card mt-16">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Genel Varlık Değeri Seyri (Sadece Gerçek Kayıtlar)</h2>
+            <h2 id="portfolioChartTitle" class="section-title">Genel Varlık Değeri Seyri (Sadece Gerçek Kayıtlar)</h2>
             <p id="portfolioChartNote" class="kpi-sub" style="margin-top:2px;">Uygulama açıldıkça günün gerçek toplamını kaydeder; tahmini/uydurma eğri çizmez.</p>
           </div>
           <div class="seg-group" id="portfolioRangeBtns">
@@ -733,7 +733,6 @@
     <!-- ================================================================ -->
     <section id="tab-trade" class="hidden">
       <div class="grid grid-2">
-        <!-- Hızlı Alım / Satım / Fiyat Güncelle -->
         <div class="card">
           <h2 class="section-title" style="margin-bottom:14px;">Alım / Satım / Fiyat Güncelle</h2>
           <form id="formQuickTrade" class="grid" style="gap:12px;">
@@ -779,7 +778,6 @@
           </form>
         </div>
 
-        <!-- Yeni Varlık Ekle -->
         <div class="card">
           <h2 class="section-title" style="margin-bottom:14px;">Yeni Varlık Ekle</h2>
           <form id="formNewAsset" class="grid" style="gap:12px;">
@@ -800,15 +798,13 @@
               </div>
             </div>
 
-            <!-- TEFAS Fon Alanları -->
             <div id="naTefasWrap">
               <label class="field-label" for="naTefasCode">TEFAS Fon Kodu (Tüm YAT Fonları Aranabilir)</label>
-              <input id="naTefasCode" list="tefasDatalist" class="input" placeholder="Örn: GPN, TP2, MAC, AFA..." autocomplete="off" />
+              <input id="naTefasCode" list="tefasDatalist" class="input" placeholder="Örn: TP2, MAC, AFA, YAS..." autocomplete="off" />
               <datalist id="tefasDatalist"></datalist>
               <div id="naTefasStatus" class="field-hint">Kod yazdığınızda güncel fiyat otomatik dolar.</div>
             </div>
 
-            <!-- Kripto Arama Alanları -->
             <div id="naCryptoWrap" class="hidden">
               <label class="field-label" for="naCryptoSearch">Kripto Seç / Ara</label>
               <input id="naCryptoSearch" list="cryptoDatalist" class="input" placeholder="Örn: Bitcoin, Solana, Avalanche..." autocomplete="off" />
@@ -817,7 +813,6 @@
               <input type="hidden" id="naCgId" />
             </div>
 
-            <!-- Altın Birim Seçimi -->
             <div id="naGoldUnitWrap" class="hidden">
               <label class="field-label" for="naGoldUnit">Altın / Emtia Birimi</label>
               <select id="naGoldUnit" class="select">
@@ -831,7 +826,6 @@
               <input id="naName" type="text" class="input" placeholder="Örn: Garanti Portföy Para Piyasası" required />
             </div>
 
-            <!-- Standart Miktar / Fiyat -->
             <div id="naStandardFields" class="grid grid-3" style="gap:10px;">
               <div>
                 <label class="field-label" for="naQty">Miktar</label>
@@ -847,7 +841,6 @@
               </div>
             </div>
 
-            <!-- Vadeli Hesap Özel Alanları (Sadece Ayarlar'da açıksa ve seçildiğinde görünür) -->
             <div id="naDepositWrap" class="modal-section hidden" style="margin-top:0;">
               <div class="label-xs" style="margin-bottom:10px;color:var(--amber);">Vadeli Hesap / Mevduat Parametreleri</div>
               <div class="grid grid-2" style="gap:10px;">
@@ -910,7 +903,6 @@
         </div>
       </div>
 
-      <!-- İşlem Defteri -->
       <div class="card mt-16">
         <div class="section-head">
           <h2 class="section-title">İşlem Geçmişi (Defter)</h2>
@@ -1017,14 +1009,13 @@
         </div>
       </div>
 
-      <!-- Tüm TEFAS Fon Arama -->
       <div class="card mt-16">
         <div class="section-head">
           <div>
             <h2 class="section-title">Tüm TEFAS YAT Fonları Gezgini</h2>
             <p id="fundExplorerCount" class="kpi-sub">data.json içindeki tüm fonlarda kod veya ünvan arayın.</p>
           </div>
-          <input type="search" id="fundExplorerSearch" class="input" style="max-width:300px;" placeholder="Fon kodu veya adı (örn: GPN, Altın, MAC)..." />
+          <input type="search" id="fundExplorerSearch" class="input" style="max-width:300px;" placeholder="Fon kodu veya adı (örn: TP2, Altın, MAC)..." />
         </div>
         <div class="table-wrap">
           <table>
@@ -1137,7 +1128,6 @@
         <button type="button" class="icon-btn" id="btnCloseSettings"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
       </div>
 
-      <!-- Vadeli Hesap Hassasiyet Ayarı -->
       <div class="modal-section">
         <label class="switch-row">
           <div>
@@ -1149,7 +1139,6 @@
         </label>
       </div>
 
-      <!-- Şifreli Yedek (AES-GCM 256) -->
       <div class="modal-section">
         <div class="flex-between">
           <strong style="font-size:13px;">Şifreli Yedek (AES-GCM 256)</strong>
@@ -1175,12 +1164,11 @@
         </div>
       </div>
 
-      <!-- TEFAS Geçmiş CSV İçe Aktar (Nadir kullanıldığı için burada gizli/sade) -->
       <div class="modal-section">
         <strong style="font-size:13px;">TEFAS Geçmiş Verisi (CSV) İçe Aktar</strong>
         <div class="field-hint">Nadir ihtiyaç için: TEFAS'tan indirdiğiniz gerçek geçmiş CSV dosyasını tek seferlik yerel grafiğe yükleyebilirsiniz.</div>
         <div class="grid grid-2" style="gap:8px;margin-top:8px;">
-          <input type="text" id="tefasCsvCode" class="input" value="GPN" placeholder="Fon kodu (örn: GPN)" style="text-transform:uppercase;" />
+          <input type="text" id="tefasCsvCode" class="input" value="TP2" placeholder="Fon kodu (örn: TP2)" style="text-transform:uppercase;" />
           <label class="btn" style="cursor:pointer;">
             CSV Seç & Yükle
             <input type="file" id="tefasCsvFile" accept=".csv,.txt" class="hidden" />
@@ -1188,7 +1176,6 @@
         </div>
       </div>
 
-      <!-- PIN Kilidi -->
       <div class="modal-section">
         <div class="flex-between">
           <strong style="font-size:13px;">Cihaz İçi PIN Kilidi</strong>
@@ -1203,7 +1190,6 @@
         </div>
       </div>
 
-      <!-- Başlangıç / Sıfırlama -->
       <div class="flex-between" style="margin-top:14px;">
         <button type="button" class="btn btn-sm" id="btnReopenOnboarding">Başlangıç Ekranı</button>
         <button type="button" class="btn btn-sm btn-danger" id="btnResetDemo">Demo Portföye Sıfırla</button>
@@ -1249,15 +1235,32 @@
       { id: 'verge', name: 'Verge', symbol: 'XVG' },
     ];
 
-    // Tamamen uydurma public demo portfoy (gercek kisi verisi icermez!)
+    // Tamamen uydurma public demo portfoy (kullanicinin gercek fon/lotlari icermez)
     function createDemoAssets() {
       return [
-        { id: 'demo-gpn', name: 'Örnek Para Piyasası Fonu (GPN)', platform: 'Midas', category: 'Katılım Fonu', unit: 'lot', qty: 120000, unitPrice: 1.561, avgCost: 1.48, tefasCode: 'GPN', cgId: null, perf: { '1d': 0.1, '7d': 0.7, '30d': 3.0 } },
-        { id: 'demo-paxg', name: 'PAX Gold (Demo)', platform: 'Midas', category: 'Altın / Emtia', unit: 'oz', qty: 0.65, unitPrice: 145000, avgCost: 132000, tefasCode: null, cgId: 'pax-gold', perf: { '1d': 0.3, '7d': 1.2, '30d': 4.1 } },
-        { id: 'demo-btc', name: 'Bitcoin (Demo)', platform: 'Binance TR', category: 'Kripto', unit: 'BTC', qty: 0.025, unitPrice: 2350000, avgCost: 2150000, tefasCode: null, cgId: 'bitcoin', perf: { '1d': 1.1, '7d': 3.5, '30d': -2.4 } },
-        { id: 'demo-eth', name: 'Ethereum (Demo)', platform: 'Binance TR', category: 'Kripto', unit: 'ETH', qty: 0.35, unitPrice: 108000, avgCost: 102000, tefasCode: null, cgId: 'ethereum', perf: { '1d': -0.5, '7d': 1.8, '30d': 2.0 } },
-        { id: 'demo-usdt', name: 'Tether USDT (Demo)', platform: 'Binance TR', category: 'Döviz / Nakit', unit: 'USDT', qty: 850, unitPrice: 51.2, avgCost: 48.9, tefasCode: null, cgId: 'tether', perf: { '1d': 0.05, '7d': 0.3, '30d': 1.2 } },
+        { id: 'demo-tp2', name: 'Örnek Para Piyasası Fonu (TP2)', platform: 'Midas', category: 'TEFAS Yatırım Fonu', unit: 'lot', qty: 42000, unitPrice: 1.84, avgCost: 1.72, tefasCode: 'TP2', cgId: null, perf: { '1d': 0.14, '7d': 0.9, '30d': 3.8 } },
+        { id: 'demo-mac', name: 'Örnek Hisse Yoğun Fon (MAC)', platform: 'Midas', category: 'TEFAS Yatırım Fonu', unit: 'lot', qty: 650, unitPrice: 285.4, avgCost: 262.0, tefasCode: 'MAC', cgId: null, perf: { '1d': 0.85, '7d': 2.4, '30d': 6.1 } },
+        { id: 'demo-paxg', name: 'PAX Gold (Demo)', platform: 'Midas', category: 'Altın / Emtia', unit: 'oz', qty: 0.75, unitPrice: 186497, avgCost: 171000, tefasCode: null, cgId: 'pax-gold', perf: { '1d': 0.4, '7d': 1.5, '30d': 3.2 } },
+        { id: 'demo-btc', name: 'Bitcoin (Demo)', platform: 'Binance TR', category: 'Kripto', unit: 'BTC', qty: 0.032, unitPrice: 2259673, avgCost: 2100000, tefasCode: null, cgId: 'bitcoin', perf: { '1d': 1.2, '7d': 4.1, '30d': -5.2 } },
+        { id: 'demo-sol', name: 'Solana (Demo)', platform: 'Binance TR', category: 'Kripto', unit: 'SOL', qty: 18, unitPrice: 2819, avgCost: 2650, tefasCode: null, cgId: 'solana', perf: { '1d': -0.7, '7d': 2.9, '30d': -8.4 } },
+        { id: 'demo-usdt', name: 'Tether USDT (Demo)', platform: 'Binance TR', category: 'Döviz / Nakit', unit: 'USDT', qty: 1200, unitPrice: 51.37, avgCost: 49.5, tefasCode: null, cgId: 'tether', perf: { '1d': 0.04, '7d': 0.2, '30d': 0.9 } },
       ];
+    }
+
+    // Demo vitrini icin 30 gunluk ornek gecmis (gercek kullanici modunda ASLA uretilmez)
+    function createDemoHistory() {
+      const out = [];
+      const base = 540000;
+      const now = new Date();
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const progress = (29 - i) / 29;
+        const wave = Math.sin(i * 0.55) * 9500 + Math.cos(i * 0.22) * 5500;
+        const val = Math.round(base + progress * 78000 + wave);
+        out.push({ date: iso, value: val });
+      }
+      return out;
     }
 
     function createDefaultState(isDemo = true) {
@@ -1276,9 +1279,9 @@
           currency: 'TRY',
         },
         fx: {
-          usdTry: 51.2,
+          usdTry: 51.37,
           eurTry: 54.9,
-          usdtTry: 51.2,
+          usdtTry: 51.37,
           date: '',
           source: 'Varsayılan',
           stale: true,
@@ -1287,22 +1290,22 @@
         sim: { monthlyAdd: 25000, months: 12, fundShare: 50, fundRate: 3.0, otherRate: 2.2 },
         assets: isDemo ? createDemoAssets() : [],
         transactions: [],
-        portfolioHistory: [], // [{ date: 'YYYY-MM-DD', value: 450000 }]
-        customFundHistory: {}, // { 'GPN': { 'YYYY-MM-DD': 1.56 } }
-        cgHistoryCache: {}, // { 'bitcoin_30': { ts, data: [[dateStr, price], ...] } }
+        portfolioHistory: isDemo ? createDemoHistory() : [],
+        customFundHistory: {},
+        cgHistoryCache: {},
         lastBackupAt: null,
         pinHash: null,
         pinSalt: null,
         selectedPlatform: 'Tümü',
-        selectedPerfAssetId: isDemo ? 'demo-gpn' : null,
+        selectedPerfAssetId: isDemo ? 'demo-tp2' : null,
         portfolioRangeDays: 30,
         perfRangeDays: 30,
       };
     }
 
     let state = loadState();
-    let marketData = null;   // data.json
-    let marketHistory = null; // history.json
+    let marketData = null;
+    let marketHistory = null;
     let charts = { portfolio: null, perf: null, platform: null, category: null, sim: null };
     let unlocked = false;
 
@@ -1328,7 +1331,6 @@
       return Math.round((Number(val) + Number.EPSILON) * p) / p;
     }
 
-    // Türkçe sayı biçimini güvenli ayrıştırır (1.500.000 -> 1500000, 51,42 -> 51.42)
     function parseTrNumber(raw, mode = 'qty') {
       if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
       let s = String(raw ?? '').trim().replace(/[\s₺$€%]/g, '');
@@ -1373,13 +1375,22 @@
       return Math.round((b.getTime() - a.getTime()) / ms);
     }
 
+    function getAssetShortLabel(asset) {
+      if (!asset) return 'Varlık';
+      if (asset.tefasCode) return asset.tefasCode;
+      if (asset.cgId === 'pax-gold') return 'PAXG';
+      if (asset.unit && asset.unit !== 'oz') return asset.unit;
+      return asset.name || 'PAXG';
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState(true);
         const parsed = JSON.parse(raw);
-        const base = createDefaultState(Boolean(parsed.isDemo));
-        return {
+        const isDemo = Boolean(parsed.isDemo);
+        const base = createDefaultState(isDemo);
+        const merged = {
           ...base,
           ...parsed,
           settings: { ...base.settings, ...(parsed.settings || {}) },
@@ -1393,6 +1404,10 @@
           customFundHistory: parsed.customFundHistory && typeof parsed.customFundHistory === 'object' ? parsed.customFundHistory : {},
           cgHistoryCache: parsed.cgHistoryCache && typeof parsed.cgHistoryCache === 'object' ? parsed.cgHistoryCache : {},
         };
+        if (isDemo && merged.portfolioHistory.length < 2) {
+          merged.portfolioHistory = createDemoHistory();
+        }
+        return merged;
       } catch (e) {
         return createDefaultState(true);
       }
@@ -1434,7 +1449,7 @@
       if (assetPaxg) {
         return { ozTry: assetPaxg.unitPrice, gTry: assetPaxg.unitPrice / TROY_OZ_GRAM };
       }
-      return { ozTry: 145000, gTry: 145000 / TROY_OZ_GRAM };
+      return { ozTry: 186497, gTry: 186497 / TROY_OZ_GRAM };
     }
 
     function convertFromTry(tryVal, targetCur = state.currency) {
@@ -1484,7 +1499,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // Vadeli Hesap Getiri Motoru (Sadece enableDeposits === true ise kullanılır)
+    // Vadeli Hesap Getiri Motoru
     // -----------------------------------------------------------------------
     function defaultStopajForCurrency(currency, totalDays) {
       if (currency === 'TRY') {
@@ -1492,7 +1507,7 @@
         if (totalDays <= 365) return 15.0;
         return 10.0;
       }
-      return 25.0; // USD / EUR
+      return 25.0;
     }
 
     function calculateDeposit(deposit) {
@@ -1632,7 +1647,6 @@
           state.fng = marketData.fng;
         }
 
-        // Varlık fiyatlarını güncelle
         state.assets.forEach(a => {
           if (a.category === 'Vadeli Hesap') return;
           if (a.tefasCode) {
@@ -1652,7 +1666,6 @@
           }
         });
 
-        // Stale banner kontrolü
         const staleSources = [];
         if (marketData.sources) {
           for (const [k, v] of Object.entries(marketData.sources)) {
@@ -1670,7 +1683,9 @@
         }
 
         populateDatalists();
-        recordDailySnapshot();
+        if (!state.isDemo) {
+          recordDailySnapshot();
+        }
         saveState();
         if (notify) showToast('Canlı piyasa ve TEFAS verileri yenilendi.', 'success');
       } catch (err) {
@@ -1761,7 +1776,6 @@
         ? '••••'
         : `≈ ${eqOz.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ons / ${eqG.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} gr altın`;
 
-      // Ağırlıklı 24s değişim
       let weightedSum = 0;
       let weightedDenom = 0;
       assets.forEach(a => {
@@ -1779,7 +1793,6 @@
       elD.className = `kpi-value tabular ${dailyPct > 0 ? 'pos' : dailyPct < 0 ? 'neg' : ''}`;
       document.getElementById('kpiDailySub').textContent = state.privacyMode ? '••••' : `Yaklaşık ${dailyTry >= 0 ? '+' : ''}${formatMoney(dailyTry)}`;
 
-      // Altın / PAXG Toplamı (her zaman ons + gram birlikte!)
       let totalGoldOz = 0;
       let totalGoldTry = 0;
       assets.forEach(a => {
@@ -1801,7 +1814,6 @@
         ? '••••'
         : `${totalGoldOz.toLocaleString('tr-TR', { maximumFractionDigits: 4 })} ons • ${formatMoney(totalGoldTry)}`;
 
-      // TCMB Spot USD/TRY + FNG
       const usdTxt = state.fx.usdTry ? `${state.fx.usdTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ₺` : '—';
       document.getElementById('kpiFxFng').textContent = usdTxt;
       const usdtNote = state.fx.usdtTry ? `USDT ${state.fx.usdtTry.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ₺ • ` : '';
@@ -1887,7 +1899,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // Grafikler (Sıfır Sentetik Geçmiş Veri!)
+    // Grafikler
     // -----------------------------------------------------------------------
     function chartColors() {
       const dark = state.theme === 'dark';
@@ -1900,6 +1912,8 @@
     }
 
     function renderPortfolioChart() {
+      const titleEl = document.getElementById('portfolioChartTitle');
+      const noteEl = document.getElementById('portfolioChartNote');
       const canvas = document.getElementById('portfolioChartCanvas');
       const emptyEl = document.getElementById('portfolioChartEmpty');
       const statsEl = document.getElementById('portfolioChartStats');
@@ -1907,6 +1921,14 @@
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() - days);
       const cutIso = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, '0')}-${String(cutoff.getDate()).padStart(2, '0')}`;
+
+      if (state.isDemo) {
+        titleEl.textContent = 'Genel Varlık Değeri Seyri (Demo Örnek Grafik)';
+        noteEl.textContent = 'Vitrin amaçlı 30 günlük örnek seridir; kendi portföyünüze geçtiğinizde yalnızca gerçek günlük kayıtlar çizilir.';
+      } else {
+        titleEl.textContent = 'Genel Varlık Değeri Seyri (Sadece Gerçek Kayıtlar)';
+        noteEl.textContent = 'Uygulama açıldıkça günün gerçek toplamını kaydeder; tahmini/uydurma eğri çizmez.';
+      }
 
       const pts = state.portfolioHistory.filter(p => p.date >= cutIso);
       if (charts.portfolio) { charts.portfolio.destroy(); charts.portfolio = null; }
@@ -1941,7 +1963,7 @@
               backgroundColor: 'rgba(20,184,166,0.14)',
               fill: true,
               tension: 0.25,
-              pointRadius: 3,
+              pointRadius: pts.length > 45 ? 0 : 2.5,
               borderWidth: 2.5,
             }],
           },
@@ -1970,8 +1992,9 @@
           },
         });
       }
+      const prefix = state.isDemo ? 'Demo örnek seri' : 'Gerçek günlük kayıt';
       statsEl.innerHTML = `
-        <span class="muted">${pts.length} gerçek günlük kayıt (${escapeHtml(pts[0].date)} → ${escapeHtml(pts[pts.length - 1].date)})</span>
+        <span class="muted">${pts.length} ${prefix} (${escapeHtml(pts[0].date)} → ${escapeHtml(pts[pts.length - 1].date)})</span>
         <span class="${diffPct >= 0 ? 'pos' : 'neg'} tabular">${state.privacyMode ? '•••' : formatPct(diffPct)}</span>
       `;
     }
@@ -1983,7 +2006,6 @@
       const cutIso = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, '0')}-${String(cutoff.getDate()).padStart(2, '0')}`;
 
       const map = {};
-      // 1) TEFAS history.json + CSV
       if (asset.tefasCode) {
         const code = asset.tefasCode.toUpperCase();
         if (marketHistory && marketHistory.funds && marketHistory.funds[code]) {
@@ -1996,7 +2018,6 @@
         return { points: pts, source: pts.length ? 'Gerçek TEFAS / CSV Geçmişi' : '' };
       }
 
-      // 2) CoinGecko cached market_chart + history.json
       if (asset.cgId) {
         if (marketHistory && marketHistory.markets && marketHistory.markets[asset.cgId]) {
           Object.assign(map, marketHistory.markets[asset.cgId]);
@@ -2070,7 +2091,7 @@
 
       pillsEl.innerHTML = eligible.map(a => `
         <button type="button" class="pill ${a.id === state.selectedPerfAssetId ? 'active' : ''}" data-perf-id="${escapeHtml(a.id)}">
-          ${escapeHtml(a.tefasCode || a.unit || a.name)}
+          ${escapeHtml(getAssetShortLabel(a))}
         </button>
       `).join('');
       pillsEl.querySelectorAll('.pill').forEach(btn => {
@@ -2642,7 +2663,6 @@
       if (!obj || typeof obj !== 'object' || !Array.isArray(obj.assets)) {
         throw new Error('Geçersiz yedek dosya formatı.');
       }
-      // Zararli metin / bozuk alan temizligi
       const cleanAssets = obj.assets.map((a, i) => ({
         id: String(a.id || `imp-${Date.now()}-${i}`),
         name: String(a.name || 'Varlık').slice(0, 80),
@@ -2734,7 +2754,6 @@
         renderAll();
       });
 
-      // Grafik zaman aralıkları
       document.querySelectorAll('.pf-range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.pf-range-btn').forEach(b => b.classList.remove('active'));
@@ -2760,7 +2779,6 @@
       });
       document.getElementById('fundExplorerSearch').addEventListener('input', renderFundExplorer);
 
-      // Yeni varlık dinamik alanları
       document.getElementById('naCategory').addEventListener('change', updateNewAssetFormFields);
       document.getElementById('naGoldUnit').addEventListener('change', () => {
         document.getElementById('naUnit').value = document.getElementById('naGoldUnit').value;
@@ -2778,7 +2796,7 @@
             : `✓ ${info.name} • Fiyat: ${info.price} ₺ (${info.date}) • Günlük fiyat otomatik güncellenir`;
           st.style.color = 'var(--emerald)';
         } else {
-          st.textContent = `⚠ "${code}" kodu şu an data.json YAT listesinde bulunamadı. Fiyatı manuel girebilirsiniz (EMK/BYF fonu ise funds.json dosyasına eklenmelidir).`;
+          st.textContent = `⚠ "${code}" kodu şu an data.json YAT listesinde bulunamadı. Fiyatı manuel girebilirsiniz.`;
           st.style.color = 'var(--amber)';
         }
       });
@@ -2812,7 +2830,6 @@
         });
       });
 
-      // Yeni varlık kaydet
       document.getElementById('formNewAsset').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('naName').value.trim();
@@ -2874,8 +2891,13 @@
           }
         }
 
-        state.isDemo = false;
-        state.assets.push(newAsset);
+        if (state.isDemo) {
+          state.isDemo = false;
+          state.assets = [newAsset];
+          state.portfolioHistory = [];
+        } else {
+          state.assets.push(newAsset);
+        }
         state.selectedPerfAssetId = newAsset.id;
         e.target.reset();
         updateNewAssetFormFields();
@@ -2886,7 +2908,6 @@
         switchTab('dashboard');
       });
 
-      // Hızlı işlem kaydet
       document.getElementById('qtType').addEventListener('change', (e) => {
         const isPrice = e.target.value === 'set_price';
         document.getElementById('qtQtyWrap').classList.toggle('hidden', isPrice);
@@ -2906,6 +2927,11 @@
         if (!(price > 0)) return showToast('Geçerli fiyat girin.', 'warn');
         if (type !== 'set_price' && !(qty > 0)) return showToast('Geçerli miktar girin.', 'warn');
 
+        if (state.isDemo) {
+          state.isDemo = false;
+          state.portfolioHistory = [];
+        }
+
         if (type === 'buy') {
           const oldCost = (asset.avgCost || asset.unitPrice || 0) * asset.qty;
           const newQty = asset.qty + qty;
@@ -2920,7 +2946,6 @@
           asset.unitPrice = price;
         }
 
-        state.isDemo = false;
         state.transactions.push({ id: `tx-${Date.now()}`, date, assetId: asset.id, assetName: asset.name, type, qty, price, fee, note });
         e.target.reset();
         document.getElementById('qtDate').value = todayLocalIso();
@@ -2937,7 +2962,6 @@
         renderTxLedger();
       });
 
-      // Simülatör kontrolleri
       ['simMonthlyAdd', 'simMonths', 'simFundShare', 'simFundRate', 'simOtherRate'].forEach(id => {
         document.getElementById(id).addEventListener('input', () => {
           const total = getVisibleAssets().reduce((s, a) => s + getAssetValueTry(a), 0);
@@ -2945,7 +2969,6 @@
         });
       });
 
-      // Hedef modalı
       document.getElementById('btnEditGoal').addEventListener('click', () => {
         document.getElementById('goalInput').value = String(state.goal.amount || 1000000);
         document.getElementById('goalCurrency').value = state.goal.currency || 'TRY';
@@ -2962,7 +2985,6 @@
         showToast('Portföy hedefi güncellendi.', 'success');
       });
 
-      // Varlık düzenleme modalı
       document.getElementById('btnCloseEditAsset').addEventListener('click', () => document.getElementById('modalEditAsset').classList.add('hidden'));
       document.getElementById('btnSaveEditAsset').addEventListener('click', () => {
         const a = state.assets.find(x => x.id === document.getElementById('eaId').value);
@@ -2979,7 +3001,10 @@
           if (priceVal >= 0) a.unitPrice = priceVal;
         }
         a.avgCost = Number.isFinite(avgVal) && avgVal >= 0 ? avgVal : 0;
-        state.isDemo = false;
+        if (state.isDemo) {
+          state.isDemo = false;
+          state.portfolioHistory = [];
+        }
         recordDailySnapshot();
         saveState();
         document.getElementById('modalEditAsset').classList.add('hidden');
@@ -2990,7 +3015,10 @@
         const id = document.getElementById('eaId').value;
         if (!confirm('Bu varlık portföyden silinsin mi?')) return;
         state.assets = state.assets.filter(a => a.id !== id);
-        state.isDemo = false;
+        if (state.isDemo) {
+          state.isDemo = false;
+          state.portfolioHistory = [];
+        }
         recordDailySnapshot();
         saveState();
         document.getElementById('modalEditAsset').classList.add('hidden');
@@ -2998,7 +3026,6 @@
         showToast('Varlık silindi.', 'info');
       });
 
-      // Ayarlar & Güvenlik modalı
       document.getElementById('btnOpenSettings').addEventListener('click', () => {
         updateSettingsUi();
         document.getElementById('modalSettings').classList.remove('hidden');
@@ -3040,6 +3067,7 @@
           const payload = JSON.parse(await file.text());
           const dec = await decryptBackup(payload, pass);
           state = validateImportedState(dec);
+          recordDailySnapshot();
           saveState();
           document.getElementById('modalSettings').classList.add('hidden');
           document.getElementById('modalOnboarding').classList.add('hidden');
@@ -3066,6 +3094,7 @@
         try {
           const parsed = JSON.parse(await file.text());
           state = validateImportedState(parsed);
+          recordDailySnapshot();
           saveState();
           renderAll();
           showToast('Yedek yüklendi.', 'success');
@@ -3079,7 +3108,7 @@
       document.getElementById('tefasCsvFile').addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const code = (document.getElementById('tefasCsvCode').value || 'GPN').trim().toUpperCase();
+        const code = (document.getElementById('tefasCsvCode').value || 'TP2').trim().toUpperCase();
         try {
           const parsed = parseTefasCsv(await file.text());
           const count = Object.keys(parsed).length;
@@ -3095,7 +3124,6 @@
         }
       });
 
-      // PIN
       document.getElementById('btnSetPin').addEventListener('click', async () => {
         const pin = document.getElementById('pinInput').value.trim();
         if (!/^\d{4,6}$/.test(pin)) return showToast('PIN 4-6 haneli rakam olmalıdır.', 'warn');
@@ -3127,7 +3155,6 @@
         }
       });
 
-      // Onboarding & Reset
       document.getElementById('btnReopenOnboarding').addEventListener('click', () => {
         document.getElementById('modalSettings').classList.add('hidden');
         document.getElementById('modalOnboarding').classList.remove('hidden');
