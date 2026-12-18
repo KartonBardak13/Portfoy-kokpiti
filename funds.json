@@ -1,0 +1,20 @@
+{
+"description": "Bu listedeki fonlarin gunluk kapanis gecmisi history.json dosyasina kaydedilir. Tum YAT fonlarinin gunluk guncel fiyati ayrica data.json icinde all_funds alaninda otomatik yer alir.",
+"funds": [
+"GPN",
+"TP2",
+"AAL",
+"PPN",
+"TI1",
+"MAC",
+"IIH",
+"AFA",
+"YAS",
+"IPB",
+"KPC",
+"ZBJ",
+"NJR",
+"TAU",
+"TLY"
+]
+}
