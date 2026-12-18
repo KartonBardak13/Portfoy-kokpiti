@@ -1,0 +1,75 @@
+name: Gunluk Piyasa Verilerini Guncelle
+
+on:
+schedule:
+# TSİ = UTC+3 (Türkiye'de yaz saati uygulaması yok)
+# 1) Hafta ici TSİ 10:30 (UTC 07:30) -> full (TEFAS + TCMB + Kripto + Haber + AI)
+- cron: '30 7 * * 1-5'
+# 2) Hafta ici TSİ 15:45 (UTC 12:45) -> market (TCMB 15:30 kuru + Kripto + Haber + AI)
+- cron: '45 12 * * 1-5'
+# 3) Hafta sonu TSİ 12:00 (UTC 09:00) -> market (Kripto + Küresel Haber + AI)
+- cron: '0 9 * * 0,6'
+workflow_dispatch:
+inputs:
+mode:
+description: 'Calisma modu (full / market / tefas)'
+required: false
+default: 'full'
+type: choice
+options:
+- full
+- market
+- tefas
+
+permissions:
+contents: write
+
+concurrency:
+group: market-data-update
+cancel-in-progress: false
+
+jobs:
+update-data:
+runs-on: ubuntu-latest
+timeout-minutes: 6
+steps:
+- name: Depoyu Cek
+uses: actions/checkout@v4
+
+  - name: Python Kur
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+      cache: 'pip'
+
+  - name: Bagimliliklari Yukle
+    run: pip install -r requirements.txt
+
+  - name: Calisma Modunu Sec
+    id: pick-mode
+    run: |
+      if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+        echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+      elif [ "${{ github.event.schedule }}" = "30 7 * * 1-5" ]; then
+        echo "mode=full" >> "$GITHUB_OUTPUT"
+      else
+        echo "mode=market" >> "$GITHUB_OUTPUT"
+      fi
+
+  - name: Veri Ajanini Calistir
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    run: python fetch_data.py --mode "${{ steps.pick-mode.outputs.mode }}"
+
+  - name: Guncel JSON Dosyalarini Kaydet
+    run: |
+      git config --local user.email "github-actions[bot]@users.noreply.github.com"
+      git config --local user.name "github-actions[bot]"
+      git add data.json history.json
+      if ! git diff --staged --quiet; then
+        git commit -m "chore(data): piyasa verileri guncellendi (${{ steps.pick-mode.outputs.mode }})"
+        git pull --rebase --autostash origin "${{ github.ref_name }}"
+        git push
+      else
+        echo "Degisiklik yok, commit atlandi."
+      fi
