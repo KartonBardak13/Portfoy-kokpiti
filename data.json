@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-19 12:23",
+  "updated_at": "2026-12-20 12:23",
   "fx": {
     "usdTry": 51.3241,
     "eurTry": 55.0322,
@@ -10,7 +10,7 @@
     "stale": false
   },
   "fng": {
-    "value": 12,
+    "value": 13,
     "label": "Aşırı Korku"
   },
   "markets": {
@@ -18,151 +18,151 @@
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 2415294.0,
-      "1d": 5.4,
-      "7d": -1.03,
-      "30d": -26.22,
-      "1y": -46.55
+      "price": 2385760.0,
+      "1d": -1.22,
+      "7d": -4.26,
+      "30d": -24.67,
+      "1y": -47.25
     },
     "ethereum": {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 80412.0,
-      "1d": 9.39,
-      "7d": 7.37,
-      "30d": -13.12,
-      "1y": -46.9
+      "price": 79548.0,
+      "1d": -1.09,
+      "7d": 3.93,
+      "30d": -11.43,
+      "1y": -47.99
     },
     "tether": {
       "id": "tether",
       "symbol": "USDT",
       "name": "Tether",
       "price": 51.36,
-      "1d": -0.02,
+      "1d": 0.0,
       "7d": -0.02,
-      "30d": 0.02,
-      "1y": 0.0
+      "30d": 0.03,
+      "1y": -0.01
     },
     "usd-coin": {
       "id": "usd-coin",
       "symbol": "USDC",
       "name": "USDC",
       "price": 51.38,
-      "1d": -0.04,
-      "7d": -0.01,
+      "1d": 0.0,
+      "7d": -0.0,
       "30d": 0.01,
-      "1y": 0.0
+      "1y": -0.02
     },
     "binancecoin": {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 23381.0,
-      "1d": 5.32,
-      "7d": 1.43,
-      "30d": -22.81,
-      "1y": -46.05
+      "price": 23172.0,
+      "1d": -0.95,
+      "7d": -1.08,
+      "30d": -20.97,
+      "1y": -47.1
     },
     "ripple": {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 40.92,
-      "1d": 5.31,
-      "7d": 2.23,
-      "30d": -19.01,
-      "1y": -57.35
+      "price": 40.18,
+      "1d": -1.85,
+      "7d": -1.29,
+      "30d": -18.85,
+      "1y": -59.1
     },
     "solana": {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 3094.62,
-      "1d": 8.99,
-      "7d": 4.23,
-      "30d": -19.49,
-      "1y": -51.51
+      "price": 3062.62,
+      "1d": -1.03,
+      "7d": 2.55,
+      "30d": -17.79,
+      "1y": -52.69
     },
     "tron": {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
-      "price": 14.51,
-      "1d": 0.59,
-      "7d": 4.83,
-      "30d": -9.53,
-      "1y": 1.23
+      "price": 14.56,
+      "1d": 0.32,
+      "7d": 2.84,
+      "30d": -8.36,
+      "1y": 1.51
     },
     "dogecoin": {
       "id": "dogecoin",
       "symbol": "DOGE",
       "name": "Dogecoin",
       "price": 2.57,
-      "1d": 9.21,
-      "7d": 5.23,
-      "30d": -15.75,
-      "1y": -60.76
+      "1d": -0.24,
+      "7d": 2.08,
+      "30d": -12.93,
+      "1y": -61.92
     },
     "chainlink": {
       "id": "chainlink",
       "symbol": "LINK",
       "name": "Chainlink",
-      "price": 411.34,
-      "1d": 6.07,
-      "7d": 9.84,
-      "30d": -12.98,
-      "1y": -35.51
+      "price": 405.08,
+      "1d": -1.51,
+      "7d": 8.66,
+      "30d": -10.88,
+      "1y": -37.34
     },
     "cardano": {
       "id": "cardano",
       "symbol": "ADA",
       "name": "Cardano",
-      "price": 6.98,
-      "1d": 7.63,
-      "7d": 7.83,
-      "30d": -12.0,
-      "1y": -63.02
+      "price": 6.78,
+      "1d": -2.86,
+      "7d": 5.22,
+      "30d": -11.76,
+      "1y": -64.69
     },
     "avalanche-2": {
       "id": "avalanche-2",
       "symbol": "AVAX",
       "name": "Avalanche",
-      "price": 318.01,
-      "1d": 5.39,
-      "7d": 5.8,
-      "30d": -12.54,
-      "1y": -48.12
+      "price": 309.49,
+      "1d": -2.65,
+      "7d": 3.14,
+      "30d": -12.56,
+      "1y": -51.02
     },
     "sui": {
       "id": "sui",
       "symbol": "SUI",
       "name": "Sui",
-      "price": 32.0,
-      "1d": 11.39,
-      "7d": 6.31,
-      "30d": -14.86,
-      "1y": -56.76
+      "price": 30.54,
+      "1d": -4.59,
+      "7d": 0.69,
+      "30d": -14.88,
+      "1y": -59.65
     },
     "pax-gold": {
       "id": "pax-gold",
       "symbol": "PAXG",
       "name": "PAX Gold",
-      "price": 186767.0,
-      "1d": 0.06,
-      "7d": -1.98,
-      "30d": -2.47,
-      "1y": -16.12
+      "price": 186525.0,
+      "1d": -0.13,
+      "7d": -2.09,
+      "30d": 2.01,
+      "1y": -16.66
     },
     "verge": {
       "id": "verge",
       "symbol": "XVG",
       "name": "Verge",
-      "price": 0.077936,
-      "1d": -5.9,
-      "7d": 0.63,
-      "30d": -4.75,
-      "1y": -69.79
+      "price": 0.079244,
+      "1d": 1.75,
+      "7d": -2.87,
+      "30d": -0.67,
+      "1y": -69.9
     }
   },
   "tefas": {
@@ -12217,13 +12217,6 @@
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
-      "link": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
-      "published": "Fri, 18 Dec 2026 22:13:40 GMT"
-    },
-    {
-      "source": "CNBC World",
-      "region": "global",
       "title": "Countries are racing to build small nuclear reactors. They disagree on who should pay",
       "link": "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html",
       "published": "Sat, 19 Dec 2026 06:00:01 GMT"
@@ -12231,16 +12224,23 @@
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
-      "link": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
-      "published": "Fri, 18 Dec 2026 21:38:05 GMT"
+      "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+      "link": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
+      "published": "Fri, 18 Dec 2026 21:26:06 GMT"
     },
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
-      "link": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
-      "published": "Fri, 18 Dec 2026 21:27:34 GMT"
+      "title": "How a bootleg console-only version of GTA VI got running on PCs, thanks in part to AI",
+      "link": "https://www.cnbc.com/2026/12/19/gta-6-ai-pc-builds.html",
+      "published": "Sat, 19 Dec 2026 14:59:19 GMT"
+    },
+    {
+      "source": "CNBC World",
+      "region": "global",
+      "title": "CD sales are surging — here's why Gen Z are driving a physical music revival",
+      "link": "https://www.cnbc.com/2026/12/18/cd-sales-us-physical-music-revival.html",
+      "published": "Fri, 18 Dec 2026 11:51:24 GMT"
     },
     {
       "source": "World Gold Council",
@@ -12259,6 +12259,20 @@
     {
       "source": "Cointelegraph",
       "region": "crypto",
+      "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
+      "link": "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Sun, 20 Dec 2026 09:05:00 +0000"
+    },
+    {
+      "source": "Cointelegraph",
+      "region": "crypto",
+      "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+      "link": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Sun, 20 Dec 2026 07:43:00 +0000"
+    },
+    {
+      "source": "Cointelegraph",
+      "region": "crypto",
       "title": "Binance restricts KuCoin transactions following EU sanctions",
       "link": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "published": "Fri, 18 Dec 2026 22:05:48 +0000"
@@ -12271,101 +12285,124 @@
       "published": "Fri, 18 Dec 2026 21:58:56 +0000"
     },
     {
-      "source": "Cointelegraph",
-      "region": "crypto",
-      "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
-      "link": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Fri, 18 Dec 2026 21:31:21 +0000"
-    },
-    {
-      "source": "Cointelegraph",
-      "region": "crypto",
-      "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
-      "link": "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Fri, 18 Dec 2026 21:09:22 +0000"
+      "source": "Bloomberg HT",
+      "region": "turkey",
+      "title": "Pezeşkiyan'dan petrol için alternatif rota çıkışı",
+      "link": "https://www.bloomberght.com/pezeskiyan-dan-petrol-icin-alternatif-rota-cikisi-3798324",
+      "published": "Sun, 20 Dec 2026 08:56:09 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "7 başlıkla geçen hafta",
-      "link": "https://www.bloomberght.com/7-baslikla-gecen-hafta-3798310",
-      "published": "Sat, 19 Dec 2026 08:32:51 GMT"
+      "title": "Çin 2027'de daha proaktif maliye politikası uygulayacak",
+      "link": "https://www.bloomberght.com/cin-2027de-daha-proaktif-maliye-politikasi-uygulayacak-3798323",
+      "published": "Sun, 20 Dec 2026 06:53:56 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Trump'tan Güney Kore'ye ticaret açığı üzerinden asker çekme tehdidi",
-      "link": "https://www.bloomberght.com/trump-tan-guney-kore-ye-ticaret-acigi-uzerinden-asker-cekme-tehdidi-3798309",
-      "published": "Sat, 19 Dec 2026 06:27:46 GMT"
+      "title": "Yapay zeka şirketi ajanlarını anlamakta zorlanıyor",
+      "link": "https://www.bloomberght.com/yapay-zeka-sirketi-ajanlarini-anlamakta-zorlaniyor-3798322",
+      "published": "Sat, 19 Dec 2026 17:15:36 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "BIST endekslerinde 2027 ilk çeyrek değişiklikleri belli oldu",
-      "link": "https://www.bloomberght.com/bist-endekslerinde-2027-ilk-ceyrek-degisiklikleri-belli-oldu-3798308",
-      "published": "Sat, 19 Dec 2026 06:14:12 GMT"
-    },
-    {
-      "source": "Bloomberg HT",
-      "region": "turkey",
-      "title": "Hepsiburada, Nasdaq'tan çıkma kararı aldı",
-      "link": "https://www.bloomberght.com/hepsiburada-nasdaq-tan-cikma-karari-aldi-3798307",
-      "published": "Sat, 19 Dec 2026 06:04:24 GMT"
+      "title": "Irak ABD'li petrol şirketlerine yeni sözleşmeler sunuyor",
+      "link": "https://www.bloomberght.com/irak-abdli-petrol-sirketlerine-yeni-sozlesmeler-sunuyor-3798321",
+      "published": "Sat, 19 Dec 2026 15:23:32 GMT"
     }
   ],
-  "calendar": [],
+  "calendar": [
+    {
+      "date": "2026-12-23T08:30:00",
+      "country": "CAD",
+      "impact": "High",
+      "title": "GDP m/m",
+      "forecast": "0.2%",
+      "previous": "-0.3%"
+    },
+    {
+      "date": "2026-12-23T08:30:00",
+      "country": "USD",
+      "impact": "High",
+      "title": "Core PCE Price Index m/m",
+      "forecast": "0.2%",
+      "previous": "0.3%"
+    },
+    {
+      "date": "2026-12-23T08:30:00",
+      "country": "USD",
+      "impact": "High",
+      "title": "Final GDP q/q",
+      "forecast": "4.3%",
+      "previous": "4.3%"
+    },
+    {
+      "date": "2026-12-23T20:05:00",
+      "country": "JPY",
+      "impact": "High",
+      "title": "BOJ Gov Ueda Speaks",
+      "forecast": "",
+      "previous": ""
+    }
+  ],
   "ai_summary": {
-    "mode": "rule_based",
-    "model": null,
-    "generated_at": "2026-12-19 12:24",
-    "headline": "Günün Piyasa Özeti (Otomatik Rakam Özeti)",
+    "mode": "gemini_ai",
+    "model": "gemini-3.5-flash-lite",
+    "generated_at": "2026-12-20 12:23",
+    "headline": "Küresel piyasalarda merkez bankalarının faiz artırım hamleleri ve enflasyon odaklı seyir öne çıkıyor.",
     "bullets": [
       {
-        "tag": "Döviz",
-        "text": "TCMB spot USD/TRY 51.32 ₺, EUR/TRY 55.03 ₺."
+        "tag": "Küresel",
+        "text": "Japonya'da çekirdek enflasyonun bir yılın en yüksek seviyesine çıkmasıyla faizler 31 yılın en yüksek seviyesine yükseltilirken, Avrupa Merkez Bankası da Fed'i takip ederek yıl sonu faiz artışlarına yöneldi."
       },
       {
-        "tag": "Altın",
-        "text": "PAXG ons 186.767 ₺ (gram ~6.005 ₺) • günlük %+0.06. 30 günlük %-2.47."
+        "tag": "Altin",
+        "text": "PAXG 186.525,0 TL seviyesinde işlem görürken, son 24 saatte yüzde 0,13 ve son 7 günde yüzde 2,09 oranında değer kaybetti."
       },
       {
         "tag": "Kripto",
-        "text": "Bitcoin günlük %+5.40 (7g %-1.03) • Korku & Açgözlülük: 12/100 (Aşırı Korku)."
+        "text": "Kripto Korku ve Açgözlülük Endeksi 13 puanla aşırı korku bölgesinde seyrederken, Bitcoin 2.385.760 TL ve Ethereum 79.548 TL seviyelerinde alıcı buluyor."
       },
       {
-        "tag": "TEFAS",
-        "text": "GPN son fiyat 1.564920 ₺ (2026-12-18, günlük %+0.103)."
+        "tag": "Turkiye",
+        "text": "TCMB spot kur verilerine göre USD/TRY 51,3241 ve EUR/TRY 55,0322 seviyesinde bulunurken, bölgedeki gelişmeler arasında Pezeşkiyan'ın petrol için alternatif rota çıkışı dikkat çekti."
+      },
+      {
+        "tag": "Takvim",
+        "text": "23 Aralık 2026 tarihinde ABD'de açıklanacak Çekirdek PCE Fiyat Endeksi ve Final Büyüme (GDP) verileri küresel piyasaların odağında yer alıyor."
       }
     ]
   },
-  "summary": "Günün Piyasa Özeti (Otomatik Rakam Özeti)",
+  "summary": "Küresel piyasalarda merkez bankalarının faiz artırım hamleleri ve enflasyon odaklı seyir öne çıkıyor.",
   "sources": {
     "tcmb": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-19 12:23"
+      "updated_at": "2026-12-20 12:23"
     },
     "coingecko": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-19 12:23"
+      "updated_at": "2026-12-20 12:23"
     },
     "fng": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-19 12:23"
+      "updated_at": "2026-12-20 12:23"
     },
     "news": {
       "ok": false,
       "stale": false,
-      "updated_at": "2026-12-19 12:23",
+      "updated_at": "2026-12-20 12:23",
       "count": 19
     },
     "calendar": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-19 12:23",
-      "count": 0
+      "updated_at": "2026-12-20 12:23",
+      "count": 4
     },
     "tefas": {
       "ok": true,
@@ -12376,8 +12413,9 @@
     },
     "ai_summary": {
       "ok": true,
-      "mode": "rule_based",
-      "updated_at": "2026-12-19 12:23"
+      "mode": "gemini_ai",
+      "model": "gemini-3.5-flash-lite",
+      "updated_at": "2026-12-20 12:23"
     }
   }
 }
