@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-22 11:27",
+  "updated_at": "2026-12-22 16:43",
   "fx": {
-    "usdTry": 51.4406,
-    "eurTry": 54.9999,
-    "date": "2026-12-21",
+    "usdTry": 51.467,
+    "eurTry": 55.0624,
+    "date": "2026-12-22",
     "source": "TCMB",
-    "usdtTry": 51.43,
+    "usdtTry": 51.42,
     "stale": false
   },
   "fng": {
@@ -18,151 +18,151 @@
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 2317147.0,
-      "1d": -0.99,
-      "7d": 2.81,
-      "30d": -23.95,
-      "1y": -49.5
+      "price": 2324730.0,
+      "1d": 0.3,
+      "7d": -0.27,
+      "30d": -25.9,
+      "1y": -49.75
     },
     "ethereum": {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 74831.0,
-      "1d": -3.18,
-      "7d": 6.99,
-      "30d": -12.59,
-      "1y": -52.1
+      "price": 75464.0,
+      "1d": -1.12,
+      "7d": 5.67,
+      "30d": -14.18,
+      "1y": -52.0
     },
     "tether": {
       "id": "tether",
       "symbol": "USDT",
       "name": "Tether",
-      "price": 51.43,
-      "1d": 0.03,
-      "7d": 0.0,
-      "30d": 0.09,
-      "1y": -0.03
+      "price": 51.42,
+      "1d": 0.02,
+      "7d": -0.01,
+      "30d": 0.03,
+      "1y": -0.05
     },
     "usd-coin": {
       "id": "usd-coin",
       "symbol": "USDC",
       "name": "USDC",
-      "price": 51.46,
-      "1d": 0.05,
-      "7d": 0.0,
-      "30d": 0.05,
-      "1y": -0.0
+      "price": 51.45,
+      "1d": 0.04,
+      "7d": -0.0,
+      "30d": 0.03,
+      "1y": -0.03
     },
     "binancecoin": {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 22626.0,
-      "1d": -0.69,
-      "7d": 4.79,
-      "30d": -18.46,
-      "1y": -48.93
+      "price": 22727.0,
+      "1d": 0.82,
+      "7d": 3.03,
+      "30d": -19.95,
+      "1y": -48.91
     },
     "ripple": {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 38.22,
-      "1d": -2.69,
-      "7d": 0.95,
-      "30d": -18.99,
-      "1y": -61.39
+      "price": 38.07,
+      "1d": -1.75,
+      "7d": -1.1,
+      "30d": -20.15,
+      "1y": -61.7
     },
     "solana": {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 2931.94,
-      "1d": -2.23,
-      "7d": 3.95,
-      "30d": -17.52,
-      "1y": -54.74
+      "price": 2942.43,
+      "1d": -0.73,
+      "7d": 2.84,
+      "30d": -18.88,
+      "1y": -54.94
     },
     "tron": {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
-      "price": 14.29,
-      "1d": -0.43,
-      "7d": 0.61,
-      "30d": -8.34,
-      "1y": -3.19
+      "price": 14.33,
+      "1d": -0.45,
+      "7d": 0.08,
+      "30d": -8.77,
+      "1y": -2.46
     },
     "dogecoin": {
       "id": "dogecoin",
       "symbol": "DOGE",
       "name": "Dogecoin",
       "price": 2.43,
-      "1d": -1.51,
-      "7d": 6.01,
-      "30d": -13.22,
+      "1d": -1.25,
+      "7d": 5.32,
+      "30d": -14.46,
       "1y": -64.37
     },
     "chainlink": {
       "id": "chainlink",
       "symbol": "LINK",
       "name": "Chainlink",
-      "price": 388.3,
-      "1d": -2.99,
-      "7d": 11.45,
-      "30d": -12.06,
-      "1y": -40.07
+      "price": 390.24,
+      "1d": -1.45,
+      "7d": 10.18,
+      "30d": -13.5,
+      "1y": -40.09
     },
     "cardano": {
       "id": "cardano",
       "symbol": "ADA",
       "name": "Cardano",
       "price": 6.36,
-      "1d": -4.03,
-      "7d": 5.26,
-      "30d": -13.03,
-      "1y": -66.43
+      "1d": -2.26,
+      "7d": 3.45,
+      "30d": -14.93,
+      "1y": -66.6
     },
     "avalanche-2": {
       "id": "avalanche-2",
       "symbol": "AVAX",
       "name": "Avalanche",
-      "price": 291.27,
-      "1d": -3.68,
-      "7d": 3.54,
-      "30d": -13.31,
-      "1y": -53.55
+      "price": 289.55,
+      "1d": -2.43,
+      "7d": 2.35,
+      "30d": -15.7,
+      "1y": -54.34
     },
     "sui": {
       "id": "sui",
       "symbol": "SUI",
       "name": "Sui",
-      "price": 28.45,
-      "1d": -4.11,
-      "7d": 2.75,
-      "30d": -13.88,
-      "1y": -62.11
+      "price": 28.51,
+      "1d": -2.23,
+      "7d": 2.09,
+      "30d": -16.09,
+      "1y": -62.35
     },
     "pax-gold": {
       "id": "pax-gold",
       "symbol": "PAXG",
       "name": "PAX Gold",
-      "price": 184252.0,
-      "1d": -1.05,
-      "7d": -2.72,
-      "30d": 1.3,
-      "1y": -19.26
+      "price": 183317.0,
+      "1d": -1.36,
+      "7d": -3.29,
+      "30d": 0.18,
+      "1y": -19.61
     },
     "verge": {
       "id": "verge",
       "symbol": "XVG",
       "name": "Verge",
-      "price": 0.069999,
-      "1d": -5.87,
-      "7d": -9.0,
-      "30d": -5.03,
-      "1y": -72.88
+      "price": 0.072252,
+      "1d": 0.87,
+      "7d": -8.94,
+      "30d": -6.21,
+      "1y": -71.7
     }
   },
   "tefas": {
@@ -12223,30 +12223,30 @@
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "Nvidia CEO Jensen Huang vows to work ‘tirelessly’ to regain trust. Here's his holiday letter to employees",
-      "link": "https://www.cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
-      "published": "Mon, 21 Dec 2026 20:09:14 GMT"
+      "title": "Chip stocks fall after House passes bill tightening AI export controls",
+      "link": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+      "published": "Tue, 22 Dec 2026 12:26:53 GMT"
     },
     {
       "source": "CNBC World",
       "region": "global",
       "title": "Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice",
       "link": "https://www.cnbc.com/2026/12/22/nordics-total-defense-cyberattacks-hybrid-warfare.html",
-      "published": "Tue, 22 Dec 2026 06:00:01 GMT"
+      "published": "Tue, 22 Dec 2026 09:23:27 GMT"
     },
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "ASML shares fall around 3% after House passes bill tightening AI export controls",
-      "link": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
-      "published": "Tue, 22 Dec 2026 08:16:30 GMT"
+      "title": "OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027",
+      "link": "https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html",
+      "published": "Tue, 22 Dec 2026 12:54:40 GMT"
     },
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
-      "link": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html",
-      "published": "Tue, 22 Dec 2026 04:04:18 GMT"
+      "title": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
+      "link": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html",
+      "published": "Tue, 22 Dec 2026 13:12:44 GMT"
     },
     {
       "source": "World Gold Council",
@@ -12265,58 +12265,58 @@
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Ondo founder’s mother plans to hire new CEO after court victory",
-      "link": "https://cointelegraph.com/news/ondo-founders-mother-seek-new-ceo-court-win?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Tue, 22 Dec 2026 07:55:40 +0000"
-    },
-    {
-      "source": "Cointelegraph",
-      "region": "crypto",
       "title": "Here’s what happened in crypto today",
       "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Tue, 22 Dec 2026 06:00:00 +0000"
+      "published": "Tue, 22 Dec 2026 13:37:09 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
-      "link": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Tue, 22 Dec 2026 03:36:21 +0000"
+      "title": "Stacks moves up post-quantum upgrade target to Q1 2027",
+      "link": "https://cointelegraph.com/news/stacks-quantum-resistant-bitcoin-transactions-q1-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Tue, 22 Dec 2026 13:32:19 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
-      "link": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Tue, 22 Dec 2026 00:25:54 +0000"
+      "title": "Bitcoin’s quantum dilemma could split the network in two, Shaulov says",
+      "link": "https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Tue, 22 Dec 2026 13:00:00 +0000"
+    },
+    {
+      "source": "Cointelegraph",
+      "region": "crypto",
+      "title": "Russia passes bill with up to 5 years in prison for illegal crypto mining",
+      "link": "https://cointelegraph.com/news/russia-pass-bill-prison-illegal-crypto-mining?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Tue, 22 Dec 2026 12:21:50 +0000"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Çip savaşında Japonya'dan egemenlik vurgusu",
-      "link": "https://www.bloomberght.com/cip-savasinda-japonyadan-egemenlik-vurgusu-3798467",
-      "published": "Tue, 22 Dec 2026 08:05:38 GMT"
+      "title": "TİM Başkanı Gültepe'den Made in EU çıkışı: Adil rekabet istiyoruz",
+      "link": "https://www.bloomberght.com/tim-baskani-gultepe-den-made-in-eu-degerlendirmesi-adil-rekabet-istiyoruz-3798506",
+      "published": "Tue, 22 Dec 2026 12:45:36 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "TÜİK ilk kez Türkiye Gençlik Endeksi'ni açıkladı",
-      "link": "https://www.bloomberght.com/tuik-ilk-kez-turkiye-genclik-endeksi-ni-acikladi-3798466",
-      "published": "Tue, 22 Dec 2026 07:59:32 GMT"
+      "title": "Yapay zekada işlem gücü hırsızlığı büyüyor",
+      "link": "https://www.bloomberght.com/yapay-zekada-islem-gucu-hirsizligi-buyuyor-3798503",
+      "published": "Tue, 22 Dec 2026 12:37:22 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Tarımsal girdi enflasyonunda yükseliş hız kesmiyor",
-      "link": "https://www.bloomberght.com/tarimsal-girdi-enflasyonunda-yukselis-hiz-kesmiyor-3798464",
-      "published": "Tue, 22 Dec 2026 07:49:47 GMT"
+      "title": "TEB sendikasyon kredisini yükseltti",
+      "link": "https://www.bloomberght.com/teb-sendikasyon-kredisini-yukseltti-3798502",
+      "published": "Tue, 22 Dec 2026 12:22:08 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "İngiltere'de tasarruf oranı üç yılın en düşük seviyesinde",
-      "link": "https://www.bloomberght.com/ingilterede-tasarruf-orani-uc-yilin-en-dusuk-seviyesinde-3798463",
-      "published": "Tue, 22 Dec 2026 07:40:48 GMT"
+      "title": "Gelişen piyasa tahvil ihraçlarında son 4 yılın en kötüsü",
+      "link": "https://www.bloomberght.com/gelisen-piyasa-tahvil-ihraclarinda-son-4-yilin-en-kotusu-3798501",
+      "published": "Tue, 22 Dec 2026 12:09:03 GMT"
     }
   ],
   "calendar": [
@@ -12354,60 +12354,60 @@
     }
   ],
   "ai_summary": {
-    "mode": "rule_based",
-    "model": null,
-    "generated_at": "2026-12-22 11:28",
-    "headline": "Günün Piyasa Özeti (Otomatik Rakam Özeti)",
+    "mode": "gemini_ai",
+    "model": "gemini-3.5-flash-lite",
+    "generated_at": "2026-12-22 16:44",
+    "headline": "Küresel piyasalarda merkez bankalarının sıkılaşma adımları ve yapay zeka regülasyonları gündemin merkezinde yer alıyor.",
     "bullets": [
       {
-        "tag": "Döviz",
-        "text": "TCMB spot USD/TRY 51.44 ₺, EUR/TRY 55.00 ₺."
+        "tag": "Küresel",
+        "text": "Japonya çekirdek enflasyonun bir yılın en yüksek seviyesine çıkmasıyla faizleri 31 yılın zirvesine yükseltirken, Avrupa Merkez Bankası da Fed'in ardından faiz artırımına gitti."
       },
       {
-        "tag": "Altın",
-        "text": "PAXG ons 184.252 ₺ (gram ~5.924 ₺) • günlük %-1.05. 30 günlük %+1.30."
+        "tag": "Altin",
+        "text": "PAXG son 24 saatte yüzde 1.36 düşüşle 183317.0 TRY seviyesinden işlem görüyor."
       },
       {
         "tag": "Kripto",
-        "text": "Bitcoin günlük %-0.99 (7g %+2.81) • Korku & Açgözlülük: 12/100 (Aşırı Korku)."
+        "text": "Kripto Korku ve Açgözlülük Endeksi 12 puan ile aşırı korku bölgesinde bulunurken, Bitcoin 2324730.0 TRY seviyesinde alıcı buluyor."
       },
       {
-        "tag": "TEFAS",
-        "text": "GPN son fiyat 1.571387 ₺ (2026-12-22, günlük %+0.103)."
+        "tag": "Türkiye",
+        "text": "TCMB spot kuru USD/TRY 51.467 olarak gerçekleşirken, TİM Başkanı Gültepe AB menşeli düzenlemeler konusunda adil rekabet çağrısında bulundu."
       },
       {
         "tag": "Takvim",
-        "text": "Yaklaşan önemli veri: 2026-12-23 • CAD — GDP m/m (Beklenti: 0.2%)"
+        "text": "23 Aralık 2026 tarihinde ABD'den Çekirdek PCE Fiyat Endeksi ve Final GSYİH verileri açıklanacak."
       }
     ]
   },
-  "summary": "Günün Piyasa Özeti (Otomatik Rakam Özeti)",
+  "summary": "Küresel piyasalarda merkez bankalarının sıkılaşma adımları ve yapay zeka regülasyonları gündemin merkezinde yer alıyor.",
   "sources": {
     "tcmb": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-22 11:27"
+      "updated_at": "2026-12-22 16:43"
     },
     "coingecko": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-22 11:27"
+      "updated_at": "2026-12-22 16:43"
     },
     "fng": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-22 11:27"
+      "updated_at": "2026-12-22 16:43"
     },
     "news": {
       "ok": false,
       "stale": false,
-      "updated_at": "2026-12-22 11:27",
+      "updated_at": "2026-12-22 16:43",
       "count": 19
     },
     "calendar": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-22 11:27",
+      "updated_at": "2026-12-22 16:43",
       "count": 4
     },
     "tefas": {
@@ -12419,8 +12419,9 @@
     },
     "ai_summary": {
       "ok": true,
-      "mode": "rule_based",
-      "updated_at": "2026-12-22 11:27"
+      "mode": "gemini_ai",
+      "model": "gemini-3.5-flash-lite",
+      "updated_at": "2026-12-22 16:43"
     }
   }
 }
