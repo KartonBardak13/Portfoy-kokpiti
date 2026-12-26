@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-25 16:37",
+  "updated_at": "2026-12-26 12:24",
   "fx": {
     "usdTry": 51.5492,
     "eurTry": 55.1722,
     "date": "2026-12-25",
     "source": "TCMB",
-    "usdtTry": 51.6,
+    "usdtTry": 51.58,
     "stale": false
   },
   "fng": {
@@ -18,151 +18,151 @@
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 2562507.0,
-      "1d": 2.33,
-      "7d": 13.01,
-      "30d": -14.22,
-      "1y": -42.55
+      "price": 2533677.0,
+      "1d": -1.88,
+      "7d": 4.0,
+      "30d": -18.79,
+      "1y": -44.51
     },
     "ethereum": {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 81928.0,
-      "1d": 1.22,
-      "7d": 11.81,
-      "30d": -1.8,
-      "1y": -44.99
+      "price": 80890.0,
+      "1d": -1.62,
+      "7d": -0.48,
+      "30d": -7.16,
+      "1y": -47.01
     },
     "tether": {
       "id": "tether",
       "symbol": "USDT",
       "name": "Tether",
-      "price": 51.6,
-      "1d": 0.03,
-      "7d": 0.06,
-      "30d": 0.05,
-      "1y": -0.0
+      "price": 51.58,
+      "1d": -0.05,
+      "7d": -0.01,
+      "30d": 0.03,
+      "1y": 0.0
     },
     "usd-coin": {
       "id": "usd-coin",
       "symbol": "USDC",
       "name": "USDC",
-      "price": 51.61,
-      "1d": 0.0,
-      "7d": 0.03,
+      "price": 51.6,
+      "1d": -0.03,
+      "7d": 0.0,
       "30d": 0.03,
-      "1y": -0.02
+      "1y": 0.01
     },
     "binancecoin": {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 24129.0,
-      "1d": 0.78,
-      "7d": 8.96,
-      "30d": -12.37,
-      "1y": -43.64
+      "price": 23957.0,
+      "1d": -1.2,
+      "7d": 1.84,
+      "30d": -16.17,
+      "1y": -44.74
     },
     "ripple": {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 42.16,
-      "1d": 3.1,
-      "7d": 9.07,
-      "30d": -8.77,
-      "1y": -55.44
+      "price": 41.55,
+      "1d": -1.59,
+      "7d": 0.82,
+      "30d": -15.45,
+      "1y": -56.8
     },
     "solana": {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 3170.35,
-      "1d": 1.35,
-      "7d": 12.65,
-      "30d": -7.75,
-      "1y": -48.81
+      "price": 3097.02,
+      "1d": -2.97,
+      "7d": -0.23,
+      "30d": -15.25,
+      "1y": -51.08
     },
     "tron": {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
       "price": 14.76,
-      "1d": 0.17,
-      "7d": 1.67,
-      "30d": -7.03,
-      "1y": 2.61
+      "1d": 0.0,
+      "7d": 1.16,
+      "30d": -5.89,
+      "1y": 2.2
     },
     "dogecoin": {
       "id": "dogecoin",
       "symbol": "DOGE",
       "name": "Dogecoin",
-      "price": 2.59,
-      "1d": -0.07,
-      "7d": 11.18,
-      "30d": -4.99,
-      "1y": -59.65
+      "price": 2.54,
+      "1d": -2.64,
+      "7d": -1.35,
+      "30d": -12.7,
+      "1y": -60.72
     },
     "chainlink": {
       "id": "chainlink",
       "symbol": "LINK",
       "name": "Chainlink",
-      "price": 407.88,
-      "1d": -0.05,
-      "7d": 5.51,
-      "30d": -7.13,
-      "1y": -34.53
+      "price": 403.32,
+      "1d": -1.99,
+      "7d": -1.97,
+      "30d": -14.64,
+      "1y": -36.71
     },
     "cardano": {
       "id": "cardano",
       "symbol": "ADA",
       "name": "Cardano",
-      "price": 6.75,
-      "1d": -0.19,
-      "7d": 4.8,
-      "30d": -5.23,
-      "1y": -62.26
+      "price": 6.58,
+      "1d": -4.1,
+      "7d": -5.46,
+      "30d": -13.6,
+      "1y": -63.74
     },
     "avalanche-2": {
       "id": "avalanche-2",
       "symbol": "AVAX",
       "name": "Avalanche",
-      "price": 307.27,
-      "1d": -0.11,
-      "7d": 2.49,
-      "30d": -6.08,
-      "1y": -50.54
+      "price": 295.45,
+      "1d": -4.8,
+      "7d": -6.93,
+      "30d": -13.52,
+      "1y": -53.72
     },
     "sui": {
       "id": "sui",
       "symbol": "SUI",
       "name": "Sui",
-      "price": 30.45,
-      "1d": 1.75,
-      "7d": 6.67,
-      "30d": -4.99,
-      "1y": -57.32
+      "price": 29.78,
+      "1d": -2.98,
+      "7d": -6.46,
+      "30d": -13.95,
+      "1y": -58.77
     },
     "pax-gold": {
       "id": "pax-gold",
       "symbol": "PAXG",
       "name": "PAX Gold",
-      "price": 186428.0,
-      "1d": -0.2,
-      "7d": -0.37,
-      "30d": 3.64,
-      "1y": -19.65
+      "price": 186423.0,
+      "1d": 0.03,
+      "7d": -0.62,
+      "30d": 1.5,
+      "1y": -20.16
     },
     "verge": {
       "id": "verge",
       "symbol": "XVG",
       "name": "Verge",
-      "price": 0.07697,
-      "1d": 2.27,
-      "7d": -7.69,
-      "30d": 7.04,
-      "1y": -70.12
+      "price": 0.076028,
+      "1d": -2.75,
+      "7d": -2.88,
+      "30d": 4.18,
+      "1y": -69.38
     }
   },
   "tefas": {
@@ -12225,9 +12225,16 @@
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "AI is accelerating cyberattacks — experts warn of even more damage in 2027",
-      "link": "https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html",
-      "published": "Thu, 24 Dec 2026 06:00:02 GMT"
+      "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+      "link": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+      "published": "Sat, 26 Dec 2026 06:00:01 GMT"
+    },
+    {
+      "source": "CNBC World",
+      "region": "global",
+      "title": "Copper faces a $332 billion mining investment gap even as prices slide",
+      "link": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+      "published": "Fri, 25 Dec 2026 02:26:05 GMT"
     },
     {
       "source": "World Gold Council",
@@ -12246,65 +12253,65 @@
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Coinbase confirms exploit on Christmas, says user funds safe",
-      "link": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Fri, 25 Dec 2026 13:31:41 +0000"
+      "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
+      "link": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Fri, 25 Dec 2026 21:50:46 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
-      "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Fri, 25 Dec 2026 09:42:25 +0000"
+      "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+      "link": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Fri, 25 Dec 2026 18:00:00 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
-      "link": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Fri, 25 Dec 2026 08:44:07 +0000"
+      "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
+      "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Fri, 25 Dec 2026 16:04:58 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
       "title": "Here’s what happened in crypto today",
       "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Fri, 25 Dec 2026 06:00:00 +0000"
+      "published": "Fri, 25 Dec 2026 13:33:38 +0000"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "İran'dan yapay zeka yatırımlarına saldırı tehdidi",
-      "link": "https://www.bloomberght.com/iran-dan-yapay-zeka-yatirimlarina-saldiri-tehdidi-3798960",
-      "published": "Fri, 25 Dec 2026 12:39:36 GMT"
+      "title": "Borsada geri alımlar son dört yılın toplamına ulaştı",
+      "link": "https://www.bloomberght.com/borsada-geri-alimlar-son-dort-yilin-toplamina-ulasti-3798983",
+      "published": "Sat, 26 Dec 2026 08:16:42 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Brent petrolde 2027 tahminleri",
-      "link": "https://www.bloomberght.com/brent-petrolde-2027-tahminleri-3798958",
-      "published": "Fri, 25 Dec 2026 12:29:02 GMT"
+      "title": "İran: Ateşkes konusunda ABD'den ciddi bir girişim yok",
+      "link": "https://www.bloomberght.com/iran-ateskes-konusunda-abd-den-ciddi-bir-girisim-yok-3798982",
+      "published": "Sat, 26 Dec 2026 08:07:19 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "İran'dan 'Çin diplomatik rol oynayabilir' mesajı",
-      "link": "https://www.bloomberght.com/iran-dan-cin-diplomatik-rol-oynayabilir-mesaji-3798957",
-      "published": "Fri, 25 Dec 2026 12:10:49 GMT"
+      "title": "7 başlıkla geçen hafta",
+      "link": "https://www.bloomberght.com/7-baslikla-gecen-hafta-3798981",
+      "published": "Sat, 26 Dec 2026 05:46:24 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Rusya, Starlink'in alternatifi Rassvet için çalışmaları hızlandırdı",
-      "link": "https://www.bloomberght.com/rusya-starlink-in-alternatifi-rassvet-icin-calismalari-hizlandirdi-3798956",
-      "published": "Fri, 25 Dec 2026 12:07:56 GMT"
+      "title": "Çin'de yapay zeka ile ilgili dikkat çeken hazırlık",
+      "link": "https://www.bloomberght.com/cin-de-yapay-zeka-ile-ilgili-dikkat-ceken-hazirlik-3798980",
+      "published": "Sat, 26 Dec 2026 05:20:55 GMT"
     }
   ],
   "calendar": [],
   "ai_summary": {
     "mode": "rule_based",
     "model": null,
-    "generated_at": "2026-12-25 16:37",
+    "generated_at": "2026-12-26 12:25",
     "headline": "Günün Piyasa Özeti (Otomatik Rakam Özeti)",
     "bullets": [
       {
@@ -12313,11 +12320,11 @@
       },
       {
         "tag": "Altın",
-        "text": "PAXG ons 186.428 ₺ (gram ~5.994 ₺) • günlük %-0.20. 30 günlük %+3.64."
+        "text": "PAXG ons 186.423 ₺ (gram ~5.994 ₺) • günlük %+0.03. 30 günlük %+1.50."
       },
       {
         "tag": "Kripto",
-        "text": "Bitcoin günlük %+2.33 (7g %+13.01) • Korku & Açgözlülük: 15/100 (Aşırı Korku)."
+        "text": "Bitcoin günlük %-1.88 (7g %+4.00) • Korku & Açgözlülük: 15/100 (Aşırı Korku)."
       },
       {
         "tag": "TEFAS",
@@ -12330,28 +12337,28 @@
     "tcmb": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-25 16:37"
+      "updated_at": "2026-12-26 12:24"
     },
     "coingecko": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-25 16:37"
+      "updated_at": "2026-12-26 12:24"
     },
     "fng": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-25 16:37"
+      "updated_at": "2026-12-26 12:24"
     },
     "news": {
       "ok": false,
       "stale": false,
-      "updated_at": "2026-12-25 16:37",
-      "count": 18
+      "updated_at": "2026-12-26 12:24",
+      "count": 19
     },
     "calendar": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-25 16:37",
+      "updated_at": "2026-12-26 12:24",
       "count": 0
     },
     "tefas": {
@@ -12364,7 +12371,7 @@
     "ai_summary": {
       "ok": true,
       "mode": "rule_based",
-      "updated_at": "2026-12-25 16:37"
+      "updated_at": "2026-12-26 12:24"
     }
   }
 }
