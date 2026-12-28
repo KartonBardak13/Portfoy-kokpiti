@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-28 11:42",
+  "updated_at": "2026-12-28 16:47",
   "fx": {
-    "usdTry": 51.5492,
-    "eurTry": 55.1722,
-    "date": "2026-12-25",
+    "usdTry": 51.6504,
+    "eurTry": 55.1721,
+    "date": "2026-12-28",
     "source": "TCMB",
-    "usdtTry": 51.63,
+    "usdtTry": 51.61,
     "stale": false
   },
   "fng": {
@@ -18,151 +18,151 @@
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 2483830.0,
-      "1d": -3.27,
-      "7d": 4.63,
-      "30d": -19.66,
-      "1y": -45.29
+      "price": 2521184.0,
+      "1d": -1.21,
+      "7d": 6.97,
+      "30d": -18.43,
+      "1y": -45.02
     },
     "ethereum": {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 79195.0,
-      "1d": -3.9,
-      "7d": 0.79,
-      "30d": -7.61,
-      "1y": -47.96
+      "price": 79920.0,
+      "1d": -1.88,
+      "7d": 2.57,
+      "30d": -6.84,
+      "1y": -47.85
     },
     "tether": {
       "id": "tether",
       "symbol": "USDT",
       "name": "Tether",
-      "price": 51.63,
-      "1d": 0.15,
+      "price": 51.61,
+      "1d": 0.09,
       "7d": -0.02,
-      "30d": 0.01,
-      "1y": -0.0
+      "30d": -0.0,
+      "1y": -0.02
     },
     "usd-coin": {
       "id": "usd-coin",
       "symbol": "USDC",
       "name": "USDC",
-      "price": 51.65,
-      "1d": 0.14,
-      "7d": -0.01,
+      "price": 51.63,
+      "1d": 0.11,
+      "7d": -0.0,
       "30d": 0.0,
-      "1y": -0.05
+      "1y": -0.07
     },
     "binancecoin": {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 23463.0,
-      "1d": -3.28,
-      "7d": 1.61,
-      "30d": -17.77,
-      "1y": -46.19
+      "price": 23713.0,
+      "1d": -1.55,
+      "7d": 3.27,
+      "30d": -16.96,
+      "1y": -46.71
     },
     "ripple": {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 39.65,
-      "1d": -4.88,
-      "7d": -0.21,
-      "30d": -18.78,
-      "1y": -59.06
+      "price": 39.77,
+      "1d": -3.4,
+      "7d": 0.86,
+      "30d": -18.49,
+      "1y": -59.08
     },
     "solana": {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 3023.84,
-      "1d": -3.11,
-      "7d": -1.27,
-      "30d": -18.13,
-      "1y": -52.88
+      "price": 3061.22,
+      "1d": -1.07,
+      "7d": 1.56,
+      "30d": -17.07,
+      "1y": -52.8
     },
     "tron": {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
-      "price": 14.69,
-      "1d": -0.61,
-      "7d": 1.8,
-      "30d": -5.1,
-      "1y": 0.48
+      "price": 14.65,
+      "1d": -1.16,
+      "7d": 1.71,
+      "30d": -5.67,
+      "1y": 0.08
     },
     "dogecoin": {
       "id": "dogecoin",
       "symbol": "DOGE",
       "name": "Dogecoin",
-      "price": 2.42,
-      "1d": -4.15,
-      "7d": -3.09,
-      "30d": -17.41,
-      "1y": -62.09
+      "price": 2.45,
+      "1d": -1.58,
+      "7d": -1.68,
+      "30d": -16.92,
+      "1y": -61.96
     },
     "chainlink": {
       "id": "chainlink",
       "symbol": "LINK",
       "name": "Chainlink",
-      "price": 385.87,
-      "1d": -5.02,
-      "7d": -4.56,
-      "30d": -18.38,
-      "1y": -40.03
+      "price": 387.92,
+      "1d": -3.68,
+      "7d": -3.56,
+      "30d": -18.49,
+      "1y": -40.09
     },
     "cardano": {
       "id": "cardano",
       "symbol": "ADA",
       "name": "Cardano",
-      "price": 6.32,
-      "1d": -4.25,
-      "7d": -6.38,
-      "30d": -16.43,
-      "1y": -67.29
+      "price": 6.38,
+      "1d": -1.36,
+      "7d": -3.29,
+      "30d": -15.91,
+      "1y": -66.85
     },
     "avalanche-2": {
       "id": "avalanche-2",
       "symbol": "AVAX",
       "name": "Avalanche",
-      "price": 286.21,
-      "1d": -4.17,
-      "7d": -6.84,
-      "30d": -15.15,
-      "1y": -56.8
+      "price": 288.96,
+      "1d": -2.59,
+      "7d": -4.02,
+      "30d": -14.27,
+      "1y": -56.16
     },
     "sui": {
       "id": "sui",
       "symbol": "SUI",
       "name": "Sui",
-      "price": 28.26,
-      "1d": -5.12,
-      "7d": -5.96,
-      "30d": -18.11,
-      "1y": -62.36
+      "price": 28.5,
+      "1d": -3.12,
+      "7d": -3.81,
+      "30d": -17.23,
+      "1y": -62.25
     },
     "pax-gold": {
       "id": "pax-gold",
       "symbol": "PAXG",
       "name": "PAX Gold",
-      "price": 184863.0,
-      "1d": -0.86,
-      "7d": -1.55,
-      "30d": -2.01,
-      "1y": -21.66
+      "price": 184339.0,
+      "1d": -1.13,
+      "7d": -1.16,
+      "30d": -1.94,
+      "1y": -21.77
     },
     "verge": {
       "id": "verge",
       "symbol": "XVG",
       "name": "Verge",
-      "price": 0.073699,
-      "1d": -6.12,
-      "7d": -0.94,
-      "30d": -1.34,
-      "1y": -71.89
+      "price": 0.074926,
+      "1d": -3.28,
+      "7d": 1.79,
+      "30d": -0.76,
+      "1y": -71.42
     }
   },
   "tefas": {
@@ -12213,21 +12213,7 @@
       "region": "global",
       "title": "Trump says U.S. launched a ‘precision strike’ against Cuba",
       "link": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html",
-      "published": "Mon, 28 Dec 2026 08:06:21 GMT"
-    },
-    {
-      "source": "CNBC World",
-      "region": "global",
-      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-      "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-      "published": "Mon, 28 Dec 2026 02:29:02 GMT"
-    },
-    {
-      "source": "CNBC World",
-      "region": "global",
-      "title": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
-      "link": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
-      "published": "Mon, 28 Dec 2026 04:04:59 GMT"
+      "published": "Mon, 28 Dec 2026 13:45:44 GMT"
     },
     {
       "source": "CNBC World",
@@ -12235,6 +12221,20 @@
       "title": "How the world’s super rich are investing in 2027 — and what they’re avoiding",
       "link": "https://www.cnbc.com/2026/12/28/billionaire-investing-2027.html",
       "published": "Mon, 28 Dec 2026 06:00:01 GMT"
+    },
+    {
+      "source": "CNBC World",
+      "region": "global",
+      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+      "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+      "published": "Mon, 28 Dec 2026 13:39:26 GMT"
+    },
+    {
+      "source": "CNBC World",
+      "region": "global",
+      "title": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
+      "link": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
+      "published": "Mon, 28 Dec 2026 04:04:59 GMT"
     },
     {
       "source": "World Gold Council",
@@ -12253,58 +12253,58 @@
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "China warns of crypto mining malware targeting AI developers",
-      "link": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Mon, 28 Dec 2026 08:33:45 +0000"
-    },
-    {
-      "source": "Cointelegraph",
-      "region": "crypto",
       "title": "Here’s what happened in crypto today",
       "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Mon, 28 Dec 2026 06:00:00 +0000"
+      "published": "Mon, 28 Dec 2026 13:30:05 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
-      "link": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Mon, 28 Dec 2026 04:50:19 +0000"
+      "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
+      "link": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Mon, 28 Dec 2026 13:02:24 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
-      "link": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Mon, 28 Dec 2026 03:28:24 +0000"
+      "title": "eCash warns Cashtab breach may have exposed users’ seed phrases",
+      "link": "https://cointelegraph.com/news/ecash-warns-malicious-wallet-exposed-users-seed-phrases?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Mon, 28 Dec 2026 12:16:09 +0000"
+    },
+    {
+      "source": "Cointelegraph",
+      "region": "crypto",
+      "title": "Can crypto self-custody survive the next decade?",
+      "link": "https://cointelegraph.com/magazine/self-custody-hardware-wallets-next-decade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Mon, 28 Dec 2026 12:00:00 +0000"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "İhracat talep endeksinde yatay seyir",
-      "link": "https://www.bloomberght.com/ihracat-talep-endeksinde-yatay-seyir-3799039",
-      "published": "Mon, 28 Dec 2026 08:24:43 GMT"
+      "title": "TMB Başkanı Eren: Uluslararası projelerde ulaştırma öne çıktı",
+      "link": "https://www.bloomberght.com/tmb-baskani-eren-ulastirma-projeleri-one-cikti-3799065",
+      "published": "Mon, 28 Dec 2026 13:29:28 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Axios: Trump çip yasasının 3. Dünya Savaşı'nı tetikleyebileceğinden endişeli",
-      "link": "https://www.bloomberght.com/axios-trump-cip-yasasinin-3-dunya-savasi-ni-tetikleyebileceginden-endiseli-3799038",
-      "published": "Mon, 28 Dec 2026 08:15:48 GMT"
+      "title": "ABD'nin Küba saldırısına dünyadan sert tepkiler",
+      "link": "https://www.bloomberght.com/abdnin-kuba-saldirisina-dunyadan-sert-tepkiler-3799064",
+      "published": "Mon, 28 Dec 2026 13:01:40 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Yen, Temmuz ayından beri en düşük seviyesinde",
-      "link": "https://www.bloomberght.com/yen-temmuz-ayindan-beri-en-dusuk-seviyesinde-3799037",
-      "published": "Mon, 28 Dec 2026 08:09:20 GMT"
+      "title": "İran 20 modüler nükleer reaktör inşa edecek",
+      "link": "https://www.bloomberght.com/iran-20-moduler-nukleer-reaktor-insa-edecek-3799063",
+      "published": "Mon, 28 Dec 2026 12:52:18 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "İran ABD'nin mesajını doğruladı, müzakere için şart koştu",
-      "link": "https://www.bloomberght.com/iran-abdnin-mesajini-dogruladi-muzakere-icin-sart-kostu-3799036",
-      "published": "Mon, 28 Dec 2026 08:07:58 GMT"
+      "title": "Küba'dan ABD'ye meşru müdafaa çıkışı",
+      "link": "https://www.bloomberght.com/kubadan-abdye-mesru-mudafaa-cikisi-3799062",
+      "published": "Mon, 28 Dec 2026 11:43:24 GMT"
     }
   ],
   "calendar": [
@@ -12320,58 +12320,58 @@
   "ai_summary": {
     "mode": "gemini_ai",
     "model": "gemini-3.5-flash-lite",
-    "generated_at": "2026-12-28 11:44",
-    "headline": "Küresel piyasalarda ABD çekirdek enflasyonunun üç yılın zirvesine çıkması ve Fed üzerindeki faiz baskısı öne çıkarken kripto varlıklar sert ",
+    "generated_at": "2026-12-28 16:48",
+    "headline": "Fed'in tercih ettiği çekirdek enflasyonun son üç yılın zirvesine yükselmesi ve ABD'nin Küba'ya yönelik hassas operasyonu küresel piyasalarda",
     "bullets": [
       {
-        "tag": "Küresel",
-        "text": "Fed'in tercih ettiği çekirdek enflasyon ölçütü üç yılın zirvesine ulaşırken, ABD Başkanı Trump Fed'i eleştirerek daha düşük faiz çağrısında bulundu ve Japonya faizleri 31 yılın en yüksek seviyesine çıkardı."
+        "tag": "Kuresel",
+        "text": "ABD'de çekirdek enflasyon son üç yılın en yüksek seviyesine ulaştı ve Fed'in izlediği bu gösterge dikkat çekti; ayrıca Trump yönetimi Küba'ya yönelik hassas bir saldırı gerçekleştirdiğini duyurdu."
       },
       {
-        "tag": "Altın",
-        "text": "PAXG son 24 saatte yüzde 0,86 değer kaybederek 184.863 Türk Lirası seviyesine geriledi."
+        "tag": "Altin",
+        "text": "PAXG 184.339 Türk Lirası seviyesinde işlem görürken son 24 saatte yüzde 1,13 oranında değer kaybetti."
       },
       {
         "tag": "Kripto",
-        "text": "Kripto Korku ve Açgözlülük Endeksi 13 ile aşırı korku bölgesinde seyrederken, Bitcoin 2.483.830 Türk Lirası seviyesine gerileyerek son 24 saatte yüzde 3,27 değer kaybetti."
+        "text": "Kripto Para Korku ve Açgözlülük Endeksi 13 puanla aşırı korku bölgesinde seyrederken, Bitcoin 2.521.184 TL seviyesinden işlem gördü."
       },
       {
-        "tag": "Türkiye",
-        "text": "TCMB spot kurunda USD/TRY 51,5492 ve EUR/TRY 55,1722 olarak kapanırken, ihracat talep endeksi yatay bir seyir izledi."
+        "tag": "Turkiye",
+        "text": "TCMB spot kur verilerine göre USD/TRY 51,6504 ve EUR/TRY 55,1721 seviyesinde yer alırken, ABD'nin Küba operasyonu Türkiye'de de geniş yankı buldu."
       },
       {
         "tag": "Takvim",
-        "text": "30 Aralık 2026 tarihinde saat 14:00'te açıklanacak olan USD birimi FOMC Toplantı Tutanakları bekleniyor."
+        "text": "30 Aralık 2026 tarihinde saat 14:00'te ABD Doları için FOMC Toplantı Tutanakları açıklanacak."
       }
     ]
   },
-  "summary": "Küresel piyasalarda ABD çekirdek enflasyonunun üç yılın zirvesine çıkması ve Fed üzerindeki faiz baskısı öne çıkarken kripto varlıklar sert ",
+  "summary": "Fed'in tercih ettiği çekirdek enflasyonun son üç yılın zirvesine yükselmesi ve ABD'nin Küba'ya yönelik hassas operasyonu küresel piyasalarda",
   "sources": {
     "tcmb": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-28 11:42"
+      "updated_at": "2026-12-28 16:47"
     },
     "coingecko": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-28 11:42"
+      "updated_at": "2026-12-28 16:47"
     },
     "fng": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-28 11:42"
+      "updated_at": "2026-12-28 16:47"
     },
     "news": {
       "ok": false,
       "stale": false,
-      "updated_at": "2026-12-28 11:42",
+      "updated_at": "2026-12-28 16:47",
       "count": 19
     },
     "calendar": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-28 11:42",
+      "updated_at": "2026-12-28 16:47",
       "count": 1
     },
     "tefas": {
@@ -12385,7 +12385,7 @@
       "ok": true,
       "mode": "gemini_ai",
       "model": "gemini-3.5-flash-lite",
-      "updated_at": "2026-12-28 11:42"
+      "updated_at": "2026-12-28 16:47"
     }
   }
 }
