@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-29 11:29",
+  "updated_at": "2026-12-29 16:44",
   "fx": {
-    "usdTry": 51.6504,
-    "eurTry": 55.1721,
-    "date": "2026-12-28",
+    "usdTry": 51.6761,
+    "eurTry": 55.1496,
+    "date": "2026-12-29",
     "source": "TCMB",
-    "usdtTry": 51.62,
+    "usdtTry": 51.64,
     "stale": false
   },
   "fng": {
@@ -18,151 +18,151 @@
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 2511470.0,
-      "1d": 1.36,
-      "7d": 8.2,
-      "30d": -18.41,
-      "1y": -45.95
+      "price": 2488421.0,
+      "1d": -1.39,
+      "7d": 6.81,
+      "30d": -18.16,
+      "1y": -44.76
     },
     "ethereum": {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 80466.0,
-      "1d": 1.79,
-      "7d": 6.95,
-      "30d": -5.7,
-      "1y": -48.75
+      "price": 79851.0,
+      "1d": -0.2,
+      "7d": 5.54,
+      "30d": -5.41,
+      "1y": -47.63
     },
     "tether": {
       "id": "tether",
       "symbol": "USDT",
       "name": "Tether",
-      "price": 51.62,
-      "1d": 0.02,
-      "7d": -0.0,
+      "price": 51.64,
+      "1d": 0.06,
+      "7d": 0.01,
       "30d": -0.02,
-      "1y": 0.01
+      "1y": 0.03
     },
     "usd-coin": {
       "id": "usd-coin",
       "symbol": "USDC",
       "name": "USDC",
-      "price": 51.65,
-      "1d": 0.04,
-      "7d": 0.0,
+      "price": 51.66,
+      "1d": 0.06,
+      "7d": 0.01,
       "30d": -0.0,
-      "1y": -0.04
+      "1y": 0.0
     },
     "binancecoin": {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 23841.0,
-      "1d": 1.89,
-      "7d": 5.33,
-      "30d": -16.51,
-      "1y": -46.64
+      "price": 23711.0,
+      "1d": -0.08,
+      "7d": 3.85,
+      "30d": -16.08,
+      "1y": -46.11
     },
     "ripple": {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 39.3,
-      "1d": -0.66,
-      "7d": 2.77,
-      "30d": -18.63,
-      "1y": -60.07
+      "price": 38.85,
+      "1d": -2.35,
+      "7d": 1.3,
+      "30d": -18.66,
+      "1y": -59.72
     },
     "solana": {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 3088.07,
-      "1d": 2.41,
-      "7d": 5.19,
-      "30d": -15.67,
-      "1y": -53.27
+      "price": 3071.93,
+      "1d": 0.26,
+      "7d": 3.83,
+      "30d": -15.47,
+      "1y": -52.38
     },
     "tron": {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
-      "price": 14.77,
-      "1d": 0.57,
-      "7d": 3.11,
-      "30d": -4.85,
-      "1y": 0.48
+      "price": 14.78,
+      "1d": 0.89,
+      "7d": 2.66,
+      "30d": -3.95,
+      "1y": 1.44
     },
     "dogecoin": {
       "id": "dogecoin",
       "symbol": "DOGE",
       "name": "Dogecoin",
-      "price": 2.43,
-      "1d": 0.4,
-      "7d": 0.04,
-      "30d": -17.02,
-      "1y": -63.04
+      "price": 2.38,
+      "1d": -2.68,
+      "7d": -2.51,
+      "30d": -17.36,
+      "1y": -62.85
     },
     "chainlink": {
       "id": "chainlink",
       "symbol": "LINK",
       "name": "Chainlink",
-      "price": 393.1,
-      "1d": 2.06,
-      "7d": 1.07,
-      "30d": -17.89,
-      "1y": -40.8
+      "price": 388.96,
+      "1d": 0.23,
+      "7d": -0.57,
+      "30d": -17.64,
+      "1y": -39.71
     },
     "cardano": {
       "id": "cardano",
       "symbol": "ADA",
       "name": "Cardano",
-      "price": 6.38,
-      "1d": 1.22,
-      "7d": -0.12,
-      "30d": -14.35,
-      "1y": -67.27
+      "price": 6.34,
+      "1d": -0.71,
+      "7d": -1.06,
+      "30d": -13.29,
+      "1y": -66.63
     },
     "avalanche-2": {
       "id": "avalanche-2",
       "symbol": "AVAX",
       "name": "Avalanche",
-      "price": 289.14,
-      "1d": 1.31,
-      "7d": -1.09,
-      "30d": -13.31,
-      "1y": -57.2
+      "price": 287.52,
+      "1d": -0.58,
+      "7d": -1.41,
+      "30d": -11.75,
+      "1y": -56.06
     },
     "sui": {
       "id": "sui",
       "symbol": "SUI",
       "name": "Sui",
-      "price": 28.82,
-      "1d": 2.36,
-      "7d": 1.29,
-      "30d": -14.72,
-      "1y": -62.83
+      "price": 28.55,
+      "1d": 0.15,
+      "7d": -0.5,
+      "30d": -14.38,
+      "1y": -62.0
     },
     "pax-gold": {
       "id": "pax-gold",
       "symbol": "PAXG",
       "name": "PAX Gold",
-      "price": 185828.0,
-      "1d": 0.59,
-      "7d": 0.4,
-      "30d": -1.57,
-      "1y": -20.03
+      "price": 184561.0,
+      "1d": 0.03,
+      "7d": -0.1,
+      "30d": -2.13,
+      "1y": -19.96
     },
     "verge": {
       "id": "verge",
       "symbol": "XVG",
       "name": "Verge",
-      "price": 0.075362,
-      "1d": 2.12,
-      "7d": 6.83,
-      "30d": 2.21,
-      "1y": -74.57
+      "price": 0.075705,
+      "1d": 0.92,
+      "7d": 6.1,
+      "30d": 3.82,
+      "1y": -73.32
     }
   },
   "tefas": {
@@ -12199,30 +12199,30 @@
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
-      "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-      "published": "Tue, 29 Dec 2026 02:47:37 GMT"
+      "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+      "link": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+      "published": "Tue, 29 Dec 2026 13:00:11 GMT"
     },
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
-      "link": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
-      "published": "Tue, 29 Dec 2026 05:17:31 GMT"
+      "title": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
+      "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+      "published": "Tue, 29 Dec 2026 13:11:50 GMT"
     },
     {
       "source": "CNBC World",
       "region": "global",
       "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
       "link": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
-      "published": "Tue, 29 Dec 2026 06:20:47 GMT"
+      "published": "Tue, 29 Dec 2026 12:03:33 GMT"
     },
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
-      "link": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
-      "published": "Tue, 29 Dec 2026 03:44:43 GMT"
+      "title": "Markets shrug off U.S. strike on Cuba",
+      "link": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+      "published": "Tue, 29 Dec 2026 11:05:10 GMT"
     },
     {
       "source": "World Gold Council",
@@ -12241,58 +12241,58 @@
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Coinbase hacker began prepping 19 months before attack: BitOK",
-      "link": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Tue, 29 Dec 2026 04:57:30 +0000"
-    },
-    {
-      "source": "Cointelegraph",
-      "region": "crypto",
-      "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
-      "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Tue, 29 Dec 2026 00:20:45 +0000"
-    },
-    {
-      "source": "Cointelegraph",
-      "region": "crypto",
       "title": "Here’s what happened in crypto today",
       "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Mon, 28 Dec 2026 21:59:07 +0000"
+      "published": "Tue, 29 Dec 2026 13:28:28 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
-      "link": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Mon, 28 Dec 2026 21:14:45 +0000"
+      "title": "South Korea’s FTC backs plan to let crypto exchanges hire market makers",
+      "link": "https://cointelegraph.com/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Tue, 29 Dec 2026 12:51:46 +0000"
+    },
+    {
+      "source": "Cointelegraph",
+      "region": "crypto",
+      "title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
+      "link": "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Tue, 29 Dec 2026 12:11:54 +0000"
+    },
+    {
+      "source": "Cointelegraph",
+      "region": "crypto",
+      "title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
+      "link": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Tue, 29 Dec 2026 11:00:20 +0000"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Türkiye, CRM kullanımında Avrupa sonuncusu",
-      "link": "https://www.bloomberght.com/turkiye-dijital-pazarlama-karnesinde-sinifta-kaldi-3799126",
-      "published": "Tue, 29 Dec 2026 07:55:33 GMT"
+      "title": "İstanbul Havalimanı'na savaşın faturası 5 milyon yolcu",
+      "link": "https://www.bloomberght.com/istanbul-havalimanina-savasin-faturasi-5-milyon-yolcu-3799160",
+      "published": "Tue, 29 Dec 2026 12:52:32 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Altında dikkatler jeopolitik gelişmelerde",
-      "link": "https://www.bloomberght.com/altinda-dikkatler-jeopolitik-gelismelerde-3799125",
-      "published": "Tue, 29 Dec 2026 07:44:15 GMT"
+      "title": "Google Labs ekibi, bir sonraki yapay zeka başarısının peşinde",
+      "link": "https://www.bloomberght.com/google-labs-ekibi-bir-sonraki-yapay-zeka-basarisinin-pesinde-3799161",
+      "published": "Tue, 29 Dec 2026 13:10:49 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Piyasanın yıl sonu enflasyon beklentisi yüzde 29,81",
-      "link": "https://www.bloomberght.com/piyasanin-yil-sonu-enflasyon-beklentisi-yuzde-29-81-3799124",
-      "published": "Tue, 29 Dec 2026 07:43:26 GMT"
+      "title": "Microsoft CEO'su Nadella: Yapay zekada öncelik insan refahı olmalı",
+      "link": "https://www.bloomberght.com/microsoft-ceo-yapay-zeka-insan-refahini-onceliklendirmeli-3799157",
+      "published": "Tue, 29 Dec 2026 12:12:37 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Göreli yoksulluk arttı",
-      "link": "https://www.bloomberght.com/goreli-yoksulluk-artti-3799123",
-      "published": "Tue, 29 Dec 2026 07:29:42 GMT"
+      "title": "2027'de küresel politika ve diplomasinin fay hatları neler olacak?",
+      "link": "https://www.bloomberght.com/2027-de-kuresel-politika-ve-diplomasinin-fay-hatlari-neler-olacak-3799156",
+      "published": "Tue, 29 Dec 2026 11:57:12 GMT"
     }
   ],
   "calendar": [
@@ -12308,58 +12308,58 @@
   "ai_summary": {
     "mode": "gemini_ai",
     "model": "gemini-3.5-flash-lite",
-    "generated_at": "2026-12-29 11:30",
-    "headline": "Küresel piyasalar Fed'in çekirdek enflasyon verileri ve jeopolitik gerilimlerin gölgesinde yıl sonunu karşılıyor.",
+    "generated_at": "2026-12-29 16:44",
+    "headline": "Küresel piyasalarda ABD çekirdek enflasyonunun üç yılın zirvesine çıkması ve jeopolitik gerilimler öne çıkarken, kripto para piyasasında aşı",
     "bullets": [
       {
         "tag": "Küresel",
-        "text": "Fed'in tercih ettiği ölçüt olan çekirdek enflasyon üç yılın en yüksek seviyesine hızlanırken, Japonya faizleri 31 yılın zirvesine yükseltti."
+        "text": "Fed'in tercih ettiği ölçüt olan çekirdek enflasyonun üç yılın en yüksek seviyesine hızlandığı açıklanırken, ABD'nin Küba'ya yönelik saldırısı ve Hürmüz Boğazı'ndaki gelişmeler jeopolitik gündemi oluşturdu."
       },
       {
-        "tag": "Altın",
-        "text": "PAXG son 24 saatte yüzde 0.59 değer kazanarak 185828.0 TRY seviyesine ulaşırken, Türkiye'de altın piyasasında dikkatler jeopolitik gelişmelere odaklandı."
+        "tag": "Altin",
+        "text": "PAXG 184.561 TRY seviyesinden işlem görürken, son 24 saatte %0,03 ve son 30 günde %-2,13 değişim kaydetti."
       },
       {
         "tag": "Kripto",
-        "text": "Kripto Korku ve Açgözlülük Endeksi 12 ile aşırı korku seviyesinde seyrederken, Bitcoin 2511470.0 TRY'den işlem görüyor."
+        "text": "Kripto Korku ve Açgözlülük Endeksi 12 ile aşırı korku seviyesinde bulunurken, Bitcoin sermaye çıkışlarının rekor hıza ulaştığı ve realizes cap değerinin %6,6 düştüğü bildirildi."
       },
       {
-        "tag": "Türkiye",
-        "text": "Piyasanın yıl sonu enflasyon beklentisi yüzde 29,81 olarak açıklandı ve TCMB spot USD/TRY kuru 51.6504 seviyesinde yer aldı."
+        "tag": "Turkiye",
+        "text": "TCMB spot USD/TRY kuru 51,6761 ve EUR/TRY kuru 55,1496 olarak gerçekleşirken, İstanbul Havalimanı'nın savaş nedeniyle 5 milyon yolcu kaybettiği duyuruldu."
       },
       {
         "tag": "Takvim",
-        "text": "30 Aralık 2026 tarihinde saat 14:00'te ABD'den gelecek FOMC Toplantı Tutanakları takip edilecek."
+        "text": "Yarın saat 14:00'te ABD'de FOMC Toplantı Tutanakları açıklanacak."
       }
     ]
   },
-  "summary": "Küresel piyasalar Fed'in çekirdek enflasyon verileri ve jeopolitik gerilimlerin gölgesinde yıl sonunu karşılıyor.",
+  "summary": "Küresel piyasalarda ABD çekirdek enflasyonunun üç yılın zirvesine çıkması ve jeopolitik gerilimler öne çıkarken, kripto para piyasasında aşı",
   "sources": {
     "tcmb": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-29 11:29"
+      "updated_at": "2026-12-29 16:44"
     },
     "coingecko": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-29 11:29"
+      "updated_at": "2026-12-29 16:44"
     },
     "fng": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-29 11:29"
+      "updated_at": "2026-12-29 16:44"
     },
     "news": {
       "ok": false,
       "stale": false,
-      "updated_at": "2026-12-29 11:29",
+      "updated_at": "2026-12-29 16:44",
       "count": 19
     },
     "calendar": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-29 11:29",
+      "updated_at": "2026-12-29 16:44",
       "count": 1
     },
     "tefas": {
@@ -12373,7 +12373,7 @@
       "ok": true,
       "mode": "gemini_ai",
       "model": "gemini-3.5-flash-lite",
-      "updated_at": "2026-12-29 11:29"
+      "updated_at": "2026-12-29 16:44"
     }
   }
 }
