@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-31 16:42",
+  "updated_at": "2027-01-01 11:26",
   "fx": {
     "usdTry": 51.6922,
     "eurTry": 54.7361,
     "date": "2026-12-31",
     "source": "TCMB",
-    "usdtTry": 51.78,
+    "usdtTry": 51.79,
     "stale": false
   },
   "fng": {
@@ -18,29 +18,29 @@
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 2633547.0,
-      "1d": 4.83,
-      "7d": 5.55,
-      "30d": -16.74,
-      "1y": -42.68
+      "price": 2559188.0,
+      "1d": -3.48,
+      "7d": -0.67,
+      "30d": -17.47,
+      "1y": -43.6
     },
     "ethereum": {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 84698.0,
-      "1d": 4.06,
-      "7d": 4.83,
-      "30d": -4.17,
-      "1y": -45.37
+      "price": 83033.0,
+      "1d": -2.38,
+      "7d": 1.67,
+      "30d": -4.07,
+      "1y": -46.37
     },
     "tether": {
       "id": "tether",
       "symbol": "USDT",
       "name": "Tether",
-      "price": 51.78,
-      "1d": 0.23,
-      "7d": -0.01,
+      "price": 51.79,
+      "1d": -0.01,
+      "7d": -0.05,
       "30d": -0.01,
       "1y": 0.02
     },
@@ -48,121 +48,121 @@
       "id": "usd-coin",
       "symbol": "USDC",
       "name": "USDC",
-      "price": 51.81,
-      "1d": 0.24,
+      "price": 51.82,
+      "1d": 0.01,
       "7d": -0.01,
       "30d": 0.01,
-      "1y": -0.03
+      "1y": 0.01
     },
     "binancecoin": {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 24484.0,
-      "1d": 3.06,
-      "7d": 2.56,
-      "30d": -15.99,
-      "1y": -45.38
+      "price": 23988.0,
+      "1d": -2.59,
+      "7d": -1.1,
+      "30d": -18.38,
+      "1y": -46.17
     },
     "ripple": {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 39.28,
-      "1d": 0.79,
-      "7d": -3.47,
-      "30d": -20.45,
-      "1y": -59.47
+      "price": 38.53,
+      "1d": -2.69,
+      "7d": -9.22,
+      "30d": -21.57,
+      "1y": -59.86
     },
     "solana": {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 3239.59,
-      "1d": 4.09,
-      "7d": 3.14,
-      "30d": -15.31,
-      "1y": -50.74
+      "price": 3116.05,
+      "1d": -1.24,
+      "7d": -2.54,
+      "30d": -16.96,
+      "1y": -51.81
     },
     "tron": {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
-      "price": 14.82,
-      "1d": 0.25,
-      "7d": 0.07,
-      "30d": -1.9,
-      "1y": 0.88
+      "price": 14.83,
+      "1d": 0.06,
+      "7d": 0.05,
+      "30d": -1.55,
+      "1y": 0.44
     },
     "dogecoin": {
       "id": "dogecoin",
       "symbol": "DOGE",
       "name": "Dogecoin",
-      "price": 2.49,
-      "1d": 2.74,
-      "7d": -4.2,
-      "30d": -19.03,
-      "1y": -61.04
+      "price": 2.4,
+      "1d": -3.52,
+      "7d": -7.97,
+      "30d": -21.99,
+      "1y": -60.87
     },
     "chainlink": {
       "id": "chainlink",
       "symbol": "LINK",
       "name": "Chainlink",
-      "price": 402.25,
-      "1d": 3.76,
-      "7d": -1.23,
-      "30d": -16.01,
-      "1y": -37.5
+      "price": 385.89,
+      "1d": -3.66,
+      "7d": -6.34,
+      "30d": -16.61,
+      "1y": -39.2
     },
     "cardano": {
       "id": "cardano",
       "symbol": "ADA",
       "name": "Cardano",
-      "price": 6.75,
-      "1d": 4.44,
-      "7d": -0.3,
-      "30d": -13.77,
-      "1y": -62.95
+      "price": 6.51,
+      "1d": -3.08,
+      "7d": -4.74,
+      "30d": -15.39,
+      "1y": -62.78
     },
     "avalanche-2": {
       "id": "avalanche-2",
       "symbol": "AVAX",
       "name": "Avalanche",
-      "price": 295.28,
-      "1d": 1.79,
-      "7d": -4.36,
-      "30d": -14.27,
-      "1y": -54.65
+      "price": 287.56,
+      "1d": -3.0,
+      "7d": -7.48,
+      "30d": -14.43,
+      "1y": -54.87
     },
     "sui": {
       "id": "sui",
       "symbol": "SUI",
       "name": "Sui",
-      "price": 29.65,
-      "1d": 2.17,
-      "7d": -1.19,
-      "30d": -15.86,
-      "1y": -60.41
+      "price": 28.73,
+      "1d": -2.15,
+      "7d": -6.22,
+      "30d": -17.51,
+      "1y": -60.59
     },
     "pax-gold": {
       "id": "pax-gold",
       "symbol": "PAXG",
       "name": "PAX Gold",
-      "price": 183561.0,
-      "1d": 1.13,
-      "7d": -2.27,
-      "30d": -3.26,
-      "1y": -18.24
+      "price": 184195.0,
+      "1d": 0.2,
+      "7d": -1.6,
+      "30d": -1.36,
+      "1y": -18.17
     },
     "verge": {
       "id": "verge",
       "symbol": "XVG",
       "name": "Verge",
-      "price": 0.071875,
-      "1d": -9.12,
-      "7d": -3.02,
-      "30d": -5.98,
-      "1y": -76.21
+      "price": 0.072069,
+      "1d": -2.72,
+      "7d": -6.21,
+      "30d": -7.1,
+      "1y": -75.44
     }
   },
   "tefas": {
@@ -3520,6 +3520,12 @@
       0.041,
       "GARANTİ PORTFÖY BAL SERBEST (DÖVİZ) ÖZEL FON"
     ],
+    "GFI": [
+      56.894111,
+      "2026-12-31",
+      -0.018,
+      "GARANTİ PORTFÖY YKT SERBEST (DÖVİZ) ÖZEL FON"
+    ],
     "GFL": [
       9.494946,
       "2026-12-31",
@@ -3755,9 +3761,9 @@
       "TEB PORTFÖY GÜMÜŞ FON SEPETİ FONU"
     ],
     "GMD": [
-      2.737628,
+      2.761306,
       "2026-12-31",
-      -0.573,
+      0.287,
       "GLOBAL MD PORTFÖY BİRİNCİ FON SEPETİ FONU"
     ],
     "GME": [
@@ -4283,7 +4289,7 @@
       "GARANTİ PORTFÖY ÖZM SERBEST (DÖVİZ) ÖZEL FON"
     ],
     "GZP": [
-      7.914661,
+      7.914662,
       "2026-12-31",
       0.15,
       "GARANTİ PORTFÖY BİRİNCİ FON SEPETİ FONU"
@@ -7313,9 +7319,9 @@
       "ALLBATROSS PORTFÖY ANADOLU HİSSE SENEDİ SERBEST "
     ],
     "NDS": [
-      0.793564,
+      0.676076,
       "2026-12-31",
-      -0.5,
+      -15.231,
       "NEO PORTFÖY DÖRDÜNCÜ SERBEST FON"
     ],
     "NEE": [
@@ -7847,7 +7853,7 @@
       "OYAK PORTFÖY İSTATİSTİKSEL ARBİTRAJ SERBEST (TL)"
     ],
     "OFI": [
-      3.94923,
+      3.949237,
       "2026-12-31",
       0.023,
       "OYAK PORTFÖY İKİNCİ FON SEPETİ FONU"
@@ -8099,9 +8105,9 @@
       "OSMANLI PORTFÖY ANKA SERBEST FON"
     ],
     "OPF": [
-      3.107397,
+      3.107268,
       "2026-12-31",
-      -0.157,
+      -0.161,
       "OSMANLI PORTFÖY AGRESİF DEĞİŞKEN FON"
     ],
     "OPH": [
@@ -9383,9 +9389,9 @@
       "RE-PIE PORTFÖY BİRİNCİ DEĞİŞKEN FON"
     ],
     "RPG": [
-      5.379024,
+      5.378593,
       "2026-12-31",
-      -1.106,
+      -1.114,
       "ROTA PORTFÖY ALTIN FONU"
     ],
     "RPI": [
@@ -12175,30 +12181,30 @@
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "Copper prices surge as Trump puts 15% tariff on refined product",
-      "link": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
-      "published": "Thu, 31 Dec 2026 13:11:15 GMT"
+      "title": "Trump hikes Canada auto tariffs to 35%",
+      "link": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+      "published": "Thu, 31 Dec 2026 23:22:08 GMT"
     },
     {
       "source": "CNBC World",
       "region": "global",
-      "title": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+      "title": "The strongest El Niño in decades is set to push up shipping and food prices in 2027",
+      "link": "https://www.cnbc.com/2027/01/01/el-nino-shipping-costs-food-prices-2027.html",
+      "published": "Fri, 01 Jan 2027 05:01:01 GMT"
+    },
+    {
+      "source": "CNBC World",
+      "region": "global",
+      "title": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
+      "link": "https://www.cnbc.com/2027/01/01/will-the-iran-war-end-in-2027.html",
+      "published": "Fri, 01 Jan 2027 08:05:30 GMT"
+    },
+    {
+      "source": "CNBC World",
+      "region": "global",
+      "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
       "link": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-      "published": "Thu, 31 Dec 2026 13:02:21 GMT"
-    },
-    {
-      "source": "CNBC World",
-      "region": "global",
-      "title": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
-      "link": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
-      "published": "Thu, 31 Dec 2026 06:00:01 GMT"
-    },
-    {
-      "source": "CNBC World",
-      "region": "global",
-      "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
-      "link": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
-      "published": "Thu, 31 Dec 2026 05:39:43 GMT"
+      "published": "Thu, 31 Dec 2026 20:07:56 GMT"
     },
     {
       "source": "World Gold Council",
@@ -12217,130 +12223,130 @@
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
-      "link": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Thu, 31 Dec 2026 12:40:29 +0000"
+      "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
+      "link": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Thu, 31 Dec 2026 18:00:00 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
-      "link": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Thu, 31 Dec 2026 12:30:00 +0000"
+      "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
+      "link": "https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Thu, 31 Dec 2026 17:32:01 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
-      "link": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Thu, 31 Dec 2026 10:25:50 +0000"
+      "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
+      "link": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Thu, 31 Dec 2026 16:59:29 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
-      "link": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Thu, 31 Dec 2026 08:38:29 +0000"
+      "title": "Here’s what happened in crypto today",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Thu, 31 Dec 2026 14:10:18 +0000"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "İthalat rejimi ve ilave gümrük vergilerine güncelleme",
-      "link": "https://www.bloomberght.com/ithalat-rejimi-ve-ilave-gumruk-vergilerine-guncelleme-3799354",
-      "published": "Thu, 31 Dec 2026 13:28:23 GMT"
+      "title": "Otoyol ve köprü geçiş ücretlerine zam",
+      "link": "https://www.bloomberght.com/otoyol-ve-kopru-gecis-ucretlerine-zam-3799415",
+      "published": "Fri, 01 Jan 2027 07:00:57 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "TREPAŞ'tan 'Yeşil Fatura' işbirliği",
-      "link": "https://www.bloomberght.com/trepas-tan-yesil-fatura-isbirligi-3799353",
-      "published": "Thu, 31 Dec 2026 12:26:02 GMT"
+      "title": "AB dönem başkanlığı Litvanya'ya geçti",
+      "link": "https://www.bloomberght.com/ab-donem-baskanligi-litvanya-ya-gecti-3799413",
+      "published": "Fri, 01 Jan 2027 06:29:02 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "TİM'den AB'ye 'Made in EU' çağrısı: Türkiye dışarıda bırakılmamalı",
-      "link": "https://www.bloomberght.com/timden-abye-made-in-eu-cagrisi-turkiye-disarida-birakilmamali-3799352",
-      "published": "Thu, 31 Dec 2026 12:12:20 GMT"
+      "title": "Güncel altın fiyatları: 1 Ocak 2027 Cuma gram ve çeyrek altın ne kadar oldu?",
+      "link": "https://www.bloomberght.com/guncel-altin-fiyatlari-1-ocak-2027-cuma-gram-ve-ceyrek-altin-ne-kadar-oldu-pkh1-3799416",
+      "published": "Fri, 01 Jan 2027 07:01:10 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "TCMB rezervlerinde toparlanma",
-      "link": "https://www.bloomberght.com/tcmb-rezervlerinde-toparlanma-3799351",
-      "published": "Thu, 31 Dec 2026 11:53:37 GMT"
+      "title": "Dolar ne kadar oldu? 1 Ocak 2027, Dolar kurunda son durum ne?",
+      "link": "https://www.bloomberght.com/dolar-ne-kadar-oldu-1-ocak-2027-dolar-kurunda-son-durum-ne-pkh2-3799414",
+      "published": "Fri, 01 Jan 2027 06:30:45 GMT"
     }
   ],
   "calendar": [],
   "ai_summary": {
     "mode": "gemini_ai",
     "model": "gemini-3.5-flash-lite",
-    "generated_at": "2026-12-31 16:43",
-    "headline": "Küresel piyasalar Fed'in çekirdek enflasyon verileri, Orta Doğu jeopolitik riskleri ve Çin'in ekonomik zorluklarıyla şekilleniyor.",
+    "generated_at": "2027-01-01 11:27",
+    "headline": "Küresel piyasalarda Fed'in çekirdek enflasyon verisi ve artan jeopolitik riskler ön plana çıkarken, kripto para piyasasında aşırı korku sevi",
     "bullets": [
       {
-        "tag": "Kuresel",
-        "text": "Fed'in tercih ettiği ölçüm olan çekirdek enflasyon üç yılın en yüksek seviyesine ulaşırken, petrol fiyatları Trump'ın İran'a yönelik olası grevleri nedeniyle yüzde 6 sıçradı."
+        "tag": "Küresel",
+        "text": "Fed'in takip ettiği çekirdek enflasyon ölçütü üç yılın en yüksek seviyesine hızlanırken, Çin'in fabrika aktiviteleri üst üste üçüncü ayda da daraldı."
       },
       {
         "tag": "Altin",
-        "text": "PAXG son 24 saatte yüzde 1.13 değer kazanarak 183561.0 Türk Lirası seviyesine geldi."
+        "text": "PAXG 184.195 TRY seviyesinde işlem görürken, petrol fiyatları Trump'ın olası İran saldırıları beklentisiyle son 5 yılın en büyük yıllık kazancını kaydetti."
       },
       {
         "tag": "Kripto",
-        "text": "Kripto Korku ve Açgözlülük Endeksi 19 puanla aşırı korku bölgesinde seyrederken, Bitcoin aktif adresleri son bir haftada yüzde 11 düşüşle 2019'dan bu yana en düşük seviyesine geriledi."
+        "text": "Kripto Korku ve Açgözlülük Endeksi 19 puanla aşırı korku bölgesinde seyrederken, Bitcoin 2.559.188 TRY seviyesinden işlem görüyor."
       },
       {
         "tag": "Turkiye",
-        "text": "TCMB spot kuruna göre USD/TRY 51.6922 ve EUR/TRY 54.7361 olarak gerçekleşirken, ithalat rejimi ve ilave gümrük vergilerinde güncellemeye gidildi."
+        "text": "TCMB spot USD/TRY kuru 51,6922 olarak açıklanırken, otoyol ve köprü geçiş ücretlerine zam yapıldı."
       },
       {
         "tag": "Takvim",
-        "text": "Piyasalar 2026 yılını kapatırken, Bitcoin ETF'leri yılın sondan bir önceki işlem gününde 53 milyon dolar net giriş kaydetti."
+        "text": "1 Ocak 2027 itibarıyla piyasalarda güncel ekonomik veriler ve yılın ilk işlem gününe ait gelişmeler takip ediliyor."
       }
     ]
   },
-  "summary": "Küresel piyasalar Fed'in çekirdek enflasyon verileri, Orta Doğu jeopolitik riskleri ve Çin'in ekonomik zorluklarıyla şekilleniyor.",
+  "summary": "Küresel piyasalarda Fed'in çekirdek enflasyon verisi ve artan jeopolitik riskler ön plana çıkarken, kripto para piyasasında aşırı korku sevi",
   "sources": {
     "tcmb": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-31 16:42"
+      "updated_at": "2027-01-01 11:26"
     },
     "coingecko": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-31 16:42"
+      "updated_at": "2027-01-01 11:26"
     },
     "fng": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-31 16:42"
+      "updated_at": "2027-01-01 11:26"
     },
     "news": {
       "ok": false,
       "stale": false,
-      "updated_at": "2026-12-31 16:42",
+      "updated_at": "2027-01-01 11:26",
       "count": 19
     },
     "calendar": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-31 16:42",
+      "updated_at": "2027-01-01 11:26",
       "count": 0
     },
     "tefas": {
       "ok": true,
       "stale": false,
-      "updated_at": "2026-12-31 11:26",
+      "updated_at": "2027-01-01 11:26",
       "data_date": "2026-12-31",
-      "fund_count": 1970
+      "fund_count": 1971
     },
     "ai_summary": {
       "ok": true,
       "mode": "gemini_ai",
       "model": "gemini-3.5-flash-lite",
-      "updated_at": "2026-12-31 16:42"
+      "updated_at": "2027-01-01 11:26"
     }
   }
 }
