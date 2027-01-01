@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-01 11:26",
+  "updated_at": "2027-01-01 16:42",
   "fx": {
     "usdTry": 51.6922,
     "eurTry": 54.7361,
@@ -18,151 +18,151 @@
       "id": "bitcoin",
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 2559188.0,
-      "1d": -3.48,
-      "7d": -0.67,
-      "30d": -17.47,
-      "1y": -43.6
+      "price": 2566916.0,
+      "1d": -2.57,
+      "7d": -1.98,
+      "30d": -17.75,
+      "1y": -43.89
     },
     "ethereum": {
       "id": "ethereum",
       "symbol": "ETH",
       "name": "Ethereum",
-      "price": 83033.0,
-      "1d": -2.38,
-      "7d": 1.67,
-      "30d": -4.07,
-      "1y": -46.37
+      "price": 84132.0,
+      "1d": -0.73,
+      "7d": 0.26,
+      "30d": -3.96,
+      "1y": -45.98
     },
     "tether": {
       "id": "tether",
       "symbol": "USDT",
       "name": "Tether",
       "price": 51.79,
-      "1d": -0.01,
-      "7d": -0.05,
-      "30d": -0.01,
-      "1y": 0.02
+      "1d": 0.03,
+      "7d": -0.04,
+      "30d": 0.01,
+      "1y": 0.04
     },
     "usd-coin": {
       "id": "usd-coin",
       "symbol": "USDC",
       "name": "USDC",
-      "price": 51.82,
-      "1d": 0.01,
+      "price": 51.83,
+      "1d": 0.04,
       "7d": -0.01,
-      "30d": 0.01,
-      "1y": 0.01
+      "30d": 0.02,
+      "1y": 0.03
     },
     "binancecoin": {
       "id": "binancecoin",
       "symbol": "BNB",
       "name": "BNB",
-      "price": 23988.0,
-      "1d": -2.59,
-      "7d": -1.1,
-      "30d": -18.38,
-      "1y": -46.17
+      "price": 24101.0,
+      "1d": -1.62,
+      "7d": -1.69,
+      "30d": -18.0,
+      "1y": -46.16
     },
     "ripple": {
       "id": "ripple",
       "symbol": "XRP",
       "name": "XRP",
-      "price": 38.53,
-      "1d": -2.69,
-      "7d": -9.22,
-      "30d": -21.57,
-      "1y": -59.86
+      "price": 38.92,
+      "1d": -0.95,
+      "7d": -9.93,
+      "30d": -20.63,
+      "1y": -59.74
     },
     "solana": {
       "id": "solana",
       "symbol": "SOL",
       "name": "Solana",
-      "price": 3116.05,
-      "1d": -1.24,
-      "7d": -2.54,
-      "30d": -16.96,
-      "1y": -51.81
+      "price": 3161.32,
+      "1d": -2.59,
+      "7d": -2.76,
+      "30d": -16.34,
+      "1y": -51.51
     },
     "tron": {
       "id": "tron",
       "symbol": "TRX",
       "name": "TRON",
-      "price": 14.83,
-      "1d": 0.06,
-      "7d": 0.05,
-      "30d": -1.55,
-      "1y": 0.44
+      "price": 14.89,
+      "1d": 0.39,
+      "7d": 0.53,
+      "30d": -2.28,
+      "1y": 1.0
     },
     "dogecoin": {
       "id": "dogecoin",
       "symbol": "DOGE",
       "name": "Dogecoin",
-      "price": 2.4,
-      "1d": -3.52,
-      "7d": -7.97,
-      "30d": -21.99,
-      "1y": -60.87
+      "price": 2.42,
+      "1d": -2.64,
+      "7d": -8.81,
+      "30d": -21.43,
+      "1y": -61.49
     },
     "chainlink": {
       "id": "chainlink",
       "symbol": "LINK",
       "name": "Chainlink",
-      "price": 385.89,
-      "1d": -3.66,
-      "7d": -6.34,
-      "30d": -16.61,
-      "1y": -39.2
+      "price": 393.3,
+      "1d": -2.39,
+      "7d": -6.09,
+      "30d": -16.18,
+      "1y": -38.79
     },
     "cardano": {
       "id": "cardano",
       "symbol": "ADA",
       "name": "Cardano",
-      "price": 6.51,
-      "1d": -3.08,
-      "7d": -4.74,
-      "30d": -15.39,
-      "1y": -62.78
+      "price": 6.71,
+      "1d": -0.59,
+      "7d": -3.38,
+      "30d": -13.65,
+      "1y": -62.31
     },
     "avalanche-2": {
       "id": "avalanche-2",
       "symbol": "AVAX",
       "name": "Avalanche",
-      "price": 287.56,
-      "1d": -3.0,
-      "7d": -7.48,
-      "30d": -14.43,
-      "1y": -54.87
+      "price": 294.46,
+      "1d": -0.36,
+      "7d": -6.54,
+      "30d": -13.61,
+      "1y": -54.52
     },
     "sui": {
       "id": "sui",
       "symbol": "SUI",
       "name": "Sui",
-      "price": 28.73,
-      "1d": -2.15,
-      "7d": -6.22,
-      "30d": -17.51,
-      "1y": -60.59
+      "price": 29.23,
+      "1d": -1.51,
+      "7d": -6.7,
+      "30d": -17.08,
+      "1y": -60.48
     },
     "pax-gold": {
       "id": "pax-gold",
       "symbol": "PAXG",
       "name": "PAX Gold",
-      "price": 184195.0,
-      "1d": 0.2,
-      "7d": -1.6,
-      "30d": -1.36,
-      "1y": -18.17
+      "price": 184196.0,
+      "1d": 0.36,
+      "7d": -1.63,
+      "30d": -2.01,
+      "1y": -18.12
     },
     "verge": {
       "id": "verge",
       "symbol": "XVG",
       "name": "Verge",
-      "price": 0.072069,
-      "1d": -2.72,
-      "7d": -6.21,
-      "30d": -7.1,
-      "1y": -75.44
+      "price": 0.070847,
+      "1d": -1.35,
+      "7d": -9.64,
+      "30d": -8.86,
+      "1y": -76.6
     }
   },
   "tefas": {
@@ -12223,116 +12223,112 @@
     {
       "source": "Cointelegraph",
       "region": "crypto",
-      "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
-      "link": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Thu, 31 Dec 2026 18:00:00 +0000"
-    },
-    {
-      "source": "Cointelegraph",
-      "region": "crypto",
-      "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
-      "link": "https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Thu, 31 Dec 2026 17:32:01 +0000"
-    },
-    {
-      "source": "Cointelegraph",
-      "region": "crypto",
-      "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
-      "link": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Thu, 31 Dec 2026 16:59:29 +0000"
+      "title": "US Bitcoin ETFs post first annual net outflows as investors pull $7.3B",
+      "link": "https://cointelegraph.com/news/bitcoin-etfs-2026-first-year-net-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Fri, 01 Jan 2027 13:33:03 +0000"
     },
     {
       "source": "Cointelegraph",
       "region": "crypto",
       "title": "Here’s what happened in crypto today",
       "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "published": "Thu, 31 Dec 2026 14:10:18 +0000"
+      "published": "Fri, 01 Jan 2027 13:31:03 +0000"
+    },
+    {
+      "source": "Cointelegraph",
+      "region": "crypto",
+      "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
+      "link": "https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Fri, 01 Jan 2027 12:20:41 +0000"
+    },
+    {
+      "source": "Cointelegraph",
+      "region": "crypto",
+      "title": "Relay halts services as 2027 kicks off with suspected $11M exploit",
+      "link": "https://cointelegraph.com/news/relay-protocol-halts-services-zachxbt-11m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "published": "Fri, 01 Jan 2027 11:43:13 +0000"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Otoyol ve köprü geçiş ücretlerine zam",
-      "link": "https://www.bloomberght.com/otoyol-ve-kopru-gecis-ucretlerine-zam-3799415",
-      "published": "Fri, 01 Jan 2027 07:00:57 GMT"
+      "title": "Şimşek'ten 2026 değerlendirmesi ve 2027 görünümüne ilişkin paylaşım",
+      "link": "https://www.bloomberght.com/simsek-ten-2026-degerlendirmesi-ve-2027-gorunumune-iliskin-paylasim-3799423",
+      "published": "Fri, 01 Jan 2027 13:12:38 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "AB dönem başkanlığı Litvanya'ya geçti",
-      "link": "https://www.bloomberght.com/ab-donem-baskanligi-litvanya-ya-gecti-3799413",
-      "published": "Fri, 01 Jan 2027 06:29:02 GMT"
+      "title": "BYD'den tarihi rekor",
+      "link": "https://www.bloomberght.com/byd-den-tarihi-rekor-3799422",
+      "published": "Fri, 01 Jan 2027 12:41:13 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Güncel altın fiyatları: 1 Ocak 2027 Cuma gram ve çeyrek altın ne kadar oldu?",
-      "link": "https://www.bloomberght.com/guncel-altin-fiyatlari-1-ocak-2027-cuma-gram-ve-ceyrek-altin-ne-kadar-oldu-pkh1-3799416",
-      "published": "Fri, 01 Jan 2027 07:01:10 GMT"
+      "title": "Pekin'den ABD'nin Çin otomobillerini yasak kararına tedbir açıklaması",
+      "link": "https://www.bloomberght.com/pekin-den-abd-nin-cin-otomobillerini-yasak-yasasina-karsi-hamle-3799421",
+      "published": "Fri, 01 Jan 2027 12:03:43 GMT"
     },
     {
       "source": "Bloomberg HT",
       "region": "turkey",
-      "title": "Dolar ne kadar oldu? 1 Ocak 2027, Dolar kurunda son durum ne?",
-      "link": "https://www.bloomberght.com/dolar-ne-kadar-oldu-1-ocak-2027-dolar-kurunda-son-durum-ne-pkh2-3799414",
-      "published": "Fri, 01 Jan 2027 06:30:45 GMT"
+      "title": "\"ABD, İran'ı 5 küçük ülkeye bölerek ele geçirmek istiyor\"",
+      "link": "https://www.bloomberght.com/abd-iran-i-5-kucuk-ulkeye-bolerek-ele-gecirmek-istiyor-3799420",
+      "published": "Fri, 01 Jan 2027 10:50:27 GMT"
     }
   ],
   "calendar": [],
   "ai_summary": {
     "mode": "gemini_ai",
     "model": "gemini-3.5-flash-lite",
-    "generated_at": "2027-01-01 11:27",
-    "headline": "Küresel piyasalarda Fed'in çekirdek enflasyon verisi ve artan jeopolitik riskler ön plana çıkarken, kripto para piyasasında aşırı korku sevi",
+    "generated_at": "2027-01-01 16:42",
+    "headline": "Küresel piyasalarda artan enflasyon ve jeopolitik gerilimler öne çıkarken kripto varlıklar yıla düşüşle başladı.",
     "bullets": [
       {
         "tag": "Küresel",
-        "text": "Fed'in takip ettiği çekirdek enflasyon ölçütü üç yılın en yüksek seviyesine hızlanırken, Çin'in fabrika aktiviteleri üst üste üçüncü ayda da daraldı."
+        "text": "Fed'in tercih ettiği çekirdek enflasyon ölçütü üç yılın en yüksek seviyesine hızlanırken, ABD Başkanı Trump Kanada oto tarifelerini yüzde 35'e çıkardı ve petrol fiyatları 5 yılın en büyük yıllık kazancını kaydetti."
       },
       {
         "tag": "Altin",
-        "text": "PAXG 184.195 TRY seviyesinde işlem görürken, petrol fiyatları Trump'ın olası İran saldırıları beklentisiyle son 5 yılın en büyük yıllık kazancını kaydetti."
+        "text": "PAXG verilerine göre altın son 24 saatte yüzde 0.36 değer kazancıyla 184196.0 TL seviyesinde işlem gördü."
       },
       {
         "tag": "Kripto",
-        "text": "Kripto Korku ve Açgözlülük Endeksi 19 puanla aşırı korku bölgesinde seyrederken, Bitcoin 2.559.188 TRY seviyesinden işlem görüyor."
+        "text": "Kripto Korku ve Açgözlülük Endeksi 19 puanla aşırı korku bölgesinde yer alırken, ABD Bitcoin ETF'leri 7.3 milyar dolar net çıkışla ilk yıllık net çıkışını kaydetti ve Bitcoin 2027'ye düşüşle başladı."
       },
       {
         "tag": "Turkiye",
-        "text": "TCMB spot USD/TRY kuru 51,6922 olarak açıklanırken, otoyol ve köprü geçiş ücretlerine zam yapıldı."
-      },
-      {
-        "tag": "Takvim",
-        "text": "1 Ocak 2027 itibarıyla piyasalarda güncel ekonomik veriler ve yılın ilk işlem gününe ait gelişmeler takip ediliyor."
+        "text": "TCMB spot kur verilerine göre USD/TRY 51.6922 ve EUR/TRY 54.7361 seviyelerinde bulunurken, Hazine ve Maliye Bakanı Şimşek 2026 değerlendirmesi ve 2027 görünümüne ilişkin paylaşımda bulundu."
       }
     ]
   },
-  "summary": "Küresel piyasalarda Fed'in çekirdek enflasyon verisi ve artan jeopolitik riskler ön plana çıkarken, kripto para piyasasında aşırı korku sevi",
+  "summary": "Küresel piyasalarda artan enflasyon ve jeopolitik gerilimler öne çıkarken kripto varlıklar yıla düşüşle başladı.",
   "sources": {
     "tcmb": {
       "ok": true,
       "stale": false,
-      "updated_at": "2027-01-01 11:26"
+      "updated_at": "2027-01-01 16:42"
     },
     "coingecko": {
       "ok": true,
       "stale": false,
-      "updated_at": "2027-01-01 11:26"
+      "updated_at": "2027-01-01 16:42"
     },
     "fng": {
       "ok": true,
       "stale": false,
-      "updated_at": "2027-01-01 11:26"
+      "updated_at": "2027-01-01 16:42"
     },
     "news": {
       "ok": false,
       "stale": false,
-      "updated_at": "2027-01-01 11:26",
+      "updated_at": "2027-01-01 16:42",
       "count": 19
     },
     "calendar": {
       "ok": true,
       "stale": false,
-      "updated_at": "2027-01-01 11:26",
+      "updated_at": "2027-01-01 16:42",
       "count": 0
     },
     "tefas": {
@@ -12346,7 +12342,7 @@
       "ok": true,
       "mode": "gemini_ai",
       "model": "gemini-3.5-flash-lite",
-      "updated_at": "2027-01-01 11:26"
+      "updated_at": "2027-01-01 16:42"
     }
   }
 }
